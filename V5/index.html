@@ -283,6 +283,10 @@ const UK=Object.keys(UNITS);const ukIdx=k=>UK.indexOf(k);
 const unitsOf=b=>Object.values(UNITS).filter(u=>u.buch===b).sort((a,c)=>natSort(a.kap,c.kap));
 const uLabel=k=>{const u=UNITS[k];return u?u.buch+" · "+u.kap:"–"};
 const uShort=k=>{const u=UNITS[k];return u?u.kap:"–"};
+/* V5: Seiten nach Unit gruppieren ("Unit 1 · p.26" -> Gruppe "Unit 1", Seite "p.26") */
+const grpOf=k=>{const u=UNITS[k],i=u.kap.indexOf(" · ");return{name:(BOOKS.length>1?u.buch+" · ":"")+(i>0?u.kap.slice(0,i):u.kap),sub:i>0?u.kap.slice(i+3):u.kap}};
+const groupKeys=keys=>{const g=[];keys.forEach(k=>{const o=grpOf(k);let x=g.find(y=>y.name===o.name);if(!x)g.push(x={name:o.name,keys:[]});x.keys.push(k)});return g};
+const nW=n=>n===1?"1 Wort":n+" Wörter";
 
 /* =====================================================================
    2. STRENGE ANTWORTPRÜFUNG (wie die Lehrerin)
@@ -639,20 +643,24 @@ function drawUnit(){const us=unitsOf(US.buch),t=today(),earlier=usEarlier(),n=US
   <h1>Welche Units sind dran?</h1><p class="muted">So, wie die Lehrerin es gesagt hat. Du kannst <b>mehrere</b> antippen – zum Abwählen nochmal tippen.</p>
   ${BOOKS.length>1?`<div class="seg" style="margin-bottom:12px">${BOOKS.map((b,k)=>`<button class="${b===US.buch?"on":""}" onclick="US.buch=BOOKS[${k}];drawUnit()">${esc(b)}</button>`).join("")}</div>`:""}
   <div class="card"><div class="row between"><h3>${esc(US.buch)}</h3><span class="row" style="gap:6px"><button class="btn sm sec" onclick="selAll(true)">Alle</button><button class="btn sm sec" onclick="selAll(false)">Keine</button></span></div>
-    <div class="ugrid">${us.map(u=>`<button class="${US.sel.has(u.key)?"on":US.done.has(u.key)?"done":""}" onclick="pickUnit(${ukIdx(u.key)})">${US.sel.has(u.key)?"✓ ":""}${esc(u.kap)}<small>${u.idx.length} Wörter</small></button>`).join("")}</div>
-    ${n?`<p class="small muted" style="margin:10px 0 0"><b>${n} ${n===1?"Unit":"Units"}</b> gewählt · ${nWords} Wörter</p>`:""}</div>
+    ${groupKeys(us.map(u=>u.key)).map((g,gi)=>{const c=g.keys.filter(k=>US.sel.has(k)).length,all=c===g.keys.length;
+      return `<div class="row between" style="margin:16px 0 8px"><b>${esc(g.name)}${c?` <span class="small muted">· ${c} von ${g.keys.length}</span>`:""}</b><button class="btn sm ${all?"":"sec"}" onclick="selGroup(${gi})">${all?"✓ Ganze Unit":"Ganze Unit"}</button></div>
+      <div class="ugrid">${g.keys.map(k=>{const u=UNITS[k];return `<button class="${US.sel.has(k)?"on":US.done.has(k)?"done":""}" onclick="pickUnit(${ukIdx(k)})">${US.sel.has(k)?"✓ ":""}${esc(grpOf(k).sub)}<small>${nW(u.idx.length)}</small></button>`}).join("")}</div>`}).join("")}
+    ${n?`<p class="small muted" style="margin:12px 0 0"><b>${n} ${n===1?"Seite/Unit":"Seiten/Units"}</b> gewählt · ${nW(nWords)}</p>`:""}</div>
   ${n?`<div class="card"><h3>Wann ist der Test?</h3>
     <div class="seg" style="margin-bottom:10px">${[1,2,3,4,5].map(nextWd).sort().map(d=>`<button class="${US.test===d?"on":""}" onclick="US.test='${d}';drawUnit()">${wdName(d)} ${deDate(d)}</button>`).join("")}</div>
     <input type="date" min="${t}" value="${esc(US.test)}" onchange="US.test=this.value;drawUnit()">
     <button class="link small" onclick="US.test='';drawUnit()">Noch kein Termin</button></div>
   ${earlier.length?`<div class="card"><h3>Schon im Unterricht gehabt</h3><p class="muted small">Diese Units werden ab und zu wiederholt, damit nichts vergessen wird.</p>
     <div class="row" style="margin-bottom:6px"><button class="btn sm sec" onclick="earlierAll(true)">Alle</button><button class="btn sm sec" onclick="earlierAll(false)">Keine</button></div>
-    ${earlier.map(u=>`<label class="check"><input type="checkbox" ${US.done.has(u.key)?"checked":""} onchange="toggleDone(${ukIdx(u.key)},this.checked)">${esc(u.kap)} <span class="muted small">· ${u.idx.length} Wörter</span></label>`).join("")}</div>`:""}
+    ${earlier.map(u=>`<label class="check"><input type="checkbox" ${US.done.has(u.key)?"checked":""} onchange="toggleDone(${ukIdx(u.key)},this.checked)">${esc(u.kap)} <span class="muted small">· ${nW(u.idx.length)}</span></label>`).join("")}</div>`:""}
   <button class="btn block big" onclick="saveUnit()">Übernehmen</button>`:""}`}
 function nextWd(wd){const d=new Date();let n=(wd-d.getDay()+7)%7;if(n===0)n=7;return fmt(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))}
 function autoDone(){if(US.manual)return;const us=unitsOf(US.buch),pos=us.findIndex(u=>US.sel.has(u.key));
   US.done=new Set(pos>0?us.slice(0,pos).filter(u=>!US.sel.has(u.key)).map(u=>u.key):[])}
 function pickUnit(n){const k=UK[n];if(US.sel.has(k))US.sel.delete(k);else{US.sel.add(k);US.done.delete(k)}autoDone();drawUnit()}
+function selGroup(gi){const g=groupKeys(unitsOf(US.buch).map(u=>u.key))[gi];if(!g)return;const all=g.keys.every(k=>US.sel.has(k));
+  g.keys.forEach(k=>{if(all)US.sel.delete(k);else{US.sel.add(k);US.done.delete(k)}});autoDone();drawUnit()}
 function selAll(on){unitsOf(US.buch).forEach(u=>{if(on){US.sel.add(u.key);US.done.delete(u.key)}else US.sel.delete(u.key)});autoDone();drawUnit()}
 function toggleDone(n,on){const k=UK[n];US.manual=true;on?US.done.add(k):US.done.delete(k)}
 function earlierAll(on){US.manual=true;usEarlier().forEach(u=>on?US.done.add(u.key):US.done.delete(u.key));drawUnit()}
@@ -843,13 +851,20 @@ ROUTES.test=()=>{const fr=freedUnits();if(!fr.length)return go("unit");if(!TS.un
   const n=testItems(TS.units,"probe","mix").length,cnts=[10,20,30,50].filter(c=>c<n);
   const last=S.tests.slice(-3).reverse();
   app().innerHTML=`<h1>Test</h1><p class="muted">Wie bei der Lehrerin: Groß-/Kleinschreibung, Artikel und Umlaute zählen.</p>
-  <div class="card"><h3>Welche Units?</h3><div class="seg">${fr.map((k,x)=>`<button class="${TS.units.includes(k)?"on":""}" onclick="tUnit(${x})">${esc(uShort(k))}${curKeys().includes(k)?" ⭐":""}</button>`).join("")}</div></div>
+  <div class="card"><div class="row between"><h3>Welche Units?</h3><span class="row" style="gap:6px"><button class="btn sm sec" onclick="tAll(true)">Alle</button>${curKeys().length&&curKeys().length<fr.length?`<button class="btn sm sec" onclick="tAll('cur')">Nur aktuelle ⭐</button>`:""}</span></div>
+    <p class="small muted" style="margin:0 0 4px">${TS.units.length} von ${fr.length} gewählt</p>
+    ${groupKeys(fr).map((g,gi)=>{const c=g.keys.filter(k=>TS.units.includes(k)).length,all=c===g.keys.length;
+      return `<div class="row between" style="margin:14px 0 8px"><b>${esc(g.name)}${g.keys.length>1&&c?` <span class="small muted">· ${c} von ${g.keys.length}</span>`:""}</b>${g.keys.length>1?`<button class="btn sm ${all?"":"sec"}" onclick="tGroup(${gi})">${all?"✓ Ganze Unit":"Ganze Unit"}</button>`:""}</div>
+      <div class="seg">${g.keys.map(k=>`<button class="${TS.units.includes(k)?"on":""}" onclick="tUnit(${fr.indexOf(k)})">${esc(grpOf(k).sub)}${curKeys().includes(k)?" ⭐":""}</button>`).join("")}</div>`}).join("")}</div>
   <div class="card"><h3>Wie viele Fragen?</h3><div class="seg">${(cnts.length?cnts:[10]).map(c=>`<button class="${TS.mode==="test"&&(TS.count||10)===c?"on":""}" onclick="TS.mode='test';TS.count=${c};go('test')">${c}</button>`).join("")}
     <button class="${TS.mode==="probe"?"on":""}" onclick="TS.mode='probe';TS.count=null;go('test')">🎯 Generalprobe – alle ${n}</button></div>
   <h3 style="margin-top:16px">Richtung</h3><div class="seg">${[["mix","🎲 Gemischt"],["de2en","Deutsch → Englisch"],["en2de","Englisch → Deutsch"]].map(([v,l])=>`<button class="${TS.dir===v?"on":""}" onclick="TS.dir='${v}';go('test')">${l}</button>`).join("")}</div>
   ${TS.mode==="test"&&n<(TS.count||10)&&n<10?`<p class="muted small" style="margin-top:10px">Nur ${n} Wörter – einige kommen zweimal, in der anderen Richtung.</p>`:""}</div>
   <button class="btn big block" onclick="startTest()">Test starten</button>
   ${last.length?`<h2>Letzte Tests</h2><div class="card">${last.map(t=>`<div class="row between unitrow"><span>${new Date(t.date).toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"})} · ${t.mode==="probe"?"Generalprobe":"Test"} · ${esc(t.units.map(uShort).join(", "))}</span><b>${t.score}/${t.total}</b></div>`).join("")}</div>`:""}`};
+function tAll(m){const fr=freedUnits();TS.units=m==="cur"?curKeys().slice():fr.slice();go("test")}
+function tGroup(gi){const fr=freedUnits(),g=groupKeys(fr)[gi];if(!g)return;const all=g.keys.every(k=>TS.units.includes(k));
+  if(all){const rest=TS.units.filter(k=>!g.keys.includes(k));if(rest.length)TS.units=rest}else g.keys.forEach(k=>{if(!TS.units.includes(k))TS.units.push(k)});go("test")}
 function tUnit(x){const k=freedUnits()[x];if(TS.units.includes(k)){if(TS.units.length>1)TS.units=TS.units.filter(u=>u!==k)}else TS.units.push(k);go("test")}
 function testItems(units,mode,dir,count){const idx=units.flatMap(unitIdx),uniq=[];
   shuffle(idx).forEach(i=>{if(uniq.every(j=>!overlap(V[i],V[j])))uniq.push(i)});
