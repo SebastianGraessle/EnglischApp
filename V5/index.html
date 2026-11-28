@@ -539,11 +539,11 @@ function newTargetToday(k){const ks=Array.isArray(k)?k:[k],idx=ks.flatMap(unitId
   if(S.day.plan>=0)return Math.max(0,S.day.plan-S.day.intro);
   const dl=daysLeft();let target;
   if(dl===null)target=6;else if(dl<=1)target=nNew;else target=Math.ceil(nNew/Math.max(1,dl-2));
-  target=Math.min(nNew,Math.max(Math.min(nNew,3),Math.min(target,15)));S.day.plan=target+S.day.intro;save();return target}
+  target=Math.min(nNew,Math.max(Math.min(nNew,3),Math.min(target,40)));S.day.plan=target+S.day.intro;save();return target}
 function workLeft(k){return(Array.isArray(k)?k:[k]).flatMap(unitIdx).reduce((a,i)=>{if(ready(i))return a;const w=Wr(i);if(w.st===0)return a+4;
   const miss=(w.ok.de2en!==true)+(w.ok.en2de!==true);return a+Math.max(miss,w.days.length<2?1:0,1)},0)}
 function roundsToday(){const k=curKeys(),dl=daysLeft();if(!k.length)return 1;if(dl===null||dl<=1)return 1;
-  return Math.min(4,Math.max(1,Math.ceil(workLeft(k)/Math.max(1,dl-1)/16)))}
+  return Math.min(6,Math.max(1,Math.ceil(workLeft(k)/Math.max(1,dl-1)/16)))}
 
 /* =====================================================================
    7. HELFER
@@ -670,8 +670,8 @@ ROUTES.heute=()=>{const k=curKey();if(!k)return go("unit");
     dl===0?`<span class="chip">🏁 Heute ist Test!</span>`:`<span class="chip">🏁 Test ${wdName(S.unit.test)} ${deDate(S.unit.test)} · noch ${dl} ${dl===1?"Tag":"Tage"}</span>`;
   let mainBtn,second="";
   if(dl!==null&&dl<0)mainBtn="";
-  else if(dl===0){mainBtn=`<button class="btn big block" onclick="startWarmup()">🔥 Aufwärmen</button>`;second=`<button class="btn sec block" style="margin-top:10px" onclick="startProbe()">🎯 Generalprobe</button>`}
-  else if(dl===1||(nReady===idx.length&&idx.length)){mainBtn=`<button class="btn big block" onclick="startProbe()">🎯 Generalprobe</button>`;second=`<button class="btn sec block" style="margin-top:10px" onclick="startSession()">▶ Weiterlernen</button>`}
+  else if(dl===0){mainBtn=`<button class="btn big block" onclick="startWarmup()">🔥 Aufwärmen</button>`;second=`<button class="btn sec block" style="margin-top:10px" onclick="startProbe()">🎯 Generalprobe${probeSize()?` (${probeSize()} Fragen)`:""}</button>`}
+  else if(dl===1||(nReady===idx.length&&idx.length)){mainBtn=`<button class="btn big block" onclick="startProbe()">🎯 Generalprobe${probeSize()?` (${probeSize()} Fragen)`:""}</button>`;second=`<button class="btn sec block" style="margin-top:10px" onclick="startSession()">▶ Weiterlernen</button>`}
   else{if(S.day.target==null||S.day.target<1)S.day.target=roundsToday();const need=S.day.target,did=S.day.sessions;
     mainBtn=did<need?`<button class="btn big block" onclick="startSession()">▶ ${need>1?`Runde ${did+1} von ${need}`:"Heute lernen"}</button>
       <p class="small" style="text-align:center;margin:8px 0 0;opacity:.9">${need>1?`Heute ${need} kurze Runden à ca. 8 Min. – dann klappt's bis zum Test.`:"ca. 8 Minuten"}</p>`
@@ -690,7 +690,8 @@ ROUTES.heute=()=>{const k=curKey();if(!k)return go("unit");
     ${after?`<div style="margin-top:14px"><b>Wie lief der Test?</b><div class="row" style="margin-top:10px">${[["gut","😀 Gut"],["okay","🙂 Okay"],["schwer","😕 Schwer"]].map(([v,l])=>`<button class="btn sm ${S.results[k]===v?"":"sec"}" onclick="setRes('${v}')">${l}</button>`).join("")}</div>
       <button class="btn block" style="margin-top:14px" onclick="go('unit')">📘 Nächste Unit(s) festlegen</button></div>`:
     `<div style="margin:16px 0 8px" class="row between"><b>${nReady} von ${idx.length} testbereit</b><span class="small" style="opacity:.85">${ph.t}</span></div>${bar(nReady,idx.length)}
-    ${nNewLeft&&(dl===null||dl>1)?`<p class="small" style="margin:8px 0 0;opacity:.9">Noch ${nNewLeft} neue Wörter zu entdecken</p>`:""}
+    ${nNewLeft&&(dl===null||dl>1)?`<p class="small" style="margin:8px 0 0;opacity:.9">Noch ${nNewLeft} neue Wörter zu entdecken${dl!==null&&dl>=3&&nNewLeft>15?` · Ziel: ca. ${Math.ceil(nNewLeft/(dl-2))} pro Tag`:""}</p>
+      ${dl!==null&&dl>=2&&nNewLeft/Math.max(1,dl-2)>40?`<p class="small" style="margin:6px 0 0"><b>⚠️ Das ist sehr viel für die Zeit.</b> Am besten jeden Tag Extra-Runden machen und mit den wichtigsten Wörtern anfangen.</p>`:""}`:""}
     <div style="margin-top:16px">${mainBtn}${second}</div>`}
   </div></div><div>
   ${stories.map(story=>{const openSc=story.szenen.filter((sc,n)=>sceneOpen(story,n)).length;return `<button class="tile" style="width:100%;min-height:0;margin-bottom:14px" onclick="go('story',${STORIES.indexOf(story)})"><span class="ic">${esc(story.emoji||"📖")}</span><b>${esc(story.titel)}</b><span>${openSc} von ${story.szenen.length} Szenen freigeschaltet</span>${bar(openSc,story.szenen.length)}</button>`}).join("")}
@@ -703,8 +704,10 @@ function setRes(v){S.results[curKey()]=v;save();go('heute')}
 /* =====================================================================
    13. LERNRUNDE (Weiterlernen)
    ===================================================================== */
-function buildSession(k){const ks=Array.isArray(k)?k:[k],idx=ks.flatMap(unitIdx),now=Date.now(),isCur=isCurSet(ks),MAX=18;
-  const newN=Math.min(5,newTargetToday(ks));
+function buildSession(k){const ks=Array.isArray(k)?k:[k],idx=ks.flatMap(unitIdx),now=Date.now(),isCur=isCurSet(ks);let MAX=18;
+  const tgt=newTargetToday(ks),left=Math.max(1,(isCur?(S.day.target||roundsToday()):1)-S.day.sessions),
+    newN=isCur?Math.min(tgt,Math.min(10,Math.max(5,Math.ceil(tgt/left)))):Math.min(5,tgt);
+  MAX=Math.min(28,18+2*Math.max(0,newN-5));
   const fresh=idx.filter(i=>stage(i)===0).slice(0,newN);
   const learning=idx.filter(i=>stage(i)>=1&&!ready(i)).sort((a,b)=>stage(b)-stage(a)||Wr(b).w-Wr(a).w||Wr(a).last-Wr(b).last);
   const dueReady=idx.filter(i=>ready(i)&&Wr(i).due<=now).sort((a,b)=>Wr(a).due-Wr(b).due);
@@ -835,28 +838,30 @@ const statBox=(n,l)=>`<div style="background:var(--p-l);border-radius:16px;paddi
 /* =====================================================================
    15. TEST & GENERALPROBE
    ===================================================================== */
-let TS={mode:"test",dir:"mix",units:null};
+let TS={mode:"test",dir:"mix",units:null,count:null};
 ROUTES.test=()=>{const fr=freedUnits();if(!fr.length)return go("unit");if(!TS.units||!TS.units.length||!TS.units.every(k=>fr.includes(k)))TS.units=curKeys().length?curKeys().slice():[fr[0]];
-  const n=testItems(TS.units,"probe","mix").length;
+  const n=testItems(TS.units,"probe","mix").length,cnts=[10,20,30,50].filter(c=>c<n);
   const last=S.tests.slice(-3).reverse();
   app().innerHTML=`<h1>Test</h1><p class="muted">Wie bei der Lehrerin: Groß-/Kleinschreibung, Artikel und Umlaute zählen.</p>
   <div class="card"><h3>Welche Units?</h3><div class="seg">${fr.map((k,x)=>`<button class="${TS.units.includes(k)?"on":""}" onclick="tUnit(${x})">${esc(uShort(k))}${curKeys().includes(k)?" ⭐":""}</button>`).join("")}</div></div>
-  <div class="card"><h3>Wie viele Fragen?</h3><div class="seg"><button class="${TS.mode==="test"?"on":""}" onclick="TS.mode='test';go('test')">10 Fragen</button>
-    <button class="${TS.mode==="probe"?"on":""}" onclick="TS.mode='probe';go('test')">🎯 Generalprobe – alle ${n}</button></div>
+  <div class="card"><h3>Wie viele Fragen?</h3><div class="seg">${(cnts.length?cnts:[10]).map(c=>`<button class="${TS.mode==="test"&&(TS.count||10)===c?"on":""}" onclick="TS.mode='test';TS.count=${c};go('test')">${c}</button>`).join("")}
+    <button class="${TS.mode==="probe"?"on":""}" onclick="TS.mode='probe';TS.count=null;go('test')">🎯 Generalprobe – alle ${n}</button></div>
   <h3 style="margin-top:16px">Richtung</h3><div class="seg">${[["mix","🎲 Gemischt"],["de2en","Deutsch → Englisch"],["en2de","Englisch → Deutsch"]].map(([v,l])=>`<button class="${TS.dir===v?"on":""}" onclick="TS.dir='${v}';go('test')">${l}</button>`).join("")}</div>
-  ${TS.mode==="test"&&n<10?`<p class="muted small" style="margin-top:10px">Nur ${n} Wörter – einige kommen zweimal, in der anderen Richtung.</p>`:""}</div>
+  ${TS.mode==="test"&&n<(TS.count||10)&&n<10?`<p class="muted small" style="margin-top:10px">Nur ${n} Wörter – einige kommen zweimal, in der anderen Richtung.</p>`:""}</div>
   <button class="btn big block" onclick="startTest()">Test starten</button>
   ${last.length?`<h2>Letzte Tests</h2><div class="card">${last.map(t=>`<div class="row between unitrow"><span>${new Date(t.date).toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"})} · ${t.mode==="probe"?"Generalprobe":"Test"} · ${esc(t.units.map(uShort).join(", "))}</span><b>${t.score}/${t.total}</b></div>`).join("")}</div>`:""}`};
 function tUnit(x){const k=freedUnits()[x];if(TS.units.includes(k)){if(TS.units.length>1)TS.units=TS.units.filter(u=>u!==k)}else TS.units.push(k);go("test")}
-function testItems(units,mode,dir){const idx=units.flatMap(unitIdx),uniq=[];
+function testItems(units,mode,dir,count){const idx=units.flatMap(unitIdx),uniq=[];
   shuffle(idx).forEach(i=>{if(uniq.every(j=>!overlap(V[i],V[j])))uniq.push(i)});
-  let list;if(mode==="probe")list=uniq;else{const w=uniq.slice().sort((a,b)=>(ready(a)?1:0)-(ready(b)?1:0)||Math.random()-.5);list=shuffle(w.slice(0,10))}
+  let list;if(mode==="probe")list=count&&count<uniq.length?uniq.slice(0,count):uniq;else{const w=uniq.slice().sort((a,b)=>(ready(a)?1:0)-(ready(b)?1:0)||Math.random()-.5);list=shuffle(w.slice(0,count||10))}
   let dirs;if(dir==="mix"){const h=Math.floor(list.length/2);dirs=shuffle(list.map((_,n)=>n<h?"de2en":"en2de"))}else dirs=list.map(()=>dir);
   let items=list.map((i,n)=>({t:"type",i,dir:dirs[n]}));
-  if(mode==="test"&&items.length<10&&items.length){const extra=items.map(t=>({t:"type",i:t.i,dir:t.dir==="de2en"?"en2de":"de2en"}));let n=0;while(items.length<10){items.push(extra[n%extra.length]);n++}}
+  const minQ=Math.min(count||10,10);if(mode==="test"&&items.length<minQ&&items.length){const extra=items.map(t=>({t:"type",i:t.i,dir:t.dir==="de2en"?"en2de":"de2en"}));let n=0;while(items.length<minQ){items.push(extra[n%extra.length]);n++}}
   return items}
-function startTest(){startRun({kind:"test",mode:TS.mode,dir:TS.dir,units:TS.units.slice(),items:testItems(TS.units,TS.mode,TS.dir),back:"test"})}
-function startProbe(){TS={mode:"probe",dir:"mix",units:curKeys()};startTest()}
+function startTest(){startRun({kind:"test",mode:TS.mode,dir:TS.dir,units:TS.units.slice(),items:testItems(TS.units,TS.mode,TS.dir,TS.count),back:"test"})}
+const PROBE_BIG=40,PROBE_SAMPLE=30;
+const probeSize=()=>{const n=testItems(curKeys(),"probe","mix").length;return n>PROBE_BIG?PROBE_SAMPLE:0};
+function startProbe(){TS={mode:"probe",dir:"mix",units:curKeys(),count:probeSize()||null};startTest()}
 function finishTest(){const r=RUN,score=r.res.filter(x=>x.ok).length,total=r.res.length,wrong=r.res.filter(x=>!x.ok);
   S.tests.push({date:Date.now(),mode:r.mode,dir:r.dir,units:r.units,score,total,wrong:wrong.map(x=>V[x.i].id)});if(S.tests.length>200)S.tests.shift();
   touchDay();S.day.sessions++;markLearnDay();addXp(r.xp+(score===total&&total>=10?30:0));
@@ -876,16 +881,24 @@ function finishTest(){const r=RUN,score=r.res.filter(x=>x.ok).length,total=r.res
    16. LERNEN (Übungen, Wörter, Eselsbrücken, Geschichten)
    ===================================================================== */
 const scope=()=>{const fr=freedUnits();return fr.includes(S.scope)?S.scope:fr[0]};
+/* V5: Lernen-Tab über alle aktuellen Units. Nur Laufzeit-Zustand (nicht gespeichert) -> Speicherformat bleibt kompatibel. */
+let SCOPE_ALL=true;
+const allMode=()=>SCOPE_ALL&&curKeys().length>1;
+const scopeKeys=()=>allMode()?curKeys():[scope()];
+const scopeIdx=()=>scopeKeys().flatMap(unitIdx);
+const scopeLabel=()=>allMode()?curLabel():uLabel(scope());
+function pickScope(x){if(x==="all")SCOPE_ALL=true;else{SCOPE_ALL=false;S.scope=freedUnits()[x];save()}go(CUR)}
 function scopePicker(){const fr=freedUnits();if(fr.length<=1)return"";
-  if(fr.length<=6)return `<div class="seg" style="margin-bottom:14px">${fr.map((k,x)=>`<button class="${k===scope()?"on":""}" onclick="S.scope=freedUnits()[${x}];save();go(CUR)">${esc(uShort(k))}${curKeys().includes(k)?" ⭐":""}</button>`).join("")}</div>`;
-  return `<select style="margin-bottom:14px" onchange="S.scope=freedUnits()[this.value];save();go(CUR)">${fr.map((k,x)=>`<option value="${x}" ${k===scope()?"selected":""}>${esc(uLabel(k))}${curKeys().includes(k)?" (aktuell)":""}</option>`).join("")}</select>`}
-ROUTES.lernen=()=>{const k=scope();if(!k)return go("unit");const idx=unitIdx(k);
-  const st=STORIES.find(s=>s.buch===UNITS[k].buch&&s.kapitel===UNITS[k].kap),nm=idx.filter(i=>V[i].merk||imgOf(i)).length;
-  app().innerHTML=`<h1>Lernen</h1><p class="muted">${esc(uLabel(k))} · ${idx.length} Wörter</p>${scopePicker()}
-  <button class="btn big block" onclick="startSession(scope())">▶ Weiterlernen</button>
+  const multi=curKeys().length>1;
+  if(fr.length<=6)return `<div class="seg" style="margin-bottom:14px">${multi?`<button class="${allMode()?"on":""}" onclick="pickScope('all')">Alle aktuellen (${curKeys().length})</button>`:""}${fr.map((k,x)=>`<button class="${!allMode()&&k===scope()?"on":""}" onclick="pickScope(${x})">${esc(uShort(k))}${curKeys().includes(k)?" ⭐":""}</button>`).join("")}</div>`;
+  return `<select style="margin-bottom:14px" onchange="pickScope(this.value==='all'?'all':+this.value)">${multi?`<option value="all" ${allMode()?"selected":""}>Alle aktuellen Units (${curKeys().length})</option>`:""}${fr.map((k,x)=>`<option value="${x}" ${!allMode()&&k===scope()?"selected":""}>${esc(uLabel(k))}${curKeys().includes(k)?" (aktuell)":""}</option>`).join("")}</select>`}
+ROUTES.lernen=()=>{const k=scope();if(!k)return go("unit");const idx=scopeIdx();
+  const sts=scopeKeys().map(c=>STORIES.find(s=>s.buch===UNITS[c].buch&&s.kapitel===UNITS[c].kap)).filter(Boolean),nm=idx.filter(i=>V[i].merk||imgOf(i)).length;
+  app().innerHTML=`<h1>Lernen</h1><p class="muted">${esc(scopeLabel())} · ${idx.length} Wörter</p>${scopePicker()}
+  <button class="btn big block" onclick="startSession(scopeKeys())">▶ Weiterlernen</button>
   <h2>Üben</h2><div class="tiles">
    <button class="tile" onclick="go('merk')"><span class="ic">🧠</span><b>Eselsbrücken</b><span>${nm} Merkhilfen & lustige Bilder</span></button>
-   ${st?`<button class="tile" onclick="go('story',${STORIES.indexOf(st)})"><span class="ic">${esc(st.emoji||"📖")}</span><b>Geschichte</b><span>${esc(st.titel)}</span></button>`:""}
+   ${sts.map(st=>`<button class="tile" onclick="go('story',${STORIES.indexOf(st)})"><span class="ic">${esc(st.emoji||"📖")}</span><b>Geschichte</b><span>${esc(st.titel)}</span></button>`).join("")}
    <button class="tile" onclick="startQuiz()"><span class="ic">🎯</span><b>Quiz</b><span>Richtige Antwort wählen</span></button>
    <button class="tile" onclick="startListen()"><span class="ic">🎧</span><b>Hören</b><span>Englisch hören & verstehen</span></button>
    <button class="tile" onclick="startWrite()"><span class="ic">✍️</span><b>Schreiben</b><span>Mit Tipps üben</span></button>
@@ -895,9 +908,9 @@ ROUTES.lernen=()=>{const k=scope();if(!k)return go("unit");const idx=unitIdx(k);
   </div>`};
 function pickWeighted(idx,n){const w=i=>{const x=Wr(i);return 1+(5-x.st)*1.5+(x.w>x.r?3:0)};const a=idx.map(i=>({i,w:w(i)})),out=[];
   while(out.length<n&&a.length){let s=a.reduce((p,c)=>p+c.w,0),r=Math.random()*s,k=0;for(;k<a.length-1;k++){r-=a[k].w;if(r<=0)break}out.push(a[k].i);a.splice(k,1)}return out}
-function startQuiz(){const idx=unitIdx(scope());startRun({kind:"quiz",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"mc",i,dir:Math.random()<.5?"en2de":"de2en"})),back:"lernen"})}
-function startListen(){const idx=unitIdx(scope());startRun({kind:"quiz",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"listen",i})),back:"lernen"})}
-function startWrite(){const idx=unitIdx(scope());startRun({kind:"practice",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"type",i,dir:Math.random()<.5?"en2de":"de2en"})),back:"lernen"})}
+function startQuiz(){const idx=scopeIdx();startRun({kind:"quiz",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"mc",i,dir:Math.random()<.5?"en2de":"de2en"})),back:"lernen"})}
+function startListen(){const idx=scopeIdx();startRun({kind:"quiz",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"listen",i})),back:"lernen"})}
+function startWrite(){const idx=scopeIdx();startRun({kind:"practice",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"type",i,dir:Math.random()<.5?"en2de":"de2en"})),back:"lernen"})}
 
 /* Eselsbrücken-Galerie */
 const MERK_TYPES=[
@@ -909,9 +922,9 @@ const MERK_TYPES=[
   ["💬","Mein Satz","Ein Satz über dich, deine Familie oder dein Haustier.","I've got a sister called …"]];
 const typesHtml=()=>`<div class="types">${MERK_TYPES.map(t=>`<div><b>${t[0]} ${t[1]}</b>${t[2]}<br><i class="muted small">z. B. ${esc(t[3])}</i></div>`).join("")}</div>`;
 let MF={bilder:false};
-ROUTES.merk=()=>{const k=scope(),idx=unitIdx(k).filter(i=>V[i].merk||imgOf(i)||(S.notes[V[i].id]||{}).merk);
+ROUTES.merk=()=>{const k=scope(),idx=scopeIdx().filter(i=>V[i].merk||imgOf(i)||(S.notes[V[i].id]||{}).merk);
   const withImg=idx.filter(i=>imgOf(i)),list=(MF.bilder?withImg:idx).slice().sort((a,b)=>(imgOf(b)?1:0)-(imgOf(a)?1:0));
-  app().innerHTML=`<button class="link" onclick="go('lernen')">← Lernen</button><h1>🧠 Eselsbrücken</h1><p class="muted">${esc(uLabel(k))} · Merkhilfen, die das Gehirn mag</p>
+  app().innerHTML=`<button class="link" onclick="go('lernen')">← Lernen</button><h1>🧠 Eselsbrücken</h1><p class="muted">${esc(scopeLabel())} · Merkhilfen, die das Gehirn mag</p>
   <details class="card" style="padding:14px 18px"><summary style="font-weight:700;cursor:pointer">So baust du eine gute Eselsbrücke</summary><div style="margin-top:12px">${typesHtml()}</div></details>
   <div class="seg" style="margin-bottom:14px"><button class="${!MF.bilder?"on":""}" onclick="MF.bilder=false;go('merk')">Alle (${idx.length})</button><button class="${MF.bilder?"on":""}" onclick="MF.bilder=true;go('merk')">🖼️ Mit Bild (${withImg.length})</button></div>
   <div class="mgal">${list.map(i=>{const v=V[i],img=imgOf(i),own=(S.notes[v.id]||{}).merk;return `<button class="mcard" onclick="wordSheet(${i})">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:""}
@@ -921,7 +934,7 @@ ROUTES.merk=()=>{const k=scope(),idx=unitIdx(k).filter(i=>V[i].merk||imgOf(i)||(
 
 /* Karteikarten */
 let FC=null;
-ROUTES.cards=()=>{if(!FC||FC.unit!==scope())FC={unit:scope(),dir:"en2de",items:pickWeighted(unitIdx(scope()),Math.min(12,unitIdx(scope()).length)),k:0,fl:false,known:0};drawCard()};
+ROUTES.cards=()=>{const sk=scopeKeys().join(",");if(!FC||FC.unit!==sk)FC={unit:sk,dir:"en2de",items:pickWeighted(scopeIdx(),Math.min(12,scopeIdx().length)),k:0,fl:false,known:0};drawCard()};
 function drawCard(){const f=FC;if(f.k>=f.items.length){app().innerHTML=`<button class="link" onclick="FC=null;go('lernen')">← Lernen</button><div class="card" style="text-align:center;padding:28px"><div style="font-size:54px">🃏</div><h1>Stapel durch!</h1>
   <p class="muted">${f.known} von ${f.items.length} gewusst.</p><button class="btn block" onclick="FC=null;go('cards')">Neuer Stapel</button></div>`;markLearnDay();return}
   const i=f.items[f.k],v=V[i],en=f.dir==="en2de",img=imgOf(i);
@@ -937,7 +950,7 @@ function rateCard(ok){const i=FC.items[FC.k];if(stage(i)===0)onDiscover(i);if(ok
 
 /* Paare */
 let PR=null;
-ROUTES.pairs=()=>{const idx=unitIdx(scope()),sel=[];for(const j of shuffle(idx)){if(sel.length>=6)break;if(sel.every(x=>!overlap(V[x],V[j])))sel.push(j)}
+ROUTES.pairs=()=>{const idx=scopeIdx(),sel=[];for(const j of shuffle(idx)){if(sel.length>=6)break;if(sel.every(x=>!overlap(V[x],V[j])))sel.push(j)}
   PR={n:sel.length,tiles:shuffle(sel.flatMap(i=>[{i,s:"en"},{i,s:"de"}])),first:null,done:0,moves:0,lock:false};
   app().innerHTML=`<button class="link" onclick="go('lernen')">← Lernen</button><h1>Paare finden</h1><p class="muted">Blau = Englisch. Finde das passende deutsche Wort.</p>
   <div class="row" style="margin-bottom:12px"><span class="chip grey">Züge: <b id="pm">0</b></span><span class="chip ok">Paare: <b id="pd">0</b> / ${PR.n}</span></div>
@@ -952,10 +965,10 @@ function tapPair(n){const t=PR.tiles[n],el=document.getElementById("t"+n);if(PR.
 
 /* Wortliste & Notizen */
 let WF={q:""};
-ROUTES.words=()=>{app().innerHTML=`<button class="link" onclick="go('lernen')">← Lernen</button><h1>Alle Wörter</h1><p class="muted">${esc(uLabel(scope()))}</p>
+ROUTES.words=()=>{app().innerHTML=`<button class="link" onclick="go('lernen')">← Lernen</button><h1>Alle Wörter</h1><p class="muted">${esc(scopeLabel())}</p>
   <input type="search" placeholder="Suchen …" value="${esc(WF.q)}" oninput="WF.q=this.value;drawWords()" style="margin-bottom:12px">
   <p class="small muted">Farben: <span class="art-der">der</span> · <span class="art-die">die</span> · <span class="art-das">das</span></p><div class="card list" id="wl"></div>`;drawWords()};
-function drawWords(){const q=WF.q.toLowerCase().trim(),idx=unitIdx(scope()).filter(i=>!q||(V[i].en+" "+V[i].de).toLowerCase().includes(q));
+function drawWords(){const q=WF.q.toLowerCase().trim(),idx=scopeIdx().filter(i=>!q||(V[i].en+" "+V[i].de).toLowerCase().includes(q));
   document.getElementById("wl").innerHTML=idx.length?idx.map(i=>`<button class="it" onclick="wordSheet(${i})"><span class="em">${esc(V[i].e)}</span>
   <span class="tx"><span class="en">${esc(V[i].en)}</span>${imgOf(i)?" 🖼️":""}${V[i].merk?" 🧠":""}<br><span class="de">${deHtml(V[i].de)}</span></span>
   <span style="text-align:right">${dots(stage(i))}${ready(i)?`<br><span class="chip ok" style="margin-top:4px">testbereit</span>`:""}</span></button>`).join(""):`<p class="muted">Nichts gefunden.</p>`}
