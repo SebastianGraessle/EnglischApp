@@ -717,7 +717,8 @@ function buildSession(k){const ks=Array.isArray(k)?k:[k],idx=ks.flatMap(unitIdx)
     newN=isCur?Math.min(tgt,Math.min(10,Math.max(5,Math.ceil(tgt/left)))):Math.min(5,tgt);
   MAX=Math.min(28,18+2*Math.max(0,newN-5));
   const fresh=idx.filter(i=>stage(i)===0).slice(0,newN);
-  const learning=idx.filter(i=>stage(i)>=1&&!ready(i)).sort((a,b)=>stage(b)-stage(a)||Wr(b).w-Wr(a).w||Wr(a).last-Wr(b).last);
+  const wob=i=>{const x=Wr(i);return x.w>x.r?1:0};
+  const learning=idx.filter(i=>stage(i)>=1&&!ready(i)).sort((a,b)=>wob(b)-wob(a)||stage(b)-stage(a)||Wr(b).w-Wr(a).w||Wr(a).last-Wr(b).last);
   const dueReady=idx.filter(i=>ready(i)&&Wr(i).due<=now).sort((a,b)=>Wr(a).due-Wr(b).due);
   let review=[];if(isCur){const old=S.done.flatMap(unitIdx);
     review=old.filter(i=>stage(i)>=1&&Wr(i).due<=now).sort((a,b)=>Wr(a).due-Wr(b).due).slice(0,2);
@@ -1043,8 +1044,15 @@ ROUTES.fortschritt=()=>{const c=curKey(),b=c?UNITS[c].buch:BOOKS[0],us=unitsOf(b
   ${c?(()=>{const idx=curIdx(),r=idx.filter(ready).length,s=idx.filter(i=>stage(i)>=4).length,neu=idx.filter(i=>stage(i)===0).length;
    return `<div class="card"><div class="row between"><h3>${esc(curLabel())}</h3><span class="chip">aktuell</span></div><div style="margin:8px 0">${bar(r,idx.length)}</div>
    <p class="small"><b>${r}</b> testbereit · <b>${idx.length-r-neu}</b> am Lernen · <b>${neu}</b> neu</p><p class="small muted">${s} davon schon „sicher“ über mehrere Tage</p></div>`})():""}
-  <div class="card"><h3>${esc(b)}</h3>${us.map(u=>{const free=fr.includes(u.key),s=u.idx.filter(i=>stage(i)>=4||ready(i)).length,res=S.results[u.key];
-    return `<div class="unitrow ${free?"":"muted"}"><div class="row between"><b>${free?"":"🔒 "}${esc(u.kap)}</b><span class="small">${free?Math.round(s/u.idx.length*100)+" %":"noch nicht dran"}${res?" · "+({gut:"😀",okay:"🙂",schwer:"😕"}[res]):""}</span></div>${free?`<div style="margin-top:6px">${bar(s,u.idx.length)}</div>`:""}</div>`}).join("")}</div>
+  ${(()=>{const pct=u=>{const s=u.idx.filter(i=>stage(i)>=4||ready(i)).length;return u.idx.length?s/u.idx.length:0},
+    weak=us.filter(u=>fr.includes(u.key)&&u.idx.length>=3&&u.idx.some(i=>stage(i)>=1)).sort((x,y)=>pct(x)-pct(y)).slice(0,3).filter(u=>pct(u)<1);
+    return fr.length>=4&&weak.length?`<div class="card"><h3>💪 Hier lohnt sich Üben</h3><p class="small muted" style="margin:0 0 8px">Die schwächsten Seiten:</p>${weak.map(u=>`<div class="row between unitrow"><span>${esc(UNITS[u.key].kap)}</span><b>${Math.round(pct(u)*100)} %</b></div>`).join("")}</div>`:""})()}
+  <div class="card"><h3>${esc(b)}</h3>${groupKeys(us.map(u=>u.key)).map(g=>{const gu=g.keys.map(k=>UNITS[k]),fu=gu.filter(u=>fr.includes(u.key)),tot=fu.reduce((a,u)=>a+u.idx.length,0),
+      sure=fu.reduce((a,u)=>a+u.idx.filter(i=>stage(i)>=4||ready(i)).length,0);
+    const row=u=>{const free=fr.includes(u.key),s=u.idx.filter(i=>stage(i)>=4||ready(i)).length,res=S.results[u.key];
+      return `<div class="unitrow ${free?"":"muted"}"><div class="row between"><b>${free?"":"🔒 "}${esc(grpOf(u.key).sub)}</b><span class="small">${free?Math.round(s/u.idx.length*100)+" %":"noch nicht dran"}${res?" · "+({gut:"😀",okay:"🙂",schwer:"😕"}[res]):""}</span></div>${free?`<div style="margin-top:6px">${bar(s,u.idx.length)}</div>`:""}</div>`};
+    if(gu.length<2)return gu.map(row).join("");
+    return `<details class="grp" style="margin:6px 0"><summary style="cursor:pointer;padding:8px 0"><div class="row between"><b>${esc(g.name)}</b><span class="small">${fu.length?Math.round(sure/Math.max(1,tot)*100)+" % · "+fu.length+" von "+gu.length+" Seiten dran":"noch nicht dran"}</span></div>${fu.length?`<div style="margin-top:6px">${bar(sure,tot)}</div>`:""}</summary>${gu.map(row).join("")}</details>`}).join("")}</div>
   </div><div>
   <div class="card"><h3>Diese Woche</h3><div class="grid3" style="margin-top:10px">${statBox(learnDays,"Lerntage")}${statBox(answers,"Antworten")}${statBox(newW,"neue Wörter")}</div>
    <div class="row" style="justify-content:space-between;margin-top:14px;flex-wrap:nowrap">${week.map(x=>`<div style="text-align:center;flex:1"><div style="height:46px;display:flex;align-items:flex-end;justify-content:center"><div style="width:60%;max-width:22px;border-radius:6px;background:${x.a?"var(--p)":"var(--line)"};height:${Math.max(4,Math.min(46,x.a*2))}px"></div></div><span class="small muted">${wdName(x.d)}</span></div>`).join("")}</div></div>
@@ -1143,7 +1151,7 @@ function doImport(replace){if(!IMP)return;if(replace&&!confirm("Wirklich ALLE Ki
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 const fromLink=readSetupHash();
 if(P.active&&activeProfile()){S=loadData(P.active);IMG=loadImgs(P.active)}else P.active=null;
-if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const l=[...new Set(V.map(v=>v.bild).filter(x=>/^[\w.\/-]+$/.test(x)))];if(r.active&&l.length)r.active.postMessage({cache:l})}).catch(()=>{});
 (async()=>{
   if(C&&!P.list.length){app().innerHTML=`<div class="card" style="text-align:center">☁️ Lade Lernstand …</div>`;await syncNow();if(!P.active&&P.list.length){P.active=P.list[0].id;S=loadData(P.active);IMG=loadImgs(P.active);ls.set(K.prof,JSON.stringify(P))}}
   go(P.active?(S.unit&&UNITS[S.unit.key]?"heute":"unit"):(P.list.length?"profiles":"newProfile"));
