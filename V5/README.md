@@ -1,4 +1,4 @@
-# English Adventure – Version 3.1
+# English Adventure – Version 5.0 (Mehrfachauswahl von Units)
 
 Vokabel-App für Englisch. Läuft im Browser (GitHub Pages), ohne Konto.
 **Standard: Der Lernstand wird nur auf dem Gerät gespeichert.**
