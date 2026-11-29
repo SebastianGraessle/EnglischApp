@@ -236,6 +236,59 @@ body.focus #nav,body.nonav #nav{display:none}
   .answer{font-size:24px}
 }
 @media(min-width:900px){main{max-width:980px}}
+/* ===== V5: Fußball-Design (aktiv, wenn das Kind das ⚽-Bild gewählt hat) ===== */
+body.fussball{--p:#0B8F3F;--p-d:#066A2C;--p-l:#E3F6E9;--p-m:#B3E5C5;--bg:#E6F5EB;--line:#C9E6D3;--m:#4B6A58;
+  background:repeating-linear-gradient(90deg,#E4F4E9 0 58px,#D5EDDC 58px 116px);background-attachment:fixed}
+body.fussball h1{font-style:italic;font-weight:900;letter-spacing:-.01em}
+body.fussball #top{background:linear-gradient(180deg,#07521F,#0A7A37);border-bottom:3px solid #fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.fussball #top .nm{color:#fff}
+body.fussball #top .nm small{color:#B9EFC9}
+body.fussball #top .av{background:#fff;border-color:#fff;animation:ballbob 1.6s ease-in-out infinite}
+@keyframes ballbob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(-18deg)}50%{transform:translateY(0) scaleY(.9) scaleX(1.06) rotate(-30deg)}}
+body.fussball .pill{background:#0C1812;border:1px solid #2C4C3A;color:#FFD84D;font-variant-numeric:tabular-nums;letter-spacing:.02em;box-shadow:inset 0 0 8px rgba(255,216,77,.12)}
+body.fussball #nav{background:#07521F;border-top:3px solid #fff}
+body.fussball #nav button{color:#B9EFC9}
+body.fussball #nav button.on{color:#FFD84D}
+body.fussball #nav .ic{filter:grayscale(1) brightness(1.6)}
+body.fussball #nav button.on .ic{filter:none}
+body.fussball .hero{background:radial-gradient(circle at 100% 50%,transparent 0 56px,rgba(255,255,255,.6) 56px 58px,transparent 59px),repeating-linear-gradient(90deg,#0F9C47 0 40px,#0B8A3B 40px 80px);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),0 12px 30px rgba(6,106,44,.35)}
+body.fussball .hero .btn{color:#066A2C}
+body.fussball .bar{overflow:visible;height:12px}
+body.fussball .bar>div{background:repeating-linear-gradient(90deg,#1BAE52 0 14px,#0E8F3E 14px 28px);position:relative;min-width:12px}
+body.fussball .hero .bar>div{background:repeating-linear-gradient(90deg,#fff 0 14px,#E3F6E9 14px 28px)}
+body.fussball .bar>div::after{content:"⚽";position:absolute;right:-8px;top:50%;transform:translateY(-52%);font-size:16px;line-height:1}
+body.fussball .card{border:1px solid #fff}
+body.fussball .btn.ok{background:#0B8F3F}
+/* Effekte */
+#fx{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+#fx .fxb,#fx .fxe{position:absolute;left:0;top:0;line-height:1;will-change:transform,opacity}
+#fx .fxt{position:absolute;font-weight:900;font-style:italic;color:#FFE14D;-webkit-text-stroke:2px #07521F;text-shadow:0 3px 0 #07521F;white-space:nowrap}
+#fx .fxbig{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-style:italic;font-size:min(19vw,96px);letter-spacing:.03em;color:#FFE14D;-webkit-text-stroke:4px #07521F;paint-order:stroke fill;text-shadow:0 7px 0 #07521F,0 14px 26px rgba(0,0,0,.35)}
+/* Easter Egg */
+#eren{position:fixed;right:6px;bottom:calc(var(--navh) + 4px + env(safe-area-inset-bottom));width:min(82vw,400px,58vh);z-index:120;background:none;border:0;padding:0;cursor:pointer;transform-origin:50% 100%;animation:erenIn .7s cubic-bezier(.2,1.4,.4,1) both,erenIdle 2.2s ease-in-out .7s infinite}
+#eren svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+#eren .bubble{position:absolute;left:0;top:-4%;background:#fff;color:#1F2A6B;font-weight:900;font-size:clamp(16px,5.2vw,30px);border-radius:18px 18px 18px 4px;padding:.3em .7em;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:bub .5s ease-in-out infinite alternate}
+@keyframes bub{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1) rotate(3deg)}}
+@keyframes erenIn{from{transform:translateY(130%) scale(.6) rotate(-14deg)}to{transform:none}}
+@keyframes erenIdle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-7px)}}
+#eren .armR{transform-box:view-box;transform-origin:138px 132px;animation:wave .45s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+#eren .lid{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 0;animation:blink 3.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+#eren.laugh svg{animation:jig .11s linear infinite alternate}
+#eren .puff{transform-box:view-box;transform-origin:100px 60px;animation:fluff 1.5s ease-in-out infinite alternate}
+@keyframes fluff{from{transform:scale(1)}to{transform:scale(1.035,1.02)}}
+#eren.laugh .puff{animation-duration:.18s}
+#eren .mouth{transform-box:view-box;transform-origin:100px 104px}
+#eren.laugh .mouth{animation:ha .175s ease-in-out infinite alternate}
+@keyframes ha{from{transform:scaleY(.55)}to{transform:scaleY(1.2)}}
+#eren.laugh .lid{animation:none;transform:scaleY(.5)}
+#eren .tear{opacity:0;transform-box:fill-box}
+#eren.laugh .tear{animation:tear .5s ease-in infinite}
+@keyframes tear{0%{opacity:0;transform:translateY(0)}25%{opacity:.95}100%{opacity:0;transform:translateY(26px)}}
+@keyframes jig{from{transform:rotate(-4deg) scale(1.04)}to{transform:rotate(4deg) scale(.99)}}
+@media (prefers-reduced-motion:reduce){#eren,#eren .armR,#eren .lid,#eren .bubble,#eren .puff,body.fussball #top .av{animation:none}}
 </style>
 </head>
 <body>
@@ -283,6 +336,10 @@ const UK=Object.keys(UNITS);const ukIdx=k=>UK.indexOf(k);
 const unitsOf=b=>Object.values(UNITS).filter(u=>u.buch===b).sort((a,c)=>natSort(a.kap,c.kap));
 const uLabel=k=>{const u=UNITS[k];return u?u.buch+" · "+u.kap:"–"};
 const uShort=k=>{const u=UNITS[k];return u?u.kap:"–"};
+/* V5: Seiten nach Unit gruppieren ("Unit 1 · p.26" -> Gruppe "Unit 1", Seite "p.26") */
+const grpOf=k=>{const u=UNITS[k],i=u.kap.indexOf(" · ");return{name:(BOOKS.length>1?u.buch+" · ":"")+(i>0?u.kap.slice(0,i):u.kap),sub:i>0?u.kap.slice(i+3):u.kap}};
+const groupKeys=keys=>{const g=[];keys.forEach(k=>{const o=grpOf(k);let x=g.find(y=>y.name===o.name);if(!x)g.push(x={name:o.name,keys:[]});x.keys.push(k)});return g};
+const nW=n=>n===1?"1 Wort":n+" Wörter";
 
 /* =====================================================================
    2. STRENGE ANTWORTPRÜFUNG (wie die Lehrerin)
@@ -391,7 +448,8 @@ function sanitize(d){const o=blank();if(!d||typeof d!=="object")return o;const n
     units:Array.isArray(t.units)?t.units.map(str).slice(0,50):[],score:num(t.score),total:num(t.total),wrong:Array.isArray(t.wrong)?t.wrong.map(str).slice(0,200):[]}));
   if(Array.isArray(d.badges))o.badges=d.badges.map(str).filter(b=>BADGES.some(x=>x.id===b));
   if(d.stories&&typeof d.stories==="object")Object.keys(d.stories).forEach(k=>{if(typeof d.stories[k]==="number")o.stories[str(k).slice(0,100)]=d.stories[k]});
-  if(d.unit&&typeof d.unit==="object"&&UNITS[d.unit.key])o.unit={key:d.unit.key,test:DS.test(d.unit.test)?d.unit.test:null,set:DS.test(d.unit.set)?d.unit.set:null};
+  if(d.unit&&typeof d.unit==="object"&&UNITS[d.unit.key]){const ks=Array.isArray(d.unit.keys)?d.unit.keys.filter(k=>UNITS[k]):[];if(!ks.includes(d.unit.key))ks.unshift(d.unit.key);
+    o.unit={key:d.unit.key,keys:[...new Set(ks)],test:DS.test(d.unit.test)?d.unit.test:null,set:DS.test(d.unit.set)?d.unit.set:null}};
   if(Array.isArray(d.done))o.done=d.done.filter(k=>UNITS[k]);
   o.scope=UNITS[d.scope]?d.scope:null;
   if(d.day&&typeof d.day==="object")o.day={date:DS.test(d.day.date)?d.day.date:null,sessions:num(d.day.sessions),intro:num(d.day.intro),answers:num(d.day.answers),correct:num(d.day.correct),plan:num(d.day.plan,-1),target:d.day.target==null?null:num(d.day.target)};
@@ -522,20 +580,27 @@ function addXp(n){S.xp+=n;save();updateHeader()}
    ===================================================================== */
 const curKey=()=>S.unit&&UNITS[S.unit.key]?S.unit.key:null;
 const unitIdx=k=>UNITS[k]?UNITS[k].idx:[];
-const freedUnits=()=>{const c=curKey();const all=[...S.done.filter(k=>UNITS[k]&&k!==c)];if(c)all.unshift(c);return all};
+/* V5: mehrere Units gleichzeitig dran. curKey() = Haupt-Unit (für Geschichte/Testergebnis), curKeys() = alle gewählten */
+const curKeys=()=>{const c=curKey();if(!c)return[];const ks=(S.unit.keys||[]).filter(k=>UNITS[k]);return ks.includes(c)?ks:[c,...ks]};
+const curIdx=()=>curKeys().flatMap(unitIdx);
+const curLabel=()=>{const ks=curKeys();if(ks.length<=1)return uLabel(curKey());const u=ks.map(k=>UNITS[k]),sp=x=>x.kap.split(" · "),
+  grp=[];u.forEach(x=>{const [h,...r]=sp(x),t=r.join(" · "),g=grp.find(y=>y.h===h);g?g.t.push(t||h):grp.push({h,t:[t]})});
+  const txt=grp.map(g=>g.t.length>4?g.h+" · "+g.t.length+" Seiten ("+g.t[0]+" … "+g.t[g.t.length-1]+")":g.h+(g.t.some(Boolean)?" · "+g.t.filter(Boolean).join(", "):"")).join(" + ");return u[0].buch+" · "+txt};
+const isCurSet=ks=>{const c=curKeys();return c.length>0&&ks.length===c.length&&ks.every(k=>c.includes(k))};
+const freedUnits=()=>{const cs=curKeys();return[...cs,...S.done.filter(k=>UNITS[k]&&!cs.includes(k))]};
 const daysLeft=()=>S.unit&&S.unit.test?dayDiff(today(),S.unit.test):null;
 function phase(dl){if(dl===null)return{n:"Lernen",t:"Jeden Tag ein bisschen"};if(dl<0)return{n:"Vorbei",t:"Der Test ist geschrieben"};
   if(dl===0)return{n:"Testtag",t:"Kurz aufwärmen"};if(dl===1)return{n:"Generalprobe",t:"Alles wie im Test"};
   if(dl===2)return{n:"Abrufen",t:"Alles aus dem Kopf"};return{n:"Entdecken",t:"Neue Wörter kennenlernen"}}
-function newTargetToday(k){const idx=unitIdx(k),nNew=idx.filter(i=>stage(i)===0).length;touchDay();if(k!==curKey())return Math.min(nNew,6);
+function newTargetToday(k){const ks=Array.isArray(k)?k:[k],idx=ks.flatMap(unitIdx),nNew=idx.filter(i=>stage(i)===0).length;touchDay();if(!isCurSet(ks))return Math.min(nNew,6);
   if(S.day.plan>=0)return Math.max(0,S.day.plan-S.day.intro);
   const dl=daysLeft();let target;
   if(dl===null)target=6;else if(dl<=1)target=nNew;else target=Math.ceil(nNew/Math.max(1,dl-2));
-  target=Math.min(nNew,Math.max(Math.min(nNew,3),Math.min(target,15)));S.day.plan=target+S.day.intro;save();return target}
-function workLeft(k){return unitIdx(k).reduce((a,i)=>{if(ready(i))return a;const w=Wr(i);if(w.st===0)return a+4;
+  target=Math.min(nNew,Math.max(Math.min(nNew,3),Math.min(target,40)));S.day.plan=target+S.day.intro;save();return target}
+function workLeft(k){return(Array.isArray(k)?k:[k]).flatMap(unitIdx).reduce((a,i)=>{if(ready(i))return a;const w=Wr(i);if(w.st===0)return a+4;
   const miss=(w.ok.de2en!==true)+(w.ok.en2de!==true);return a+Math.max(miss,w.days.length<2?1:0,1)},0)}
-function roundsToday(){const k=curKey(),dl=daysLeft();if(!k)return 1;if(dl===null||dl<=1)return 1;
-  return Math.min(3,Math.max(1,Math.ceil(workLeft(k)/Math.max(1,dl-1)/16)))}
+function roundsToday(){const k=curKeys(),dl=daysLeft();if(!k.length)return 1;if(dl===null||dl<=1)return 1;
+  return Math.min(6,Math.max(1,Math.ceil(workLeft(k)/Math.max(1,dl-1)/16)))}
 
 /* =====================================================================
    7. HELFER
@@ -547,11 +612,106 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const bar=(a,b)=>`<div class="bar"><div style="width:${b?Math.round(a/b*100):0}%"></div></div>`;
 const dots=st=>`<span class="dots" title="${STAGE[st]}">${[1,2,3,4,5].map(n=>`<i class="${st>=n?"on":""}"></i>`).join("")}</span>`;
 let tT=null;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2600)}
-function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=["#5B4BDB","#22A355","#F59E0B","#EC4899","#3B82F6"];
+function confetti(){if(FB())return bigGoal();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=["#5B4BDB","#22A355","#F59E0B","#EC4899","#3B82F6"];
   for(let k=0;k<70;k++){const d=document.createElement("div");d.className="cf";d.style.left=Math.random()*100+"vw";d.style.background=c[k%c.length];
   d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
-let AC=null;function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();(ok?[660,880]:[300,240]).forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();
+let AC=null;function beep(ok){if(FB())fxShot(ok);try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();(ok?[660,880]:[300,240]).forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();
   o.type="sine";o.frequency.value=f;const t=AC.currentTime+k*.11;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.18)})}catch(e){}}
+/* =====================================================================
+   V5: FUSSBALL-DESIGN + EFFEKTE + EASTER EGG
+   ===================================================================== */
+const FB=()=>document.body.classList.contains("fussball");
+const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const okWords=()=>FB()?["Tor!","Volltreffer!","Super Schuss!","Traumpass!","Genau!"]:["Richtig!","Super!","Genau!","Stark!"];
+function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
+function fxLayer(){let l=document.getElementById("fx");if(!l){l=document.createElement("div");l.id="fx";document.body.appendChild(l)}return l}
+let FXN=0;
+function goalSvg(w){const id="nt"+(++FXN);return `<svg viewBox="0 0 120 80" width="${w}" height="${Math.round(w*2/3)}" style="display:block;overflow:visible"><defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/></pattern></defs><g class="net" style="transform-box:fill-box;transform-origin:50% 0"><rect x="6" y="8" width="108" height="70" fill="rgba(0,0,0,.22)"/><rect x="6" y="8" width="108" height="70" fill="url(#${id})"/></g><path d="M6 80V8H114V80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+const mk=(cls,html,css)=>{const e=document.createElement("div");e.className=cls;if(html)e.innerHTML=html;if(css)e.style.cssText=css;return e};
+/* kleiner Schuss bei jeder Antwort: richtig = Tor, falsch = knapp daneben (Pfosten) */
+function fxShot(ok){if(RM())return;const L=fxLayer(),W=innerWidth,H=innerHeight,gw=Math.round(Math.min(130,W*.34)),gt=78;
+  const box=mk("fxe",goalSvg(gw),`right:12px;left:auto;top:${gt}px;opacity:0`);L.appendChild(box);
+  const gx=W-12-gw/2,gy=gt+gw*.36,tx=gx-17,ty=gy-17,sx=22,sy=H-150,mx=(sx+tx)/2,my=Math.min(sy,ty)-80;
+  const ball=mk("fxb","⚽","font-size:34px");L.appendChild(ball);
+  box.animate([{opacity:0,transform:"scale(.85)"},{opacity:1,transform:"scale(1)"}],{duration:140,fill:"forwards"});
+  const T=(x,y,r,s,o)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`,opacity:o==null?1:o});
+  let kf,dur,hit;
+  if(ok){kf=[T(sx,sy,0,1),T(mx,my,360,.85),T(tx,ty,720,.55)];dur=520;hit=500}
+  else{const px=gx-gw/2+6;kf=[T(sx,sy,0,1),T(mx,my,300,.85),T(px-10,ty+14,520,.6),T(px-100,ty+110,-160,.85,0)];kf[1].offset=.4;kf[2].offset=.58;dur=950;hit=560}
+  ball.animate(kf,{duration:dur,easing:"cubic-bezier(.2,.65,.3,1)",fill:"forwards"});
+  const lbl=mk("fxt",ok?"TOR!":"Fast!",`right:${12+gw/2-(ok?30:34)}px;top:${gt+gw*.7+2}px;font-size:22px;opacity:0`);L.appendChild(lbl);
+  setTimeout(()=>{const net=box.querySelector(".net");
+    if(ok&&net)net.animate([{transform:"scale(1)"},{transform:"scale(1.1,1.22)"},{transform:"scale(.97,.94)"},{transform:"scale(1)"}],{duration:520});
+    lbl.animate([{opacity:0,transform:"scale(.3) rotate(-10deg)"},{opacity:1,transform:"scale(1.25) rotate(-4deg)",offset:.6},{opacity:1,transform:"scale(1) rotate(-4deg)"}],{duration:300,fill:"forwards"})},hit);
+  setTimeout(()=>{[box,ball,lbl].forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:260,fill:"forwards"}));setTimeout(()=>[box,ball,lbl].forEach(e=>e.remove()),280)},ok?1100:1300)}
+/* großer Jubel am Ende einer Runde: Ball fliegt in Höchstgeschwindigkeit ins Tor */
+function bigGoal(){const L=fxLayer(),W=innerWidth,H=innerHeight,wrap=mk("fxw","","position:absolute;inset:0");L.appendChild(wrap);
+  if(RM()){wrap.appendChild(mk("fxbig","TOR!",`top:${H*.3}px`));setTimeout(()=>wrap.remove(),1800);return}
+  const gw=Math.round(Math.min(W*.9,440)),gtop=Math.round(H*.14);
+  const dim=mk("fxe","","inset:0;left:0;top:0;width:100%;height:100%;background:radial-gradient(circle at 50% 30%,rgba(255,250,200,.55),rgba(4,40,20,.82) 72%);opacity:0");wrap.appendChild(dim);
+  dim.animate([{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.78},{opacity:0}],{duration:3200,fill:"forwards"});
+  const goal=mk("fxe",goalSvg(gw),`left:${(W-gw)/2}px;top:${gtop}px;opacity:0`);wrap.appendChild(goal);
+  goal.animate([{opacity:0,transform:"scale(.7)"},{opacity:1,transform:"scale(1)"}],{duration:160,fill:"forwards"});
+  const tx=W/2-32+(Math.random()*60-30),ty=gtop+gw*.3-32,sx=W/2-32,sy=H+10,F=(s,x,y,r,sc,o)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`,opacity:o});
+  for(let k=5;k>=0;k--){const gh=mk("fxb","⚽",`font-size:64px;filter:${k?"blur(2px)":"none"}`);wrap.appendChild(gh);
+    gh.animate([F(0,sx,sy,0,1.4,k?.5-k*.07:1),F(0,tx,ty,900,.62,k?.5-k*.07:1)],{duration:300,delay:60+k*24,easing:"cubic-bezier(.05,.85,.2,1)",fill:"both"});
+    if(!k)gh.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],{duration:1400,delay:360,fill:"forwards"})}
+  setTimeout(()=>{const net=goal.querySelector(".net");
+    if(net)net.animate([{transform:"scale(1)"},{transform:"scale(1.18,1.4)"},{transform:"scale(.94,.9)"},{transform:"scale(1.05,1.12)"},{transform:"scale(1)"}],{duration:900});
+    const fl=mk("fxe","","inset:0;left:0;top:0;width:100%;height:100%;background:#fff;opacity:0");wrap.appendChild(fl);fl.animate([{opacity:.75},{opacity:0}],{duration:260,fill:"forwards"});
+    document.body.animate([{transform:"translate(0,0)"},{transform:"translate(-7px,4px)"},{transform:"translate(6px,-5px)"},{transform:"translate(-4px,3px)"},{transform:"translate(3px,-2px)"},{transform:"translate(0,0)"}],{duration:420});
+    const t=mk("fxbig","TOOOOR!",`top:${gtop+gw*.7+14}px`);wrap.appendChild(t);
+    t.animate([{opacity:0,transform:"scale(.2) rotate(-14deg)"},{opacity:1,transform:"scale(1.3) rotate(-6deg)",offset:.45},{transform:"scale(1) rotate(-5deg)",offset:.7},{transform:"scale(1.06) rotate(-5deg)",offset:.85},{opacity:1,transform:"scale(1) rotate(-5deg)"}],{duration:900,fill:"forwards"});
+    for(let k=0;k<42;k++){const s=16+Math.random()*20,x=Math.random()*W,e=mk("fxe",k%7?"⚽":"🏆",`font-size:${s}px`);wrap.appendChild(e);
+      const d=1700+Math.random()*1500;e.animate([{transform:`translate(${x}px,-50px) rotate(0)`},{transform:`translate(${x+(Math.random()*120-60)}px,${H+60}px) rotate(${Math.random()*900-450}deg)`}],{duration:d,delay:Math.random()*700,easing:"cubic-bezier(.3,.1,.6,1)",fill:"backwards"})}
+    },330);
+  crowd();
+  setTimeout(()=>{wrap.animate([{opacity:1},{opacity:0}],{duration:400,fill:"forwards"});setTimeout(()=>wrap.remove(),420)},3300)}
+function crowd(){try{const C=ac(),t=C.currentTime+.3,len=2.3,buf=C.createBuffer(1,Math.floor(C.sampleRate*len),C.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const s=C.createBufferSource();s.buffer=buf;const f=C.createBiquadFilter();f.type="bandpass";f.frequency.setValueAtTime(600,t);f.frequency.linearRampToValueAtTime(1400,t+.7);f.Q.value=.7;
+  const g=C.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.4,t+.3);g.gain.setValueAtTime(.4,t+1);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f);f.connect(g);g.connect(C.destination);s.start(t);
+  [0,.34].forEach(dt=>{const o=C.createOscillator(),og=C.createGain(),l=C.createOscillator(),lg=C.createGain(),a=t-.2+dt;o.type="sine";o.frequency.value=3000;l.frequency.value=36;lg.gain.value=70;l.connect(lg);lg.connect(o.frequency);
+    og.gain.setValueAtTime(.0001,a);og.gain.exponentialRampToValueAtTime(.1,a+.02);og.gain.exponentialRampToValueAtTime(.0001,a+.24);o.connect(og);og.connect(C.destination);o.start(a);o.stop(a+.26);l.start(a);l.stop(a+.26)})}catch(e){}}
+/* ---------- Easter Egg: "666" im Elternfeld ---------- */
+function laugh(n,C){try{C=C||ac();const out=C.createGain();out.gain.value=.9;const comp=C.createDynamicsCompressor();out.connect(comp);comp.connect(C.destination);const t0=C.currentTime+.03,cnt=n||8;
+  for(let k=0;k<cnt;k++){const t=t0+k*.175,f0=(k%2?250:285)-k*5,o=C.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(f0*1.3,t);o.frequency.exponentialRampToValueAtTime(f0*.82,t+.14);
+    const v=C.createOscillator(),vg=C.createGain();v.frequency.value=22;vg.gain.value=9;v.connect(vg);vg.connect(o.frequency);
+    const f1=C.createBiquadFilter(),f2=C.createBiquadFilter();f1.type=f2.type="bandpass";f1.frequency.value=850;f2.frequency.value=1650;f1.Q.value=f2.Q.value=4;
+    const g=C.createGain(),pk=2.4-k*.1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.15);
+    o.connect(f1);o.connect(f2);f1.connect(g);f2.connect(g);g.connect(out);o.start(t);v.start(t);o.stop(t+.17);v.stop(t+.17);
+    const nb=C.createBuffer(1,Math.floor(C.sampleRate*.05),C.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*(1-i/nd.length);
+    const ns=C.createBufferSource();ns.buffer=nb;const nf=C.createBiquadFilter();nf.type="highpass";nf.frequency.value=2200;const ng=C.createGain();ng.gain.value=.25;ns.connect(nf);nf.connect(ng);ng.connect(out);ns.start(t-.01)}
+  return t0+cnt*.175}catch(e){return 0}}
+const EREN_SVG=`<svg viewBox="0 0 200 250" aria-hidden="true">
+<ellipse cx="100" cy="242" rx="54" ry="8" fill="rgba(0,0,0,.2)"/>
+<rect x="68" y="186" width="24" height="40" rx="10" fill="#2B3A8C"/><rect x="108" y="186" width="24" height="40" rx="10" fill="#2B3A8C"/>
+<ellipse cx="76" cy="231" rx="22" ry="10" fill="#fff" stroke="#1F2A6B" stroke-width="3"/><ellipse cx="124" cy="231" rx="22" ry="10" fill="#fff" stroke="#1F2A6B" stroke-width="3"/>
+<g><path d="M62 134C38 142 30 160 34 176" stroke="#FFD23F" stroke-width="21" stroke-linecap="round" fill="none"/><circle cx="34" cy="180" r="11" fill="#19B5C8"/></g>
+<g class="armR"><path d="M138 134C162 128 172 106 168 86" stroke="#FFD23F" stroke-width="21" stroke-linecap="round" fill="none"/><circle cx="167" cy="79" r="11" fill="#19B5C8"/></g>
+<path d="M56 130Q100 112 144 130L148 198Q100 210 52 198Z" fill="#FFD23F" stroke="#E0A800" stroke-width="3"/>
+<text x="100" y="172" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="900" font-size="31" fill="#1F2A6B">Eren</text>
+<g class="puff"><circle cx="100" cy="32" r="40" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="64" cy="44" r="30" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="136" cy="44" r="30" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="46" cy="66" r="22" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="154" cy="66" r="22" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="80" cy="12" r="26" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="120" cy="12" r="26" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="100" cy="2" r="20" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="100" cy="32" r="40" fill="#E2301F"/><circle cx="64" cy="44" r="30" fill="#E2301F"/><circle cx="136" cy="44" r="30" fill="#E2301F"/><circle cx="46" cy="66" r="22" fill="#E2301F"/><circle cx="154" cy="66" r="22" fill="#E2301F"/><circle cx="80" cy="12" r="26" fill="#E2301F"/><circle cx="120" cy="12" r="26" fill="#E2301F"/><circle cx="100" cy="2" r="20" fill="#E2301F"/><circle cx="92" cy="22" r="11" fill="#F4614F" opacity=".75"/><circle cx="122" cy="16" r="8" fill="#F4614F" opacity=".75"/><circle cx="66" cy="38" r="8" fill="#F4614F" opacity=".75"/><circle cx="138" cy="40" r="9" fill="#F4614F" opacity=".75"/><circle cx="104" cy="44" r="7" fill="#F4614F" opacity=".75"/></g>
+<ellipse cx="46" cy="86" rx="10" ry="15" fill="#19B5C8"/><ellipse cx="154" cy="86" rx="10" ry="15" fill="#19B5C8"/>
+<circle cx="100" cy="80" r="54" fill="#19B5C8"/>
+<g class="puff"><circle cx="76" cy="44" r="13" fill="#E2301F"/><circle cx="100" cy="40" r="15" fill="#E2301F"/><circle cx="124" cy="44" r="13" fill="#E2301F"/><circle cx="98" cy="36" r="6" fill="#F4614F" opacity=".8"/><circle cx="74" cy="40" r="5" fill="#F4614F" opacity=".8"/></g>
+<ellipse cx="80" cy="78" rx="15" ry="18" fill="#fff"/><ellipse cx="120" cy="78" rx="15" ry="18" fill="#fff"/>
+<circle cx="83" cy="82" r="8" fill="#111"/><circle cx="117" cy="82" r="8" fill="#111"/><circle cx="86" cy="78" r="2.8" fill="#fff"/><circle cx="120" cy="78" r="2.8" fill="#fff"/>
+<ellipse class="lid" cx="80" cy="78" rx="16" ry="19" fill="#19B5C8"/><ellipse class="lid" cx="120" cy="78" rx="16" ry="19" fill="#19B5C8"/>
+<path d="M62 56Q78 45 95 58M105 58Q122 45 138 56" stroke="#1F2A6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="100" cy="94" r="6" fill="#12909F"/><circle cx="64" cy="104" r="9" fill="#FF8FA8" opacity=".6"/><circle cx="136" cy="104" r="9" fill="#FF8FA8" opacity=".6"/>
+<g class="mouth"><path d="M66 104Q100 148 134 104Z" fill="#6B1730"/><path d="M72 106Q100 114 128 106L124 116Q100 122 76 116Z" fill="#fff"/><ellipse cx="100" cy="128" rx="13" ry="7" fill="#FF6B8A"/></g>
+<path class="tear" d="M62 92q-6 11 0 15q6-4 0-15z" fill="#8FE3FF"/><path class="tear" d="M138 92q-6 11 0 15q6-4 0-15z" fill="#8FE3FF"/>
+</svg>`;
+function erenEgg(){if(document.getElementById("eren"))return;const b=document.createElement("button");b.id="eren";b.setAttribute("aria-label","Eren-Wicht, antippen zum Wegschicken");
+  b.innerHTML=`<span class="bubble">Hahaha!</span>${EREN_SVG}`;document.body.appendChild(b);
+  b.classList.add("laugh");const end=laugh(8);setTimeout(()=>b.classList.remove("laugh"),1500);
+  const iv=setInterval(()=>{if(!document.body.contains(b)||b.dataset.bye){clearInterval(iv);return}b.classList.add("laugh");laugh(8);setTimeout(()=>{if(!b.dataset.bye)b.classList.remove("laugh")},1500)},4200);
+  b.addEventListener("click",()=>{if(b.dataset.bye)return;b.dataset.bye=1;b.classList.add("laugh");laugh(10);const bub=b.querySelector(".bubble");if(bub)bub.textContent="Tschüss!";
+    if(!RM()){const r=b.getBoundingClientRect(),L=fxLayer();for(let k=0;k<14;k++){const e=mk("fxe",k%2?"✨":"⭐",`font-size:${14+Math.random()*14}px`);L.appendChild(e);
+      e.animate([{transform:`translate(${r.left+r.width/2}px,${r.top+r.height/2}px) scale(.3)`,opacity:1},{transform:`translate(${r.left+r.width/2+(Math.random()*260-130)}px,${r.top+r.height/2+(Math.random()*260-150)}px) scale(1.2) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1100,easing:"ease-out",fill:"forwards"});setTimeout(()=>e.remove(),1150)}}
+    const an=b.animate([{transform:"none",opacity:1},{transform:"translateY(-26px) rotate(14deg) scale(1.15)",opacity:1,offset:.3},{transform:"translateY(30px) rotate(-20deg) scale(0)",opacity:0}],{duration:1500,easing:"ease-in-out",fill:"forwards"});
+    an.onfinish=()=>b.remove();setTimeout(()=>b.remove(),1700)})}
 function openSheet(html){document.getElementById("sheetIn").innerHTML=html;document.getElementById("sheet").classList.add("on")}
 function closeSheet(){document.getElementById("sheet").classList.remove("on")}
 const imgOf=i=>IMG[V[i].id]||V[i].bild||"";
@@ -592,9 +752,9 @@ function go(r,arg){closeSheet();window.scrollTo(0,0);
   const tab={eltern:"fortschritt",cards:"lernen",pairs:"lernen",words:"lernen",story:"lernen",merk:"lernen",unit:"heute",profiles:"heute"}[r]||r;
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.r===tab));
   updateHeader();setSync(SYNCST.state,SYNCST.msg);ROUTES[r](arg)}
-function updateHeader(){const p=activeProfile();
+function updateHeader(){const p=activeProfile();document.body.classList.toggle("fussball",!!p&&p.avatar==="⚽");
   document.getElementById("hAv").textContent=p?p.avatar:"🙂";
-  document.getElementById("hNm").innerHTML=p?esc(p.name)+(curKey()?`<small>${esc(uLabel(curKey()))}</small>`:""):"English Adventure";
+  document.getElementById("hNm").innerHTML=p?esc(p.name)+(curKey()?`<small>${esc(curLabel())}</small>`:""):"English Adventure";
   document.getElementById("hStr").textContent="🔥 "+(p?curStreak():0);document.getElementById("hXp").textContent="⭐ "+(p?S.xp:0)}
 function noData(){app().innerHTML=`<div class="card"><h1>Keine Vokabeln gefunden</h1><p>Die Datei <b>vokabeln.js</b> fehlt oder hat einen Fehler (z. B. fehlendes Komma oder Anführungszeichen).</p><p class="muted small">Am Computer zeigt die Konsole (F12) die genaue Zeile.</p></div>`}
 
@@ -622,64 +782,75 @@ function saveNP(){const name=document.getElementById("pn").value.trim().slice(0,
    11. UNIT DER WOCHE FESTLEGEN
    ===================================================================== */
 let US=null;
-ROUTES.unit=()=>{const c=curKey();US={buch:c?UNITS[c].buch:BOOKS[0],key:c,test:S.unit&&S.unit.test||"",done:new Set(S.done)};drawUnit()};
-function drawUnit(){const us=unitsOf(US.buch),selPos=us.findIndex(u=>u.key===US.key),t=today();
-  const earlier=selPos>0?us.slice(0,selPos):[];
+ROUTES.unit=()=>{const c=curKey();US={buch:c?UNITS[c].buch:BOOKS[0],sel:new Set(curKeys()),test:S.unit&&S.unit.test||"",done:new Set(S.done),manual:!!S.unit};drawUnit()};
+const usPrimary=()=>{const ks=[...US.sel].sort((a,b)=>ukIdx(a)-ukIdx(b));return ks[0]||null};
+const usEarlier=()=>{const us=unitsOf(US.buch),pos=us.findIndex(u=>US.sel.has(u.key));return pos>0?us.slice(0,pos).filter(u=>!US.sel.has(u.key)):[]};
+function drawUnit(){const us=unitsOf(US.buch),t=today(),earlier=usEarlier(),n=US.sel.size;
+  const nWords=[...US.sel].reduce((a,k)=>a+UNITS[k].idx.length,0);
   app().innerHTML=`${activeProfile()&&S.unit?`<button class="link" onclick="go('heute')">← Zurück</button>`:""}
-  <h1>Welche Unit ist dran?</h1><p class="muted">So, wie die Lehrerin es gesagt hat.</p>
-  ${BOOKS.length>1?`<div class="seg" style="margin-bottom:12px">${BOOKS.map((b,n)=>`<button class="${b===US.buch?"on":""}" onclick="US.buch=BOOKS[${n}];US.key=null;drawUnit()">${esc(b)}</button>`).join("")}</div>`:""}
-  <div class="card"><h3>${esc(US.buch)}</h3><div class="ugrid">${us.map(u=>`<button class="${u.key===US.key?"on":US.done.has(u.key)?"done":""}" onclick="pickUnit(${ukIdx(u.key)})">${esc(u.kap)}<small>${u.idx.length} Wörter</small></button>`).join("")}</div></div>
-  ${US.key?`<div class="card"><h3>Wann ist der Test?</h3>
+  <h1>Welche Units sind dran?</h1><p class="muted">So, wie die Lehrerin es gesagt hat. Du kannst <b>mehrere</b> antippen – zum Abwählen nochmal tippen.</p>
+  ${BOOKS.length>1?`<div class="seg" style="margin-bottom:12px">${BOOKS.map((b,k)=>`<button class="${b===US.buch?"on":""}" onclick="US.buch=BOOKS[${k}];drawUnit()">${esc(b)}</button>`).join("")}</div>`:""}
+  <div class="card"><div class="row between"><h3>${esc(US.buch)}</h3><span class="row" style="gap:6px"><button class="btn sm sec" onclick="selAll(true)">Alle</button><button class="btn sm sec" onclick="selAll(false)">Keine</button></span></div>
+    ${groupKeys(us.map(u=>u.key)).map((g,gi)=>{const c=g.keys.filter(k=>US.sel.has(k)).length,all=c===g.keys.length;
+      return `<div class="row between" style="margin:16px 0 8px"><b>${esc(g.name)}${c?` <span class="small muted">· ${c} von ${g.keys.length}</span>`:""}</b><button class="btn sm ${all?"":"sec"}" onclick="selGroup(${gi})">${all?"✓ Ganze Unit":"Ganze Unit"}</button></div>
+      <div class="ugrid">${g.keys.map(k=>{const u=UNITS[k];return `<button class="${US.sel.has(k)?"on":US.done.has(k)?"done":""}" onclick="pickUnit(${ukIdx(k)})">${US.sel.has(k)?"✓ ":""}${esc(grpOf(k).sub)}<small>${nW(u.idx.length)}</small></button>`}).join("")}</div>`}).join("")}
+    ${n?`<p class="small muted" style="margin:12px 0 0"><b>${n} ${n===1?"Seite/Unit":"Seiten/Units"}</b> gewählt · ${nW(nWords)}</p>`:""}</div>
+  ${n?`<div class="card"><h3>Wann ist der Test?</h3>
     <div class="seg" style="margin-bottom:10px">${[1,2,3,4,5].map(nextWd).sort().map(d=>`<button class="${US.test===d?"on":""}" onclick="US.test='${d}';drawUnit()">${wdName(d)} ${deDate(d)}</button>`).join("")}</div>
     <input type="date" min="${t}" value="${esc(US.test)}" onchange="US.test=this.value;drawUnit()">
     <button class="link small" onclick="US.test='';drawUnit()">Noch kein Termin</button></div>
   ${earlier.length?`<div class="card"><h3>Schon im Unterricht gehabt</h3><p class="muted small">Diese Units werden ab und zu wiederholt, damit nichts vergessen wird.</p>
     <div class="row" style="margin-bottom:6px"><button class="btn sm sec" onclick="earlierAll(true)">Alle</button><button class="btn sm sec" onclick="earlierAll(false)">Keine</button></div>
-    ${earlier.map(u=>`<label class="check"><input type="checkbox" ${US.done.has(u.key)?"checked":""} onchange="toggleDone(${ukIdx(u.key)},this.checked)">${esc(u.kap)} <span class="muted small">· ${u.idx.length} Wörter</span></label>`).join("")}</div>`:""}
+    ${earlier.map(u=>`<label class="check"><input type="checkbox" ${US.done.has(u.key)?"checked":""} onchange="toggleDone(${ukIdx(u.key)},this.checked)">${esc(u.kap)} <span class="muted small">· ${nW(u.idx.length)}</span></label>`).join("")}</div>`:""}
   <button class="btn block big" onclick="saveUnit()">Übernehmen</button>`:""}`}
 function nextWd(wd){const d=new Date();let n=(wd-d.getDay()+7)%7;if(n===0)n=7;return fmt(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))}
-function pickUnit(n){const k=UK[n];US.key=k;const us=unitsOf(US.buch),pos=us.findIndex(u=>u.key===k);
-  if(!S.unit)US.done=new Set(us.slice(0,pos).map(u=>u.key));US.done.delete(k);drawUnit()}
-function toggleDone(n,on){const k=UK[n];on?US.done.add(k):US.done.delete(k)}
-function earlierAll(on){const us=unitsOf(US.buch),pos=us.findIndex(u=>u.key===US.key);us.slice(0,pos).forEach(u=>on?US.done.add(u.key):US.done.delete(u.key));drawUnit()}
-function saveUnit(){const old=curKey();if(old&&old!==US.key)US.done.add(old);US.done.delete(US.key);
-  S.unit={key:US.key,test:US.test||null,set:today()};S.done=[...US.done].filter(k=>UNITS[k]);S.scope=US.key;S.day.plan=-1;S.day.target=null;save();toast("📘 "+uLabel(US.key));go("heute")}
+function autoDone(){if(US.manual)return;const us=unitsOf(US.buch),pos=us.findIndex(u=>US.sel.has(u.key));
+  US.done=new Set(pos>0?us.slice(0,pos).filter(u=>!US.sel.has(u.key)).map(u=>u.key):[])}
+function pickUnit(n){const k=UK[n];if(US.sel.has(k))US.sel.delete(k);else{US.sel.add(k);US.done.delete(k)}autoDone();drawUnit()}
+function selGroup(gi){const g=groupKeys(unitsOf(US.buch).map(u=>u.key))[gi];if(!g)return;const all=g.keys.every(k=>US.sel.has(k));
+  g.keys.forEach(k=>{if(all)US.sel.delete(k);else{US.sel.add(k);US.done.delete(k)}});autoDone();drawUnit()}
+function selAll(on){unitsOf(US.buch).forEach(u=>{if(on){US.sel.add(u.key);US.done.delete(u.key)}else US.sel.delete(u.key)});autoDone();drawUnit()}
+function toggleDone(n,on){const k=UK[n];US.manual=true;on?US.done.add(k):US.done.delete(k)}
+function earlierAll(on){US.manual=true;usEarlier().forEach(u=>on?US.done.add(u.key):US.done.delete(u.key));drawUnit()}
+function saveUnit(){if(!US.sel.size)return;const p=usPrimary(),keys=[...US.sel].sort((a,b)=>ukIdx(a)-ukIdx(b));
+  curKeys().forEach(k=>{if(!US.sel.has(k))US.done.add(k)});keys.forEach(k=>US.done.delete(k));
+  S.unit={key:p,keys,test:US.test||null,set:today()};S.done=[...US.done].filter(k=>UNITS[k]);S.scope=p;S.day.plan=-1;S.day.target=null;save();toast("📘 "+curLabel());go("heute")}
 
 /* =====================================================================
    12. HEUTE
    ===================================================================== */
 ROUTES.heute=()=>{const k=curKey();if(!k)return go("unit");
-  const idx=unitIdx(k),nReady=idx.filter(ready).length,dl=daysLeft(),ph=phase(dl),p=activeProfile();touchDay();
+  const idx=curIdx(),nReady=idx.filter(ready).length,dl=daysLeft(),ph=phase(dl),p=activeProfile();touchDay();
   const doneToday=S.day.sessions>0,h=new Date().getHours(),greet=h<11?"Good morning":h<18?"Hi":"Good evening";
   let chip=dl===null?`<button class="chip" style="border:0" onclick="go('unit')">📅 Testtermin festlegen</button>`:dl<0?`<span class="chip">Test war am ${wdName(S.unit.test)}, ${deDate(S.unit.test)}</span>`:
     dl===0?`<span class="chip">🏁 Heute ist Test!</span>`:`<span class="chip">🏁 Test ${wdName(S.unit.test)} ${deDate(S.unit.test)} · noch ${dl} ${dl===1?"Tag":"Tage"}</span>`;
   let mainBtn,second="";
   if(dl!==null&&dl<0)mainBtn="";
-  else if(dl===0){mainBtn=`<button class="btn big block" onclick="startWarmup()">🔥 Aufwärmen</button>`;second=`<button class="btn sec block" style="margin-top:10px" onclick="startProbe()">🎯 Generalprobe</button>`}
-  else if(dl===1||(nReady===idx.length&&idx.length)){mainBtn=`<button class="btn big block" onclick="startProbe()">🎯 Generalprobe</button>`;second=`<button class="btn sec block" style="margin-top:10px" onclick="startSession()">▶ Weiterlernen</button>`}
+  else if(dl===0){mainBtn=`<button class="btn big block" onclick="startWarmup()">🔥 Aufwärmen</button>`;second=`<button class="btn sec block" style="margin-top:10px" onclick="startProbe()">🎯 Generalprobe${probeSize()?` (${probeSize()} Fragen)`:""}</button>`}
+  else if(dl===1||(nReady===idx.length&&idx.length)){mainBtn=`<button class="btn big block" onclick="startProbe()">🎯 Generalprobe${probeSize()?` (${probeSize()} Fragen)`:""}</button>`;second=`<button class="btn sec block" style="margin-top:10px" onclick="startSession()">▶ Weiterlernen</button>`}
   else{if(S.day.target==null||S.day.target<1)S.day.target=roundsToday();const need=S.day.target,did=S.day.sessions;
     mainBtn=did<need?`<button class="btn big block" onclick="startSession()">▶ ${need>1?`Runde ${did+1} von ${need}`:"Heute lernen"}</button>
       <p class="small" style="text-align:center;margin:8px 0 0;opacity:.9">${need>1?`Heute ${need} kurze Runden à ca. 8 Min. – dann klappt's bis zum Test.`:"ca. 8 Minuten"}</p>`
     :`<div class="row" style="justify-content:center;font-weight:800;font-size:19px;margin-bottom:10px">✓ Heute geschafft!</div><button class="btn sec block" onclick="startSession()">Extra-Runde</button>`}
   let plan="";if(dl!==null&&dl>=0&&dl<=10){const ds=[];for(let n=0;n<=dl;n++)ds.push(addDays(today(),n));
     plan=`<div class="plan">${ds.map((d,n)=>`<div class="d ${n===0?"on":""}"><b>${n===dl?"🏁":wdName(d)}</b>${{Entdecken:"Neu",Abrufen:"Abrufen",Generalprobe:"Probe",Testtag:"Test",Lernen:"Lernen",Vorbei:""}[phase(dl-n).n]}</div>`).join("")}</div>`}
-  const story=STORIES.find(s=>s.buch===UNITS[k].buch&&s.kapitel===UNITS[k].kap);
-  const openSc=story?story.szenen.filter((sc,n)=>sceneOpen(story,n)).length:0;
+  const stories=curKeys().map(c=>STORIES.find(s=>s.buch===UNITS[c].buch&&s.kapitel===UNITS[c].kap)).filter(Boolean);
   const after=dl!==null&&dl<0;
   const wobbly=idx.filter(i=>stage(i)>0&&!ready(i)&&Wr(i).w>0).sort((a,b)=>Wr(b).w-Wr(a).w).slice(0,6);
   const nNewLeft=idx.filter(i=>stage(i)===0).length;
   app().innerHTML=`<h1>${greet}, ${esc(p.name)}!</h1><p class="muted">${doneToday?"✓ Heute schon gelernt – stark!":curStreak()?`🔥 ${curStreak()} ${curStreak()===1?"Tag":"Tage"} in Folge`:"Schön, dass du da bist."}</p>
   ${!standalone()&&isIOS&&!META.hsHide?`<div class="note info">📲 <b>Tipp:</b> Teilen → „Zum Home-Bildschirm“. Dann bleibt dein Lernstand sicher gespeichert. <button class="link small" onclick="META.hsHide=1;saveMeta();go('heute')">Ausblenden</button></div>`:""}
   <div class="two"><div>
-  <div class="hero"><div class="row between"><span class="lbl">Unit der Woche</span><button class="chip" style="border:0" onclick="go('unit')">Ändern</button></div>
-    <h2>${esc(uLabel(k))}</h2>${chip}${plan}
+  <div class="hero"><div class="row between"><span class="lbl">${FB()?"⚽ Spieltag · ":""}${curKeys().length>1?"Units der Woche":"Unit der Woche"}</span><button class="chip" style="border:0" onclick="go('unit')">Ändern</button></div>
+    <h2>${esc(curLabel())}</h2>${chip}${plan}
     ${after?`<div style="margin-top:14px"><b>Wie lief der Test?</b><div class="row" style="margin-top:10px">${[["gut","😀 Gut"],["okay","🙂 Okay"],["schwer","😕 Schwer"]].map(([v,l])=>`<button class="btn sm ${S.results[k]===v?"":"sec"}" onclick="setRes('${v}')">${l}</button>`).join("")}</div>
-      <button class="btn block" style="margin-top:14px" onclick="go('unit')">📘 Nächste Unit festlegen</button></div>`:
+      <button class="btn block" style="margin-top:14px" onclick="go('unit')">📘 Nächste Unit(s) festlegen</button></div>`:
     `<div style="margin:16px 0 8px" class="row between"><b>${nReady} von ${idx.length} testbereit</b><span class="small" style="opacity:.85">${ph.t}</span></div>${bar(nReady,idx.length)}
-    ${nNewLeft&&(dl===null||dl>1)?`<p class="small" style="margin:8px 0 0;opacity:.9">Noch ${nNewLeft} neue Wörter zu entdecken</p>`:""}
+    ${nNewLeft&&(dl===null||dl>1)?`<p class="small" style="margin:8px 0 0;opacity:.9">Noch ${nNewLeft} neue Wörter zu entdecken${dl!==null&&dl>=3&&nNewLeft>15?` · Ziel: ca. ${Math.ceil(nNewLeft/(dl-2))} pro Tag`:""}</p>
+      ${dl!==null&&dl>=2&&nNewLeft/Math.max(1,dl-2)>40?`<p class="small" style="margin:6px 0 0"><b>⚠️ Das ist sehr viel für die Zeit.</b> Am besten jeden Tag Extra-Runden machen und mit den wichtigsten Wörtern anfangen.</p>`:""}`:""}
     <div style="margin-top:16px">${mainBtn}${second}</div>`}
   </div></div><div>
-  ${story?`<button class="tile" style="width:100%;min-height:0;margin-bottom:14px" onclick="go('story',${STORIES.indexOf(story)})"><span class="ic">${esc(story.emoji||"📖")}</span><b>${esc(story.titel)}</b><span>${openSc} von ${story.szenen.length} Szenen freigeschaltet</span>${bar(openSc,story.szenen.length)}</button>`:""}
+  ${stories.map(story=>{const openSc=story.szenen.filter((sc,n)=>sceneOpen(story,n)).length;return `<button class="tile" style="width:100%;min-height:0;margin-bottom:14px" onclick="go('story',${STORIES.indexOf(story)})"><span class="ic">${esc(story.emoji||"📖")}</span><b>${esc(story.titel)}</b><span>${openSc} von ${story.szenen.length} Szenen freigeschaltet</span>${bar(openSc,story.szenen.length)}</button>`}).join("")}
   ${wobbly.length?`<div class="card"><h3>💪 Wackelkandidaten</h3><div class="row" style="gap:6px">${wobbly.map(i=>`<span class="chip warn">${esc(V[i].en)}</span>`).join("")}</div>
     <button class="btn sec sm" style="margin-top:12px" onclick="startFocus(${JSON.stringify(wobbly)})">Gezielt üben</button></div>`:""}
   <div class="card flat"><div class="row between"><span class="muted small">Heute</span><span class="small"><b>${S.day.correct}</b> richtig · <b>${S.day.intro}</b> neu</span></div></div>
@@ -689,10 +860,13 @@ function setRes(v){S.results[curKey()]=v;save();go('heute')}
 /* =====================================================================
    13. LERNRUNDE (Weiterlernen)
    ===================================================================== */
-function buildSession(k){const idx=unitIdx(k),now=Date.now(),isCur=k===curKey(),MAX=18;
-  const newN=Math.min(5,newTargetToday(k));
+function buildSession(k){const ks=Array.isArray(k)?k:[k],idx=ks.flatMap(unitIdx),now=Date.now(),isCur=isCurSet(ks);let MAX=18;
+  const tgt=newTargetToday(ks),left=Math.max(1,(isCur?(S.day.target||roundsToday()):1)-S.day.sessions),
+    newN=isCur?Math.min(tgt,Math.min(10,Math.max(5,Math.ceil(tgt/left)))):Math.min(5,tgt);
+  MAX=Math.min(28,18+2*Math.max(0,newN-5));
   const fresh=idx.filter(i=>stage(i)===0).slice(0,newN);
-  const learning=idx.filter(i=>stage(i)>=1&&!ready(i)).sort((a,b)=>stage(b)-stage(a)||Wr(b).w-Wr(a).w||Wr(a).last-Wr(b).last);
+  const wob=i=>{const x=Wr(i);return x.w>x.r?1:0};
+  const learning=idx.filter(i=>stage(i)>=1&&!ready(i)).sort((a,b)=>wob(b)-wob(a)||stage(b)-stage(a)||Wr(b).w-Wr(a).w||Wr(a).last-Wr(b).last);
   const dueReady=idx.filter(i=>ready(i)&&Wr(i).due<=now).sort((a,b)=>Wr(a).due-Wr(b).due);
   let review=[];if(isCur){const old=S.done.flatMap(unitIdx);
     review=old.filter(i=>stage(i)>=1&&Wr(i).due<=now).sort((a,b)=>Wr(a).due-Wr(b).due).slice(0,2);
@@ -706,8 +880,8 @@ function buildSession(k){const idx=unitIdx(k),now=Date.now(),isCur=k===curKey(),
   fresh.forEach((i,n)=>{const pos=Math.min(q.length,n*step);q.splice(pos,0,{t:"discover",i});q.splice(Math.min(q.length,pos+3),0,{t:"mc",i,dir:"en2de"})});
   if(!q.length)q=shuffle(idx).slice(0,8).map(i=>({t:"type",i,dir:Math.random()<.5?"de2en":"en2de"}));
   return q}
-function startSession(k){k=k||curKey();const items=buildSession(k);if(!items.length){toast("Keine Wörter in dieser Unit");return}startRun({kind:"session",items,unit:k,title:"Lernrunde"})}
-function startWarmup(){const idx=unitIdx(curKey());let pick=idx.filter(i=>!ready(i)||Wr(i).w>0).sort((a,b)=>Wr(b).w-Wr(a).w).slice(0,10);
+function startSession(k){k=k||curKeys();const items=buildSession(k);if(!items.length){toast("Keine Wörter in dieser Unit");return}startRun({kind:"session",items,unit:isCurSet([].concat(k))?curKey():[].concat(k)[0],title:"Lernrunde"})}
+function startWarmup(){const idx=curIdx();let pick=idx.filter(i=>!ready(i)||Wr(i).w>0).sort((a,b)=>Wr(b).w-Wr(a).w).slice(0,10);
   if(pick.length<6)pick=pick.concat(shuffle(idx.filter(i=>!pick.includes(i))).slice(0,6-pick.length));
   startRun({kind:"session",items:pick.map(i=>({t:"type",i,dir:Math.random()<.5?"de2en":"en2de"})),unit:curKey(),title:"Aufwärmen"})}
 function startFocus(list){const firsts=list.map(i=>({t:"discover",i,again:true})),seconds=shuffle(list.map(i=>({t:"type",i,dir:Wr(i).ok.de2en===false?"de2en":"en2de"})));
@@ -788,7 +962,7 @@ function checkType(skip){const r=RUN;if(r.answered)return next();const a=documen
   if(res.ok){r.xp+=r.kind==="test"?3:(r.helped?1:5)}else requeue(t);
   a.disabled=true;a.classList.add(res.ok?"ok":res.almost?"almost":"no");
   const fb=document.getElementById("fb"),full=solutionText(t.i,t.dir);
-  if(res.ok)fb.innerHTML=`<div class="fb ok pop">✓ ${["Richtig!","Super!","Genau!","Stark!"][Math.floor(Math.random()*4)]}${clean(full)!==clean(val)?`<span class="yours">${t.dir==="en2de"?deHtml(full):esc(full)}</span>`:""}</div>`;
+  if(res.ok)fb.innerHTML=`<div class="fb ok pop">✓ ${okWords()[Math.floor(Math.random()*okWords().length)]}${clean(full)!==clean(val)?`<span class="yours">${t.dir==="en2de"?deHtml(full):esc(full)}</span>`:""}</div>`;
   else if(res.almost)fb.innerHTML=`<div class="fb almost">Fast! ${whyAll(res)}<span class="sol">${diffMark(res.exp,res.mine)}</span><span class="yours">Du: ${esc(val.trim())}</span></div>`;
   else fb.innerHTML=`<div class="fb no">${skip?"Kein Problem – so heißt es:":"Noch nicht. Richtig ist:"}<span class="sol">${t.dir==="en2de"?deHtml(full):esc(full)}</span>${!skip&&val.trim()?`<span class="yours">Du: ${esc(val.trim())}</span>`:""}</div>`;
   if(!res.ok&&r.kind!=="test"){const v=V[t.i],n=S.notes[v.id]||{},h=n.merk||v.merk,img=imgOf(t.i);
@@ -804,14 +978,14 @@ function finishRun(){const r=RUN;document.body.classList.remove("focus");
   touchDay();if(r.kind==="session")S.day.sessions++;markLearnDay();addXp(r.xp+10);
   const wrong=[...new Set(r.res.filter(x=>!x.ok).map(x=>x.i))];
   const intro=r.items.filter(t=>t.t==="discover"&&!t.again).length,correct=r.res.filter(x=>x.ok).length;
-  let unlock="";const uk=r.unit||scope();if(uk&&UNITS[uk]){const st=STORIES.find(s=>s.buch===UNITS[uk].buch&&s.kapitel===UNITS[uk].kap);
-    if(st)st.szenen.forEach((sc,n)=>{const key=st.id+":"+n+"o";if(sceneOpen(st,n)&&!S.stories[key]){S.stories[key]=Date.now();unlock=`<div class="note info" style="margin-top:14px">📖 <b>Neue Szene freigeschaltet:</b> ${esc(sc.titel)} <button class="btn sm" style="margin-left:8px" onclick="go('story',${STORIES.indexOf(st)})">Lesen</button></div>`}});save()}
+  let unlock="";const uks=r.unit&&r.unit===curKey()?curKeys():[r.unit||scope()];uks.forEach(uk=>{if(uk&&UNITS[uk]){const st=STORIES.find(s=>s.buch===UNITS[uk].buch&&s.kapitel===UNITS[uk].kap);
+    if(st)st.szenen.forEach((sc,n)=>{const key=st.id+":"+n+"o";if(sceneOpen(st,n)&&!S.stories[key]){S.stories[key]=Date.now();unlock+=`<div class="note info" style="margin-top:14px">📖 <b>Neue Szene freigeschaltet:</b> ${esc(sc.titel)} <button class="btn sm" style="margin-left:8px" onclick="go('story',${STORIES.indexOf(st)})">Lesen</button></div>`}})}});save();
   checkBadges();
   document.getElementById("runbar").innerHTML="";
   app().innerHTML=`<div class="task"><div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:60px">🎉</div><h1>Geschafft!</h1>
   <div class="grid3" style="margin:18px 0">${statBox(intro,"neu")}${statBox(correct,"richtig")}${statBox(ups,"jetzt sicher")}</div>
   <p class="muted">⭐ +${r.xp+10} Punkte${curStreak()>1?` · 🔥 ${curStreak()} Tage in Folge`:""}</p>
-  ${r.unit&&r.unit===curKey()?`<p><b>${unitIdx(curKey()).filter(ready).length} von ${unitIdx(curKey()).length}</b> Wörtern testbereit</p>`:""}
+  ${r.unit&&r.unit===curKey()?`<p><b>${curIdx().filter(ready).length} von ${curIdx().length}</b> Wörtern testbereit</p>`:""}
   ${unlock}</div>
   <button class="btn big block" onclick="go('${r.kind==="session"?"heute":"lernen"}')">Fertig</button>
   ${wrong.length?`<button class="btn sec block" style="margin-top:10px" onclick='startFocus(${JSON.stringify(wrong.slice(0,8))})'>Fehler nochmal üben (${wrong.length})</button>`:""}</div>`;
@@ -821,28 +995,37 @@ const statBox=(n,l)=>`<div style="background:var(--p-l);border-radius:16px;paddi
 /* =====================================================================
    15. TEST & GENERALPROBE
    ===================================================================== */
-let TS={mode:"test",dir:"mix",units:null};
-ROUTES.test=()=>{const fr=freedUnits();if(!fr.length)return go("unit");if(!TS.units||!TS.units.length||!TS.units.every(k=>fr.includes(k)))TS.units=[fr[0]];
-  const n=testItems(TS.units,"probe","mix").length;
+let TS={mode:"test",dir:"mix",units:null,count:null};
+ROUTES.test=()=>{const fr=freedUnits();if(!fr.length)return go("unit");if(!TS.units||!TS.units.length||!TS.units.every(k=>fr.includes(k)))TS.units=curKeys().length?curKeys().slice():[fr[0]];
+  const n=testItems(TS.units,"probe","mix").length,cnts=[10,20,30,50].filter(c=>c<n);
   const last=S.tests.slice(-3).reverse();
   app().innerHTML=`<h1>Test</h1><p class="muted">Wie bei der Lehrerin: Groß-/Kleinschreibung, Artikel und Umlaute zählen.</p>
-  <div class="card"><h3>Welche Units?</h3><div class="seg">${fr.map((k,x)=>`<button class="${TS.units.includes(k)?"on":""}" onclick="tUnit(${x})">${esc(uShort(k))}${k===curKey()?" ⭐":""}</button>`).join("")}</div></div>
-  <div class="card"><h3>Wie viele Fragen?</h3><div class="seg"><button class="${TS.mode==="test"?"on":""}" onclick="TS.mode='test';go('test')">10 Fragen</button>
-    <button class="${TS.mode==="probe"?"on":""}" onclick="TS.mode='probe';go('test')">🎯 Generalprobe – alle ${n}</button></div>
+  <div class="card"><div class="row between"><h3>Welche Units?</h3><span class="row" style="gap:6px"><button class="btn sm sec" onclick="tAll(true)">Alle</button>${curKeys().length&&curKeys().length<fr.length?`<button class="btn sm sec" onclick="tAll('cur')">Nur aktuelle ⭐</button>`:""}</span></div>
+    <p class="small muted" style="margin:0 0 4px">${TS.units.length} von ${fr.length} gewählt</p>
+    ${groupKeys(fr).map((g,gi)=>{const c=g.keys.filter(k=>TS.units.includes(k)).length,all=c===g.keys.length;
+      return `<div class="row between" style="margin:14px 0 8px"><b>${esc(g.name)}${g.keys.length>1&&c?` <span class="small muted">· ${c} von ${g.keys.length}</span>`:""}</b>${g.keys.length>1?`<button class="btn sm ${all?"":"sec"}" onclick="tGroup(${gi})">${all?"✓ Ganze Unit":"Ganze Unit"}</button>`:""}</div>
+      <div class="seg">${g.keys.map(k=>`<button class="${TS.units.includes(k)?"on":""}" onclick="tUnit(${fr.indexOf(k)})">${esc(grpOf(k).sub)}${curKeys().includes(k)?" ⭐":""}</button>`).join("")}</div>`}).join("")}</div>
+  <div class="card"><h3>Wie viele Fragen?</h3><div class="seg">${(cnts.length?cnts:[10]).map(c=>`<button class="${TS.mode==="test"&&(TS.count||10)===c?"on":""}" onclick="TS.mode='test';TS.count=${c};go('test')">${c}</button>`).join("")}
+    <button class="${TS.mode==="probe"?"on":""}" onclick="TS.mode='probe';TS.count=null;go('test')">🎯 Generalprobe – alle ${n}</button></div>
   <h3 style="margin-top:16px">Richtung</h3><div class="seg">${[["mix","🎲 Gemischt"],["de2en","Deutsch → Englisch"],["en2de","Englisch → Deutsch"]].map(([v,l])=>`<button class="${TS.dir===v?"on":""}" onclick="TS.dir='${v}';go('test')">${l}</button>`).join("")}</div>
-  ${TS.mode==="test"&&n<10?`<p class="muted small" style="margin-top:10px">Nur ${n} Wörter – einige kommen zweimal, in der anderen Richtung.</p>`:""}</div>
+  ${TS.mode==="test"&&n<(TS.count||10)&&n<10?`<p class="muted small" style="margin-top:10px">Nur ${n} Wörter – einige kommen zweimal, in der anderen Richtung.</p>`:""}</div>
   <button class="btn big block" onclick="startTest()">Test starten</button>
   ${last.length?`<h2>Letzte Tests</h2><div class="card">${last.map(t=>`<div class="row between unitrow"><span>${new Date(t.date).toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"})} · ${t.mode==="probe"?"Generalprobe":"Test"} · ${esc(t.units.map(uShort).join(", "))}</span><b>${t.score}/${t.total}</b></div>`).join("")}</div>`:""}`};
+function tAll(m){const fr=freedUnits();TS.units=m==="cur"?curKeys().slice():fr.slice();go("test")}
+function tGroup(gi){const fr=freedUnits(),g=groupKeys(fr)[gi];if(!g)return;const all=g.keys.every(k=>TS.units.includes(k));
+  if(all){const rest=TS.units.filter(k=>!g.keys.includes(k));if(rest.length)TS.units=rest}else g.keys.forEach(k=>{if(!TS.units.includes(k))TS.units.push(k)});go("test")}
 function tUnit(x){const k=freedUnits()[x];if(TS.units.includes(k)){if(TS.units.length>1)TS.units=TS.units.filter(u=>u!==k)}else TS.units.push(k);go("test")}
-function testItems(units,mode,dir){const idx=units.flatMap(unitIdx),uniq=[];
+function testItems(units,mode,dir,count){const idx=units.flatMap(unitIdx),uniq=[];
   shuffle(idx).forEach(i=>{if(uniq.every(j=>!overlap(V[i],V[j])))uniq.push(i)});
-  let list;if(mode==="probe")list=uniq;else{const w=uniq.slice().sort((a,b)=>(ready(a)?1:0)-(ready(b)?1:0)||Math.random()-.5);list=shuffle(w.slice(0,10))}
+  let list;if(mode==="probe")list=count&&count<uniq.length?uniq.slice(0,count):uniq;else{const w=uniq.slice().sort((a,b)=>(ready(a)?1:0)-(ready(b)?1:0)||Math.random()-.5);list=shuffle(w.slice(0,count||10))}
   let dirs;if(dir==="mix"){const h=Math.floor(list.length/2);dirs=shuffle(list.map((_,n)=>n<h?"de2en":"en2de"))}else dirs=list.map(()=>dir);
   let items=list.map((i,n)=>({t:"type",i,dir:dirs[n]}));
-  if(mode==="test"&&items.length<10&&items.length){const extra=items.map(t=>({t:"type",i:t.i,dir:t.dir==="de2en"?"en2de":"de2en"}));let n=0;while(items.length<10){items.push(extra[n%extra.length]);n++}}
+  const minQ=Math.min(count||10,10);if(mode==="test"&&items.length<minQ&&items.length){const extra=items.map(t=>({t:"type",i:t.i,dir:t.dir==="de2en"?"en2de":"de2en"}));let n=0;while(items.length<minQ){items.push(extra[n%extra.length]);n++}}
   return items}
-function startTest(){startRun({kind:"test",mode:TS.mode,dir:TS.dir,units:TS.units.slice(),items:testItems(TS.units,TS.mode,TS.dir),back:"test"})}
-function startProbe(){TS={mode:"probe",dir:"mix",units:[curKey()]};startTest()}
+function startTest(){startRun({kind:"test",mode:TS.mode,dir:TS.dir,units:TS.units.slice(),items:testItems(TS.units,TS.mode,TS.dir,TS.count),back:"test"})}
+const PROBE_BIG=40,PROBE_SAMPLE=30;
+const probeSize=()=>{const n=testItems(curKeys(),"probe","mix").length;return n>PROBE_BIG?PROBE_SAMPLE:0};
+function startProbe(){TS={mode:"probe",dir:"mix",units:curKeys(),count:probeSize()||null};startTest()}
 function finishTest(){const r=RUN,score=r.res.filter(x=>x.ok).length,total=r.res.length,wrong=r.res.filter(x=>!x.ok);
   S.tests.push({date:Date.now(),mode:r.mode,dir:r.dir,units:r.units,score,total,wrong:wrong.map(x=>V[x.i].id)});if(S.tests.length>200)S.tests.shift();
   touchDay();S.day.sessions++;markLearnDay();addXp(r.xp+(score===total&&total>=10?30:0));
@@ -862,16 +1045,24 @@ function finishTest(){const r=RUN,score=r.res.filter(x=>x.ok).length,total=r.res
    16. LERNEN (Übungen, Wörter, Eselsbrücken, Geschichten)
    ===================================================================== */
 const scope=()=>{const fr=freedUnits();return fr.includes(S.scope)?S.scope:fr[0]};
+/* V5: Lernen-Tab über alle aktuellen Units. Nur Laufzeit-Zustand (nicht gespeichert) -> Speicherformat bleibt kompatibel. */
+let SCOPE_ALL=true;
+const allMode=()=>SCOPE_ALL&&curKeys().length>1;
+const scopeKeys=()=>allMode()?curKeys():[scope()];
+const scopeIdx=()=>scopeKeys().flatMap(unitIdx);
+const scopeLabel=()=>allMode()?curLabel():uLabel(scope());
+function pickScope(x){if(x==="all")SCOPE_ALL=true;else{SCOPE_ALL=false;S.scope=freedUnits()[x];save()}go(CUR)}
 function scopePicker(){const fr=freedUnits();if(fr.length<=1)return"";
-  if(fr.length<=6)return `<div class="seg" style="margin-bottom:14px">${fr.map((k,x)=>`<button class="${k===scope()?"on":""}" onclick="S.scope=freedUnits()[${x}];save();go(CUR)">${esc(uShort(k))}${k===curKey()?" ⭐":""}</button>`).join("")}</div>`;
-  return `<select style="margin-bottom:14px" onchange="S.scope=freedUnits()[this.value];save();go(CUR)">${fr.map((k,x)=>`<option value="${x}" ${k===scope()?"selected":""}>${esc(uLabel(k))}${k===curKey()?" (aktuell)":""}</option>`).join("")}</select>`}
-ROUTES.lernen=()=>{const k=scope();if(!k)return go("unit");const idx=unitIdx(k);
-  const st=STORIES.find(s=>s.buch===UNITS[k].buch&&s.kapitel===UNITS[k].kap),nm=idx.filter(i=>V[i].merk||imgOf(i)).length;
-  app().innerHTML=`<h1>Lernen</h1><p class="muted">${esc(uLabel(k))} · ${idx.length} Wörter</p>${scopePicker()}
-  <button class="btn big block" onclick="startSession(scope())">▶ Weiterlernen</button>
+  const multi=curKeys().length>1;
+  if(fr.length<=6)return `<div class="seg" style="margin-bottom:14px">${multi?`<button class="${allMode()?"on":""}" onclick="pickScope('all')">Alle aktuellen (${curKeys().length})</button>`:""}${fr.map((k,x)=>`<button class="${!allMode()&&k===scope()?"on":""}" onclick="pickScope(${x})">${esc(uShort(k))}${curKeys().includes(k)?" ⭐":""}</button>`).join("")}</div>`;
+  return `<select style="margin-bottom:14px" onchange="pickScope(this.value==='all'?'all':+this.value)">${multi?`<option value="all" ${allMode()?"selected":""}>Alle aktuellen Units (${curKeys().length})</option>`:""}${fr.map((k,x)=>`<option value="${x}" ${!allMode()&&k===scope()?"selected":""}>${esc(uLabel(k))}${curKeys().includes(k)?" (aktuell)":""}</option>`).join("")}</select>`}
+ROUTES.lernen=()=>{const k=scope();if(!k)return go("unit");const idx=scopeIdx();
+  const sts=scopeKeys().map(c=>STORIES.find(s=>s.buch===UNITS[c].buch&&s.kapitel===UNITS[c].kap)).filter(Boolean),nm=idx.filter(i=>V[i].merk||imgOf(i)).length;
+  app().innerHTML=`<h1>Lernen</h1><p class="muted">${esc(scopeLabel())} · ${idx.length} Wörter</p>${scopePicker()}
+  <button class="btn big block" onclick="startSession(scopeKeys())">▶ Weiterlernen</button>
   <h2>Üben</h2><div class="tiles">
    <button class="tile" onclick="go('merk')"><span class="ic">🧠</span><b>Eselsbrücken</b><span>${nm} Merkhilfen & lustige Bilder</span></button>
-   ${st?`<button class="tile" onclick="go('story',${STORIES.indexOf(st)})"><span class="ic">${esc(st.emoji||"📖")}</span><b>Geschichte</b><span>${esc(st.titel)}</span></button>`:""}
+   ${sts.map(st=>`<button class="tile" onclick="go('story',${STORIES.indexOf(st)})"><span class="ic">${esc(st.emoji||"📖")}</span><b>Geschichte</b><span>${esc(st.titel)}</span></button>`).join("")}
    <button class="tile" onclick="startQuiz()"><span class="ic">🎯</span><b>Quiz</b><span>Richtige Antwort wählen</span></button>
    <button class="tile" onclick="startListen()"><span class="ic">🎧</span><b>Hören</b><span>Englisch hören & verstehen</span></button>
    <button class="tile" onclick="startWrite()"><span class="ic">✍️</span><b>Schreiben</b><span>Mit Tipps üben</span></button>
@@ -881,9 +1072,9 @@ ROUTES.lernen=()=>{const k=scope();if(!k)return go("unit");const idx=unitIdx(k);
   </div>`};
 function pickWeighted(idx,n){const w=i=>{const x=Wr(i);return 1+(5-x.st)*1.5+(x.w>x.r?3:0)};const a=idx.map(i=>({i,w:w(i)})),out=[];
   while(out.length<n&&a.length){let s=a.reduce((p,c)=>p+c.w,0),r=Math.random()*s,k=0;for(;k<a.length-1;k++){r-=a[k].w;if(r<=0)break}out.push(a[k].i);a.splice(k,1)}return out}
-function startQuiz(){const idx=unitIdx(scope());startRun({kind:"quiz",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"mc",i,dir:Math.random()<.5?"en2de":"de2en"})),back:"lernen"})}
-function startListen(){const idx=unitIdx(scope());startRun({kind:"quiz",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"listen",i})),back:"lernen"})}
-function startWrite(){const idx=unitIdx(scope());startRun({kind:"practice",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"type",i,dir:Math.random()<.5?"en2de":"de2en"})),back:"lernen"})}
+function startQuiz(){const idx=scopeIdx();startRun({kind:"quiz",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"mc",i,dir:Math.random()<.5?"en2de":"de2en"})),back:"lernen"})}
+function startListen(){const idx=scopeIdx();startRun({kind:"quiz",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"listen",i})),back:"lernen"})}
+function startWrite(){const idx=scopeIdx();startRun({kind:"practice",items:pickWeighted(idx,Math.min(10,idx.length)).map(i=>({t:"type",i,dir:Math.random()<.5?"en2de":"de2en"})),back:"lernen"})}
 
 /* Eselsbrücken-Galerie */
 const MERK_TYPES=[
@@ -895,9 +1086,9 @@ const MERK_TYPES=[
   ["💬","Mein Satz","Ein Satz über dich, deine Familie oder dein Haustier.","I've got a sister called …"]];
 const typesHtml=()=>`<div class="types">${MERK_TYPES.map(t=>`<div><b>${t[0]} ${t[1]}</b>${t[2]}<br><i class="muted small">z. B. ${esc(t[3])}</i></div>`).join("")}</div>`;
 let MF={bilder:false};
-ROUTES.merk=()=>{const k=scope(),idx=unitIdx(k).filter(i=>V[i].merk||imgOf(i)||(S.notes[V[i].id]||{}).merk);
+ROUTES.merk=()=>{const k=scope(),idx=scopeIdx().filter(i=>V[i].merk||imgOf(i)||(S.notes[V[i].id]||{}).merk);
   const withImg=idx.filter(i=>imgOf(i)),list=(MF.bilder?withImg:idx).slice().sort((a,b)=>(imgOf(b)?1:0)-(imgOf(a)?1:0));
-  app().innerHTML=`<button class="link" onclick="go('lernen')">← Lernen</button><h1>🧠 Eselsbrücken</h1><p class="muted">${esc(uLabel(k))} · Merkhilfen, die das Gehirn mag</p>
+  app().innerHTML=`<button class="link" onclick="go('lernen')">← Lernen</button><h1>🧠 Eselsbrücken</h1><p class="muted">${esc(scopeLabel())} · Merkhilfen, die das Gehirn mag</p>
   <details class="card" style="padding:14px 18px"><summary style="font-weight:700;cursor:pointer">So baust du eine gute Eselsbrücke</summary><div style="margin-top:12px">${typesHtml()}</div></details>
   <div class="seg" style="margin-bottom:14px"><button class="${!MF.bilder?"on":""}" onclick="MF.bilder=false;go('merk')">Alle (${idx.length})</button><button class="${MF.bilder?"on":""}" onclick="MF.bilder=true;go('merk')">🖼️ Mit Bild (${withImg.length})</button></div>
   <div class="mgal">${list.map(i=>{const v=V[i],img=imgOf(i),own=(S.notes[v.id]||{}).merk;return `<button class="mcard" onclick="wordSheet(${i})">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:""}
@@ -907,7 +1098,7 @@ ROUTES.merk=()=>{const k=scope(),idx=unitIdx(k).filter(i=>V[i].merk||imgOf(i)||(
 
 /* Karteikarten */
 let FC=null;
-ROUTES.cards=()=>{if(!FC||FC.unit!==scope())FC={unit:scope(),dir:"en2de",items:pickWeighted(unitIdx(scope()),Math.min(12,unitIdx(scope()).length)),k:0,fl:false,known:0};drawCard()};
+ROUTES.cards=()=>{const sk=scopeKeys().join(",");if(!FC||FC.unit!==sk)FC={unit:sk,dir:"en2de",items:pickWeighted(scopeIdx(),Math.min(12,scopeIdx().length)),k:0,fl:false,known:0};drawCard()};
 function drawCard(){const f=FC;if(f.k>=f.items.length){app().innerHTML=`<button class="link" onclick="FC=null;go('lernen')">← Lernen</button><div class="card" style="text-align:center;padding:28px"><div style="font-size:54px">🃏</div><h1>Stapel durch!</h1>
   <p class="muted">${f.known} von ${f.items.length} gewusst.</p><button class="btn block" onclick="FC=null;go('cards')">Neuer Stapel</button></div>`;markLearnDay();return}
   const i=f.items[f.k],v=V[i],en=f.dir==="en2de",img=imgOf(i);
@@ -923,7 +1114,7 @@ function rateCard(ok){const i=FC.items[FC.k];if(stage(i)===0)onDiscover(i);if(ok
 
 /* Paare */
 let PR=null;
-ROUTES.pairs=()=>{const idx=unitIdx(scope()),sel=[];for(const j of shuffle(idx)){if(sel.length>=6)break;if(sel.every(x=>!overlap(V[x],V[j])))sel.push(j)}
+ROUTES.pairs=()=>{const idx=scopeIdx(),sel=[];for(const j of shuffle(idx)){if(sel.length>=6)break;if(sel.every(x=>!overlap(V[x],V[j])))sel.push(j)}
   PR={n:sel.length,tiles:shuffle(sel.flatMap(i=>[{i,s:"en"},{i,s:"de"}])),first:null,done:0,moves:0,lock:false};
   app().innerHTML=`<button class="link" onclick="go('lernen')">← Lernen</button><h1>Paare finden</h1><p class="muted">Blau = Englisch. Finde das passende deutsche Wort.</p>
   <div class="row" style="margin-bottom:12px"><span class="chip grey">Züge: <b id="pm">0</b></span><span class="chip ok">Paare: <b id="pd">0</b> / ${PR.n}</span></div>
@@ -938,10 +1129,10 @@ function tapPair(n){const t=PR.tiles[n],el=document.getElementById("t"+n);if(PR.
 
 /* Wortliste & Notizen */
 let WF={q:""};
-ROUTES.words=()=>{app().innerHTML=`<button class="link" onclick="go('lernen')">← Lernen</button><h1>Alle Wörter</h1><p class="muted">${esc(uLabel(scope()))}</p>
+ROUTES.words=()=>{app().innerHTML=`<button class="link" onclick="go('lernen')">← Lernen</button><h1>Alle Wörter</h1><p class="muted">${esc(scopeLabel())}</p>
   <input type="search" placeholder="Suchen …" value="${esc(WF.q)}" oninput="WF.q=this.value;drawWords()" style="margin-bottom:12px">
   <p class="small muted">Farben: <span class="art-der">der</span> · <span class="art-die">die</span> · <span class="art-das">das</span></p><div class="card list" id="wl"></div>`;drawWords()};
-function drawWords(){const q=WF.q.toLowerCase().trim(),idx=unitIdx(scope()).filter(i=>!q||(V[i].en+" "+V[i].de).toLowerCase().includes(q));
+function drawWords(){const q=WF.q.toLowerCase().trim(),idx=scopeIdx().filter(i=>!q||(V[i].en+" "+V[i].de).toLowerCase().includes(q));
   document.getElementById("wl").innerHTML=idx.length?idx.map(i=>`<button class="it" onclick="wordSheet(${i})"><span class="em">${esc(V[i].e)}</span>
   <span class="tx"><span class="en">${esc(V[i].en)}</span>${imgOf(i)?" 🖼️":""}${V[i].merk?" 🧠":""}<br><span class="de">${deHtml(V[i].de)}</span></span>
   <span style="text-align:right">${dots(stage(i))}${ready(i)?`<br><span class="chip ok" style="margin-top:4px">testbereit</span>`:""}</span></button>`).join(""):`<p class="muted">Nichts gefunden.</p>`}
@@ -998,11 +1189,18 @@ ROUTES.fortschritt=()=>{const c=curKey(),b=c?UNITS[c].buch:BOOKS[0],us=unitsOf(b
   const learnDays=week.filter(x=>x.a>0).length,answers=week.reduce((a,x)=>a+x.a,0),newW=week.reduce((a,x)=>a+x.n,0);
   app().innerHTML=`<div class="row between"><h1>Fortschritt</h1><button class="btn ghost sm" onclick="eltern()">👨‍👧 Eltern</button></div>
   <div class="two"><div>
-  ${c?(()=>{const idx=unitIdx(c),r=idx.filter(ready).length,s=idx.filter(i=>stage(i)>=4).length,neu=idx.filter(i=>stage(i)===0).length;
-   return `<div class="card"><div class="row between"><h3>${esc(uLabel(c))}</h3><span class="chip">aktuell</span></div><div style="margin:8px 0">${bar(r,idx.length)}</div>
+  ${c?(()=>{const idx=curIdx(),r=idx.filter(ready).length,s=idx.filter(i=>stage(i)>=4).length,neu=idx.filter(i=>stage(i)===0).length;
+   return `<div class="card"><div class="row between"><h3>${esc(curLabel())}</h3><span class="chip">aktuell</span></div><div style="margin:8px 0">${bar(r,idx.length)}</div>
    <p class="small"><b>${r}</b> testbereit · <b>${idx.length-r-neu}</b> am Lernen · <b>${neu}</b> neu</p><p class="small muted">${s} davon schon „sicher“ über mehrere Tage</p></div>`})():""}
-  <div class="card"><h3>${esc(b)}</h3>${us.map(u=>{const free=fr.includes(u.key),s=u.idx.filter(i=>stage(i)>=4||ready(i)).length,res=S.results[u.key];
-    return `<div class="unitrow ${free?"":"muted"}"><div class="row between"><b>${free?"":"🔒 "}${esc(u.kap)}</b><span class="small">${free?Math.round(s/u.idx.length*100)+" %":"noch nicht dran"}${res?" · "+({gut:"😀",okay:"🙂",schwer:"😕"}[res]):""}</span></div>${free?`<div style="margin-top:6px">${bar(s,u.idx.length)}</div>`:""}</div>`}).join("")}</div>
+  ${(()=>{const pct=u=>{const s=u.idx.filter(i=>stage(i)>=4||ready(i)).length;return u.idx.length?s/u.idx.length:0},
+    weak=us.filter(u=>fr.includes(u.key)&&u.idx.length>=3&&u.idx.some(i=>stage(i)>=1)).sort((x,y)=>pct(x)-pct(y)).slice(0,3).filter(u=>pct(u)<1);
+    return fr.length>=4&&weak.length?`<div class="card"><h3>💪 Hier lohnt sich Üben</h3><p class="small muted" style="margin:0 0 8px">Die schwächsten Seiten:</p>${weak.map(u=>`<div class="row between unitrow"><span>${esc(UNITS[u.key].kap)}</span><b>${Math.round(pct(u)*100)} %</b></div>`).join("")}</div>`:""})()}
+  <div class="card"><h3>${esc(b)}</h3>${groupKeys(us.map(u=>u.key)).map(g=>{const gu=g.keys.map(k=>UNITS[k]),fu=gu.filter(u=>fr.includes(u.key)),tot=fu.reduce((a,u)=>a+u.idx.length,0),
+      sure=fu.reduce((a,u)=>a+u.idx.filter(i=>stage(i)>=4||ready(i)).length,0);
+    const row=u=>{const free=fr.includes(u.key),s=u.idx.filter(i=>stage(i)>=4||ready(i)).length,res=S.results[u.key];
+      return `<div class="unitrow ${free?"":"muted"}"><div class="row between"><b>${free?"":"🔒 "}${esc(grpOf(u.key).sub)}</b><span class="small">${free?Math.round(s/u.idx.length*100)+" %":"noch nicht dran"}${res?" · "+({gut:"😀",okay:"🙂",schwer:"😕"}[res]):""}</span></div>${free?`<div style="margin-top:6px">${bar(s,u.idx.length)}</div>`:""}</div>`};
+    if(gu.length<2)return gu.map(row).join("");
+    return `<details class="grp" style="margin:6px 0"><summary style="cursor:pointer;padding:8px 0"><div class="row between"><b>${esc(g.name)}</b><span class="small">${fu.length?Math.round(sure/Math.max(1,tot)*100)+" % · "+fu.length+" von "+gu.length+" Seiten dran":"noch nicht dran"}</span></div>${fu.length?`<div style="margin-top:6px">${bar(sure,tot)}</div>`:""}</summary>${gu.map(row).join("")}</details>`}).join("")}</div>
   </div><div>
   <div class="card"><h3>Diese Woche</h3><div class="grid3" style="margin-top:10px">${statBox(learnDays,"Lerntage")}${statBox(answers,"Antworten")}${statBox(newW,"neue Wörter")}</div>
    <div class="row" style="justify-content:space-between;margin-top:14px;flex-wrap:nowrap">${week.map(x=>`<div style="text-align:center;flex:1"><div style="height:46px;display:flex;align-items:flex-end;justify-content:center"><div style="width:60%;max-width:22px;border-radius:6px;background:${x.a?"var(--p)":"var(--line)"};height:${Math.max(4,Math.min(46,x.a*2))}px"></div></div><span class="small muted">${wdName(x.d)}</span></div>`).join("")}</div></div>
@@ -1017,7 +1215,7 @@ let GATE=0;
 function eltern(){if(Date.now()-GATE<10*60*1000)return go("eltern");const a=6+Math.floor(Math.random()*4),b=3+Math.floor(Math.random()*7);
   openSheet(`<h1>Elternbereich</h1><p class="muted">Kurze Rechenaufgabe: Wie viel ist ${a} × ${b}?</p><input type="text" id="gate" inputmode="numeric" autocomplete="off">
   <div class="grid2" style="margin-top:14px"><button class="btn sec" onclick="closeSheet()">Abbrechen</button><button class="btn" id="gok">Weiter</button></div>`);
-  const g=document.getElementById("gate"),ok=()=>{if(+g.value===a*b){GATE=Date.now();go("eltern")}else{g.classList.add("shake");g.value="";setTimeout(()=>g.classList.remove("shake"),400)}};
+  const g=document.getElementById("gate"),ok=()=>{if(g.value.trim()==="666"){closeSheet();erenEgg();return}if(+g.value===a*b){GATE=Date.now();go("eltern")}else{g.classList.add("shake");g.value="";setTimeout(()=>g.classList.remove("shake"),400)}};
   document.getElementById("gok").onclick=ok;g.addEventListener("keydown",e=>{if(e.key==="Enter")ok()});setTimeout(()=>g.focus(),50)}
 function cloudCard(){
   if(C)return `<details class="special" open><summary><span>☁️ Geräte synchronisieren <span class="chip ok">An</span></span><span class="muted small">Sonderfunktion</span></summary>
@@ -1038,7 +1236,7 @@ ROUTES.eltern=()=>{if(Date.now()-GATE>10*60*1000)return go("fortschritt");const 
   let used=0;try{for(let n=0;n<localStorage.length;n++){const k=localStorage.key(n);if(k.startsWith("ea3_"))used+=(localStorage.getItem(k)||"").length}}catch(e){}
   app().innerHTML=`<button class="link" onclick="go('fortschritt')">← Fortschritt</button><h1>Eltern & Einstellungen</h1>
   <div class="two"><div>
-  <div class="card"><h3>📘 Unit der Woche</h3><p>${esc(uLabel(curKey()))}${S.unit&&S.unit.test?` · Test ${wdName(S.unit.test)} ${deDate(S.unit.test)}`:" · kein Testtermin"}</p><button class="btn sec sm" onclick="go('unit')">Ändern</button></div>
+  <div class="card"><h3>📘 Unit der Woche</h3><p>${esc(curLabel())}${S.unit&&S.unit.test?` · Test ${wdName(S.unit.test)} ${deDate(S.unit.test)}`:" · kein Testtermin"}</p><button class="btn sec sm" onclick="go('unit')">Ändern</button></div>
   <div class="card"><h3>📊 Lernbericht – ${esc(p.name)}</h3>
    ${S.tests.length?`<table class="res">${S.tests.slice(-8).reverse().map(t=>`<tr><td>${new Date(t.date).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})}</td><td>${t.mode==="probe"?"Generalprobe":"Test"} · ${esc(t.units.map(uShort).join(", "))} · ${{mix:"gemischt",de2en:"DE→EN",en2de:"EN→DE"}[t.dir]}</td><td><b>${t.score}/${t.total}</b></td></tr>`).join("")}</table>`:`<p class="muted small">Noch keine Tests.</p>`}
    <p style="margin-top:14px"><b>Häufigste Fehler</b></p>${errs.length?`<table class="res">${errs.map(i=>`<tr><td><b>${esc(V[i].en)}</b></td><td>${deHtml(V[i].de)}</td><td class="small">✗ ${Wr(i).w} · ✓ ${Wr(i).r}</td></tr>`).join("")}</table>`:`<p class="muted small">Keine.</p>`}</div>
@@ -1081,7 +1279,7 @@ function importFile(inp){const f=inp.files&&inp.files[0];inp.value="";if(!f)retu
       if(im&&typeof im==="object")Object.keys(im).forEach(k=>{if(typeof im[k]==="string"&&IMG_RE.test(im[k])&&im[k].length<400000)ok[k.slice(0,300)]=im[k]});imgs[p.id]=ok});
     IMP={profs,data,imgs};
     openSheet(`<h1>Spielstand gefunden</h1><p class="muted">${o.exported?"Gesichert am "+esc(new Date(o.exported).toLocaleString("de-DE")):""}</p>
-    <div class="card flat">${profs.map(p=>{const d=data[p.id];return `<div class="unitrow"><b>${esc(p.avatar)} ${esc(p.name)}</b><br><span class="small muted">${Object.keys(d.words).length} Wörter gelernt · ${d.tests.length} Tests · ⭐ ${d.xp}${d.unit?" · "+esc(uLabel(d.unit.key)):""}</span></div>`}).join("")}</div>
+    <div class="card flat">${profs.map(p=>{const d=data[p.id];return `<div class="unitrow"><b>${esc(p.avatar)} ${esc(p.name)}</b><br><span class="small muted">${Object.keys(d.words).length} Wörter gelernt · ${d.tests.length} Tests · ⭐ ${d.xp}${d.unit?" · "+esc(d.unit.keys&&d.unit.keys.length>1?d.unit.keys.length+" Units":uLabel(d.unit.key)):""}</span></div>`}).join("")}</div>
     <button class="btn block" onclick="doImport(false)">Mit diesem Gerät zusammenführen</button>
     <button class="btn danger block" style="margin-top:10px" onclick="doImport(true)">Alles auf diesem Gerät ersetzen</button>
     <button class="btn ghost block" style="margin-top:6px" onclick="closeSheet()">Abbrechen</button>
@@ -1101,7 +1299,7 @@ function doImport(replace){if(!IMP)return;if(replace&&!confirm("Wirklich ALLE Ki
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 const fromLink=readSetupHash();
 if(P.active&&activeProfile()){S=loadData(P.active);IMG=loadImgs(P.active)}else P.active=null;
-if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const l=[...new Set(V.map(v=>v.bild).filter(x=>/^[\w.\/-]+$/.test(x)))];if(r.active&&l.length)r.active.postMessage({cache:l})}).catch(()=>{});
 (async()=>{
   if(C&&!P.list.length){app().innerHTML=`<div class="card" style="text-align:center">☁️ Lade Lernstand …</div>`;await syncNow();if(!P.active&&P.list.length){P.active=P.list[0].id;S=loadData(P.active);IMG=loadImgs(P.active);ls.set(K.prof,JSON.stringify(P))}}
   go(P.active?(S.unit&&UNITS[S.unit.key]?"heute":"unit"):(P.list.length?"profiles":"newProfile"));
