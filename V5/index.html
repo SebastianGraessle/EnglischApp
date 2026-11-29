@@ -265,6 +265,19 @@ body.fussball .btn.ok{background:#0B8F3F}
 #fx .fxb,#fx .fxe{position:absolute;left:0;top:0;line-height:1;will-change:transform,opacity}
 #fx .fxt{position:absolute;font-weight:900;font-style:italic;color:#FFE14D;-webkit-text-stroke:2px #07521F;text-shadow:0 3px 0 #07521F;white-space:nowrap}
 #fx .fxbig{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-style:italic;font-size:min(19vw,96px);letter-spacing:.03em;color:#FFE14D;-webkit-text-stroke:4px #07521F;paint-order:stroke fill;text-shadow:0 7px 0 #07521F,0 14px 26px rgba(0,0,0,.35)}
+/* Grammatik */
+.blank{display:inline-block;min-width:64px;border-bottom:4px solid var(--p);margin:0 3px;vertical-align:baseline}
+.gcard{padding:14px}.gcard.on{border:2px solid var(--p);background:var(--p-l)}
+.gmain{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.gck{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+.gcard.on .gck{background:var(--p);border-color:var(--p)}
+.gem{font-size:30px;line-height:1}
+.gans{min-height:64px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gans.ok{border-color:var(--ok-b);background:var(--ok-l)}.gans.no{border-color:#E9A2A2;background:var(--bad-l)}
+.gbank{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:52px}
+.gchip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-size:19px;font-weight:800;color:inherit}
+.gchip:active{transform:scale(.96)}.gpu{font-size:22px;font-weight:800}
+.gtab{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}.gtab th,.gtab td{border:1px solid var(--line);padding:6px 8px;text-align:left}.gtab th{background:var(--p-l)}
 /* Easter Egg */
 #eren{position:fixed;right:6px;bottom:calc(var(--navh) + 4px + env(safe-area-inset-bottom));width:min(82vw,400px,58vh);z-index:120;background:none;border:0;padding:0;cursor:pointer;transform-origin:50% 100%;animation:erenIn .7s cubic-bezier(.2,1.4,.4,1) both,erenIdle 2.2s ease-in-out .7s infinite}
 #eren svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
@@ -313,6 +326,7 @@ body.fussball .btn.ok{background:#0B8F3F}
 
 <script src="vokabeln.js"></script>
 <script src="geschichten.js"></script>
+<script src="grammatik.js"></script>
 <script>
 "use strict";
 /* =====================================================================
@@ -435,7 +449,7 @@ const saveMeta=()=>ls.set(K.meta,JSON.stringify(META));
 const saveProfiles=()=>{ls.set(K.prof,JSON.stringify(P));scheduleSync()};
 const activeProfile=()=>P.list.find(p=>p.id===P.active);
 function blank(){return{v:3,xp:0,streak:0,lastDay:null,words:{},notes:{},tests:[],badges:[],stories:{},
-  unit:null,done:[],scope:null,day:{date:null,sessions:0,intro:0,answers:0,correct:0,plan:-1,target:null},week:{},results:{},updatedAt:0}}
+  unit:null,done:[],scope:null,day:{date:null,sessions:0,intro:0,answers:0,correct:0,plan:-1,target:null},week:{},results:{},gram:{},updatedAt:0}}
 const DS=/^\d{4}-\d{2}-\d{2}$/;
 function sanitize(d){const o=blank();if(!d||typeof d!=="object")return o;const num=(x,def=0)=>typeof x==="number"&&isFinite(x)?x:def;
   o.xp=Math.max(0,num(d.xp));o.streak=Math.max(0,num(d.streak));o.lastDay=DS.test(d.lastDay)?d.lastDay:null;o.updatedAt=num(d.updatedAt);
@@ -455,6 +469,8 @@ function sanitize(d){const o=blank();if(!d||typeof d!=="object")return o;const n
   if(d.day&&typeof d.day==="object")o.day={date:DS.test(d.day.date)?d.day.date:null,sessions:num(d.day.sessions),intro:num(d.day.intro),answers:num(d.day.answers),correct:num(d.day.correct),plan:num(d.day.plan,-1),target:d.day.target==null?null:num(d.day.target)};
   if(d.week&&typeof d.week==="object")Object.keys(d.week).slice(-60).forEach(k=>{if(DS.test(k)&&d.week[k]&&typeof d.week[k]==="object")o.week[k]={a:num(d.week[k].a),c:num(d.week[k].c),n:num(d.week[k].n)}});
   if(d.results&&typeof d.results==="object")Object.keys(d.results).forEach(k=>{if(UNITS[k]&&["gut","okay","schwer"].includes(d.results[k]))o.results[k]=d.results[k]});
+  if(d.gram&&typeof d.gram==="object")Object.keys(d.gram).slice(0,100).forEach(k=>{const x=d.gram[k];if(/^[a-z0-9_]{1,30}$/.test(k)&&x&&typeof x==="object")
+    o.gram[k]={st:Math.min(5,Math.max(0,num(x.st)|0)),due:num(x.due),r:num(x.r),w:num(x.w),last:num(x.last),up:num(x.up)}});
   return o}
 function loadData(id){return sanitize(jparse(ls.get(K.data(id)),null))}
 const IMG_RE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
@@ -478,6 +494,7 @@ function mergeData(a,b){const o=sanitize(JSON.parse(JSON.stringify(a)));
   o.badges=[...new Set([...o.badges,...b.badges])];Object.keys(b.stories).forEach(k=>{if(!o.stories[k])o.stories[k]=b.stories[k]});
   Object.keys(b.week).forEach(k=>{const x=o.week[k],y=b.week[k];o.week[k]=x?{a:Math.max(x.a,y.a),c:Math.max(x.c,y.c),n:Math.max(x.n,y.n)}:y});
   if(b.updatedAt>a.updatedAt){if(b.unit){o.unit=b.unit;o.done=b.done}if(b.scope)o.scope=b.scope;if(b.day.date&&b.day.date>=(o.day.date||""))o.day=b.day}
+  Object.keys(b.gram||{}).forEach(k=>{const x=o.gram[k],y=b.gram[k];if(!x||y.last>x.last)o.gram[k]=y});
   Object.assign(o.results,b.results);o.updatedAt=Math.max(a.updatedAt,b.updatedAt);return o}
 
 /* =====================================================================
@@ -712,6 +729,98 @@ function erenEgg(){if(document.getElementById("eren"))return;const b=document.cr
       e.animate([{transform:`translate(${r.left+r.width/2}px,${r.top+r.height/2}px) scale(.3)`,opacity:1},{transform:`translate(${r.left+r.width/2+(Math.random()*260-130)}px,${r.top+r.height/2+(Math.random()*260-150)}px) scale(1.2) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1100,easing:"ease-out",fill:"forwards"});setTimeout(()=>e.remove(),1150)}}
     const an=b.animate([{transform:"none",opacity:1},{transform:"translateY(-26px) rotate(14deg) scale(1.15)",opacity:1,offset:.3},{transform:"translateY(30px) rotate(-20deg) scale(0)",opacity:0}],{duration:1500,easing:"ease-in-out",fill:"forwards"});
     an.onfinish=()=>b.remove();setTimeout(()=>b.remove(),1700)})}
+/* =====================================================================
+   V5: GRAMMATIK-MODUS (Klasse 5) – Aufgaben stehen in grammatik.js
+   Fortschritt pro Thema: S.gram[id] = {st (0–5), due, r, w, last, up}
+   ===================================================================== */
+const GR_BY=id=>GRAMMAR.find(g=>g.id===id);
+let GRSEL=null;
+const grSel=()=>{if(!GRSEL)GRSEL=new Set(GRAMMAR.map(g=>g.id));return GRSEL};
+function gp(id){S.gram=S.gram||{};return S.gram[id]||(S.gram[id]={st:0,due:0,r:0,w:0,last:0,up:0})}
+const gNorm=s=>String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+const gBlank=h=>h.replace(/___/g,'<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+function gSplit(q){const m=q.match(/^\(([^)]*)\)\s*(.*)$/);return m?{ctx:m[1],txt:m[2]}:{ctx:"",txt:q}}
+function grToggle(id){const s=grSel();s.has(id)?s.delete(id):s.add(id);const y=scrollY;ROUTES.gram();scrollTo(0,y)}
+function grAll(on){const s=grSel();s.clear();if(on)GRAMMAR.forEach(g=>s.add(g.id));const y=scrollY;ROUTES.gram();scrollTo(0,y)}
+const grDots=st=>`<span class="dots">${[1,2,3,4,5].map(n=>`<i class="${st>=n?"on":""}"></i>`).join("")}</span>`;
+function routeGram(){const sel=grSel();
+  app().innerHTML=`<button class="link" onclick="go('lernen')">← Zurück</button><h1>Grammatik</h1>
+  <p class="muted">Klasse 5 · Wähle ein oder mehrere Themen. Zu jedem Thema gibt es eine kurze Erklärung und Übungsaufgaben.</p>
+  <button class="btn big block" onclick="grStart()" ${sel.size?"":"disabled"}>▶ Üben${sel.size?` (${sel.size} ${sel.size===1?"Thema":"Themen"})`:""}</button>
+  <div class="row between" style="margin:18px 0 8px"><h2 style="margin:0">Themen</h2><span class="row" style="gap:6px"><button class="btn sm sec" onclick="grAll(true)">Alle</button><button class="btn sm sec" onclick="grAll(false)">Keine</button></span></div>
+  ${GRAMMAR.map(g=>{const p=gp(g.id),on=sel.has(g.id),tot=p.r+p.w;
+    return `<div class="card gcard ${on?"on":""}"><button class="gmain" onclick="grToggle('${g.id}')" aria-pressed="${on}"><span class="gck">${on?"✓":""}</span><span class="gem">${g.emoji}</span>
+      <span style="flex:1;text-align:left"><b>${esc(g.titel)}</b><br><span class="muted small">${esc(g.teaser)} · ${tot?Math.round(p.r/tot*100)+" % richtig":"noch nicht geübt"}</span></span>${grDots(p.st)}</button>
+      <div class="row" style="margin-top:10px"><button class="btn sm sec" onclick="grExplain('${g.id}')">📖 Erklärung</button><button class="btn sm" onclick="grStart(['${g.id}'])">▶ Nur dieses üben</button></div></div>`}).join("")}`}
+function grExplain(id,fromRun){const g=GR_BY(id);if(!g)return;
+  openSheet(`<h2 style="margin-top:0">${g.emoji} ${esc(g.titel)}</h2>${g.erklaerung.map(p=>`<p>${p}</p>`).join("")}
+  <table class="gtab">${g.tabelle.map(r=>`<tr>${r.map((c,n)=>`<${n===0?"th":"td"}>${esc(c)}</${n===0?"th":"td"}>`).join("")}</tr>`).join("")}</table>
+  <div class="hint merk"><b>🧠 Merke</b>${esc(g.merksatz)}</div>
+  <h3>Beispiele</h3>${g.beispiele.map((b,n)=>`<div class="row" style="flex-wrap:nowrap;margin:6px 0"><span style="flex:1"><b>${esc(b[0])}</b><br><span class="muted small">${esc(b[1])}</span></span><button class="spk" onclick="speakStr(GR_BY('${id}').beispiele[${n}][0])" aria-label="Vorlesen">🔊</button></div>`).join("")}
+  <div class="row" style="margin-top:16px">${fromRun?"":`<button class="btn" style="flex:1" onclick="closeSheet();grStart(['${id}'])">▶ Üben</button>`}<button class="btn sec" style="flex:1" onclick="closeSheet()">${fromRun?"Weiter":"Schließen"}</button></div>`)}
+function grStart(ids){ids=(ids||[...grSel()]).filter(id=>GR_BY(id));if(!ids.length){toast("Wähle mindestens ein Thema");return}
+  const n=ids.length>1?10:8,used={},items=[],wt=id=>{const p=gp(id);return 1+(5-p.st)*1.2+(p.w>p.r?2:0)};
+  for(let k=0;k<n;k++){let r=Math.random()*ids.reduce((a,id)=>a+wt(id),0),pick=ids[0];for(const id of ids){r-=wt(id);if(r<=0){pick=id;break}}
+    const all=GR_BY(pick).aufgaben.map((_,i)=>i),pool=all.filter(i=>!used[pick+i]),src=pool.length?pool:all,i=src[Math.floor(Math.random()*src.length)];used[pick+i]=1;items.push({t:"g",g:pick,n:i})}
+  RUN={kind:"gram",items,k:0,res:[],requeued:{},answered:false,helped:false,xp:0,startStage:{},back:"gram",topics:ids};go("run")}
+function grRequeue(t){if(t.retry)return;RUN.items.splice(Math.min(RUN.items.length,RUN.k+3),0,Object.assign({},t,{retry:true}))}
+function grRecord(t,ok){const r=RUN,p=gp(t.g);p.last=Date.now();if(ok)p.r++;else p.w++;countAnswer(ok);r.res.push({g:t.g,ok,retry:!!t.retry});if(ok)r.xp+=t.retry?1:3;save()}
+function grWrong(why,sol){const r=RUN,t=r.items[r.k],last=r.k+1>=r.items.length&&t.retry;
+  return `<div class="fb no">Noch nicht. Richtig ist:<span class="sol">${sol}</span></div><div class="hint merk"><b>💡 Warum?</b>${why}</div>
+  <div class="row" style="margin-top:14px"><button class="btn" style="flex:1" id="gnext" onclick="next()">Weiter</button><button class="btn sec" onclick="grExplain('${t.g}',true)">📖 Erklärung</button></div>`}
+function grOk(){const k=RUN.k,r=RUN;setTimeout(()=>{if(RUN===r&&RUN.k===k)next()},1000);return `<div class="fb ok pop">✓ ${okWords()[Math.floor(Math.random()*okWords().length)]}</div>`}
+function drawG(t){const r=RUN,g=GR_BY(t.g),q=g.aufgaben[t.n],k=q[0],head=`<div class="lang">${g.emoji} ${esc(g.titel)}${t.retry?" · nochmal":""}</div>`;
+  if(k==="mc"){const s=gSplit(q[1]);r.gord=shuffle(q[2].map((_,i)=>i));
+    app().innerHTML=`<div class="task"><div class="card prompt">${head}${s.ctx?`<div class="muted small" style="margin-bottom:6px">${s.ctx}</div>`:""}<div class="q" style="font-size:24px">${gBlank(s.txt)}</div></div>
+    <div class="opts">${r.gord.map((j,n)=>`<button class="opt" id="o${n}" onclick="ansGMC(${n})">${esc(q[2][j])}</button>`).join("")}</div><div id="fb"></div></div>`}
+  else if(k==="ty"){const s=gSplit(q[1]);
+    app().innerHTML=`<div class="task"><div class="card prompt">${head}${s.ctx?`<div class="muted small" style="margin-bottom:6px">${s.ctx}</div>`:""}<div class="q" style="font-size:24px">${gBlank(s.txt)}</div></div>
+    <div class="card"><input class="answer" id="ans" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Schreib das fehlende Wort …" aria-label="Antwort">
+    <div class="row" style="margin-top:12px"><button class="btn" id="go" style="flex:1" onclick="checkGType()">Prüfen</button><button class="btn sec" id="sk" onclick="checkGType(true)">Weiß nicht</button></div><div id="fb"></div></div></div>`;
+    const a=document.getElementById("ans");a.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();r.answered?next():checkGType()}});
+    setTimeout(()=>{a.focus();a.scrollIntoView({block:"center",behavior:"smooth"})},60)}
+  else{const sent=q[1].replace(/[.!?]$/,""),pu=(q[1].match(/[.!?]$/)||[""])[0],w=sent.split(" ");let ord,tries=0;do{ord=shuffle(w.map((_,i)=>i))}while(ord.every((x,i)=>x===i)&&++tries<6);
+    r.gw=w;r.gp=pu;r.gbank=ord;r.gsel=[];
+    app().innerHTML=`<div class="task"><div class="card prompt">${head}<div class="muted small" style="margin-bottom:6px">Bring die Wörter in die richtige Reihenfolge.</div><div class="q" style="font-size:22px">${esc(q[2])}</div></div>
+    <div class="card"><div class="gans" id="gans"></div><div class="gbank" id="gbank"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="go" style="flex:1" onclick="checkGOrder()">Prüfen</button><button class="btn sec" id="sk" onclick="grReset()">Neu</button></div><div id="fb"></div></div></div>`;grDrawOrder()}}
+function ansGMC(n){const r=RUN;if(r.answered)return;r.answered=true;const t=r.items[r.k],q=GR_BY(t.g).aufgaben[t.n],ok=r.gord[n]===q[3];
+  r.gord.forEach((j,m)=>{const b=document.getElementById("o"+m);b.disabled=true;if(j===q[3])b.classList.add("ok")});if(!ok)document.getElementById("o"+n).classList.add("no","shake");
+  grRecord(t,ok);beep(ok);const fb=document.getElementById("fb");if(ok)fb.innerHTML=grOk();else{grRequeue(t);fb.innerHTML=grWrong(q[4],"<b>"+esc(q[2][q[3]])+"</b>")}}
+function checkGType(skip){const r=RUN;if(r.answered)return next();const a=document.getElementById("ans"),t=r.items[r.k],q=GR_BY(t.g).aufgaben[t.n],val=a.value;
+  if(!skip&&!val.trim()){a.classList.add("shake");setTimeout(()=>a.classList.remove("shake"),400);a.focus();return}
+  const ok=!skip&&q[2].map(gNorm).includes(gNorm(val));r.answered=true;a.disabled=true;a.classList.add(ok?"ok":"no");
+  grRecord(t,ok);beep(ok);const fb=document.getElementById("fb");["sk"].forEach(id=>{const b=document.getElementById(id);if(b)b.style.display="none"});
+  const g=document.getElementById("go");g.style.display="none";
+  if(ok)fb.innerHTML=grOk();else{grRequeue(t);fb.innerHTML=grWrong(q[3],q[2].map(x=>"<b>"+esc(x)+"</b>").join(" / ")+(val.trim()?`<span class="yours">Du: ${esc(val.trim())}</span>`:""))}}
+function grDrawOrder(){const r=RUN,pu=esc(r.gp);
+  document.getElementById("gans").innerHTML=r.gsel.map((i,n)=>`<button class="gchip" onclick="grUnpick(${n})">${esc(r.gw[i])}</button>`).join("")+(r.gsel.length?`<span class="gpu">${pu}</span>`:`<span class="muted small">Tippe die Wörter unten an …</span>`);
+  document.getElementById("gbank").innerHTML=r.gbank.filter(i=>!r.gsel.includes(i)).map(i=>`<button class="gchip" onclick="grPick(${i})">${esc(r.gw[i])}</button>`).join("")}
+function grPick(i){if(RUN.answered)return;RUN.gsel.push(i);grDrawOrder()}
+function grUnpick(n){if(RUN.answered)return;RUN.gsel.splice(n,1);grDrawOrder()}
+function grReset(){if(RUN.answered)return;RUN.gsel=[];grDrawOrder()}
+function checkGOrder(){const r=RUN;if(r.answered)return next();if(r.gsel.length<r.gw.length){const b=document.getElementById("gans");b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);return}
+  const t=r.items[r.k],q=GR_BY(t.g).aufgaben[t.n],mine=gNorm(r.gsel.map(i=>r.gw[i]).join(" ")),acc=[q[1],...(q[4]||[])].map(gNorm),ok=acc.includes(mine);
+  r.answered=true;document.getElementById("gans").classList.add(ok?"ok":"no");document.getElementById("gbank").innerHTML="";grRecord(t,ok);beep(ok);
+  document.getElementById("go").style.display="none";document.getElementById("sk").style.display="none";const fb=document.getElementById("fb");
+  if(ok)fb.innerHTML=grOk();else{grRequeue(t);fb.innerHTML=grWrong(q[3],"<b>"+esc(q[1])+"</b>")}}
+function finishGram(){const r=RUN;document.body.classList.remove("focus");touchDay();markLearnDay();
+  const first=r.res.filter(x=>!x.retry),tally={};first.forEach(x=>{const o=tally[x.g]||(tally[x.g]={n:0,c:0});o.n++;if(x.ok)o.c++});
+  Object.keys(tally).forEach(id=>{const o=tally[id],p=gp(id),acc=o.c/o.n;
+    if(o.n>=3){if(acc>=.8&&(p.st<3||Date.now()-p.up>20*3600e3)){p.st=Math.min(5,p.st+1);p.up=Date.now()}else if(acc<.5)p.st=Math.max(0,p.st-1);p.due=Date.now()+INT[p.st]*DAY}});
+  const total=first.length,correct=first.filter(x=>x.ok).length,pct=total?correct/total:0;addXp(r.xp+10);
+  const weak=Object.keys(tally).filter(id=>tally[id].n>=2&&tally[id].c/tally[id].n<.7);
+  document.getElementById("runbar").innerHTML="";
+  app().innerHTML=`<div class="task"><div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:60px">${pct>=.8?"🎉":pct>=.5?"👍":"💪"}</div><h1>${pct>=.8?"Super gemacht!":pct>=.5?"Gut gemacht!":"Weiter üben!"}</h1>
+  <div class="grid3" style="margin:18px 0">${statBox(correct,"gleich richtig")}${statBox(total-correct,"noch nicht")}${statBox(Math.round(pct*100)+"%","Treffer")}</div>
+  <p class="muted">⭐ +${r.xp+10} Punkte${curStreak()>1?` · 🔥 ${curStreak()} Tage in Folge`:""}</p>
+  ${Object.keys(tally).map(id=>{const g=GR_BY(id),p=gp(id);return `<div class="row between" style="margin:8px 0"><span>${g.emoji} ${esc(g.titel)}</span>${grDots(p.st)}</div>`}).join("")}
+  ${weak.length?`<div class="note info" style="margin-top:14px">💡 Lies nochmal die Erklärung: ${weak.map(id=>`<button class="btn sm sec" onclick="grExplain('${id}')">${GR_BY(id).emoji} ${esc(GR_BY(id).titel)}</button>`).join(" ")}</div>`:""}</div>
+  <button class="btn big block" onclick='grStart(${JSON.stringify(r.topics)})'>Noch eine Runde</button><button class="btn sec block" style="margin-top:10px" onclick="go('gram')">Fertig</button></div>`;
+  RUN=null;CUR="done";updateHeader();if(pct>=.8)confetti();scheduleSync(3000)}
+function grProgressCard(){const any=GRAMMAR.some(g=>{const p=(S.gram||{})[g.id];return p&&(p.r+p.w)>0});
+  return `<div class="card"><div class="row between"><h3 style="margin:0">📐 Grammatik</h3><button class="btn sm sec" onclick="go('gram')">${any?"Üben":"Starten"}</button></div>
+  ${GRAMMAR.map(g=>{const p=gp(g.id),tot=p.r+p.w;return `<div class="row between" style="margin-top:10px"><span>${g.emoji} ${esc(g.titel)}</span><span class="small muted">${tot?Math.round(p.r/tot*100)+" %":"–"}</span></div>${bar(p.st,5)}`}).join("")}</div>`}
 function openSheet(html){document.getElementById("sheetIn").innerHTML=html;document.getElementById("sheet").classList.add("on")}
 function closeSheet(){document.getElementById("sheet").classList.remove("on")}
 const imgOf=i=>IMG[V[i].id]||V[i].bild||"";
@@ -743,13 +852,14 @@ const spk=(i,big)=>`<button class="spk${big?" big":""}" onclick="event.stopPropa
    ===================================================================== */
 let CUR="heute",RUN=null;
 const ROUTES={};
+ROUTES.gram=routeGram;
 function go(r,arg){closeSheet();window.scrollTo(0,0);
   if(!V.length)return noData();
   if(!activeProfile()&&!["profiles","newProfile"].includes(r))r=P.list.length?"profiles":"newProfile";
   if(r!=="run")RUN=null;
   CUR=r;document.body.classList.toggle("focus",r==="run");
   document.body.classList.toggle("nonav",!activeProfile()||r==="newProfile"||(r==="unit"&&!S.unit));
-  const tab={eltern:"fortschritt",cards:"lernen",pairs:"lernen",words:"lernen",story:"lernen",merk:"lernen",unit:"heute",profiles:"heute"}[r]||r;
+  const tab={eltern:"fortschritt",gram:"lernen",cards:"lernen",pairs:"lernen",words:"lernen",story:"lernen",merk:"lernen",unit:"heute",profiles:"heute"}[r]||r;
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.r===tab));
   updateHeader();setSync(SYNCST.state,SYNCST.msg);ROUTES[r](arg)}
 function updateHeader(){const p=activeProfile();document.body.classList.toggle("fussball",!!p&&p.avatar==="⚽");
@@ -896,9 +1006,9 @@ ROUTES.run=()=>{if(!RUN)return go("heute");drawTask()};
 function quitRun(){if(RUN&&RUN.k>0&&RUN.k<RUN.items.length&&!confirm("Wirklich beenden? Dein Fortschritt bis hier ist gespeichert."))return;
   const back=RUN&&RUN.back||(RUN&&RUN.kind==="session"?"heute":"lernen");RUN=null;go(back)}
 function runbar(){const r=RUN,n=r.items.length;
-  document.getElementById("runbar").innerHTML=`<div class="row" style="gap:10px;flex-wrap:nowrap"><div style="flex:1">${bar(r.k,n)}</div>${r.kind==="test"?`<b class="small" style="white-space:nowrap">${Math.min(r.k+1,n)} / ${n}</b>`:""}</div>`}
+  document.getElementById("runbar").innerHTML=`<div class="row" style="gap:10px;flex-wrap:nowrap"><div style="flex:1">${bar(r.k,n)}</div>${r.kind==="test"||r.kind==="gram"?`<b class="small" style="white-space:nowrap">${Math.min(r.k+1,n)} / ${n}</b>`:""}</div>`}
 function drawTask(){const r=RUN;if(r.k>=r.items.length)return finishRun();runbar();r.answered=false;r.helped=false;
-  const t=r.items[r.k];({discover:drawDiscover,mc:drawMC,listen:drawListen,type:drawType})[t.t](t)}
+  const t=r.items[r.k];({discover:drawDiscover,mc:drawMC,listen:drawListen,type:drawType,g:drawG})[t.t](t)}
 function next(){RUN.k++;window.scrollTo(0,0);drawTask()}
 function requeue(t){const r=RUN;if(r.kind==="test"||t.t==="discover")return;const key=t.i+"";r.requeued[key]=(r.requeued[key]||0)+1;if(r.requeued[key]>2)return;
   r.items.splice(Math.min(r.items.length,r.k+3),0,Object.assign({},t,{retry:true}))}
@@ -973,6 +1083,7 @@ function checkType(skip){const r=RUN;if(r.answered)return next();const a=documen
   ["hb","sk"].forEach(id=>{const b=document.getElementById(id);if(b)b.style.display="none"});
   setTimeout(()=>g.focus(),30)}
 function finishRun(){const r=RUN;document.body.classList.remove("focus");
+  if(r.kind==="gram")return finishGram();
   if(r.kind==="test")return finishTest();
   const ups=Object.keys(r.startStage).filter(i=>stage(+i)>=4&&r.startStage[i]<4).length;
   touchDay();if(r.kind==="session")S.day.sessions++;markLearnDay();addXp(r.xp+10);
@@ -1061,6 +1172,7 @@ ROUTES.lernen=()=>{const k=scope();if(!k)return go("unit");const idx=scopeIdx();
   app().innerHTML=`<h1>Lernen</h1><p class="muted">${esc(scopeLabel())} · ${idx.length} Wörter</p>${scopePicker()}
   <button class="btn big block" onclick="startSession(scopeKeys())">▶ Weiterlernen</button>
   <h2>Üben</h2><div class="tiles">
+   <button class="tile" onclick="go('gram')"><span class="ic">📐</span><b>Grammatik</b><span>Klasse 5 · Erklärung & Aufgaben</span></button>
    <button class="tile" onclick="go('merk')"><span class="ic">🧠</span><b>Eselsbrücken</b><span>${nm} Merkhilfen & lustige Bilder</span></button>
    ${sts.map(st=>`<button class="tile" onclick="go('story',${STORIES.indexOf(st)})"><span class="ic">${esc(st.emoji||"📖")}</span><b>Geschichte</b><span>${esc(st.titel)}</span></button>`).join("")}
    <button class="tile" onclick="startQuiz()"><span class="ic">🎯</span><b>Quiz</b><span>Richtige Antwort wählen</span></button>
@@ -1195,6 +1307,7 @@ ROUTES.fortschritt=()=>{const c=curKey(),b=c?UNITS[c].buch:BOOKS[0],us=unitsOf(b
   ${(()=>{const pct=u=>{const s=u.idx.filter(i=>stage(i)>=4||ready(i)).length;return u.idx.length?s/u.idx.length:0},
     weak=us.filter(u=>fr.includes(u.key)&&u.idx.length>=3&&u.idx.some(i=>stage(i)>=1)).sort((x,y)=>pct(x)-pct(y)).slice(0,3).filter(u=>pct(u)<1);
     return fr.length>=4&&weak.length?`<div class="card"><h3>💪 Hier lohnt sich Üben</h3><p class="small muted" style="margin:0 0 8px">Die schwächsten Seiten:</p>${weak.map(u=>`<div class="row between unitrow"><span>${esc(UNITS[u.key].kap)}</span><b>${Math.round(pct(u)*100)} %</b></div>`).join("")}</div>`:""})()}
+  ${grProgressCard()}
   <div class="card"><h3>${esc(b)}</h3>${groupKeys(us.map(u=>u.key)).map(g=>{const gu=g.keys.map(k=>UNITS[k]),fu=gu.filter(u=>fr.includes(u.key)),tot=fu.reduce((a,u)=>a+u.idx.length,0),
       sure=fu.reduce((a,u)=>a+u.idx.filter(i=>stage(i)>=4||ready(i)).length,0);
     const row=u=>{const free=fr.includes(u.key),s=u.idx.filter(i=>stage(i)>=4||ready(i)).length,res=S.results[u.key];

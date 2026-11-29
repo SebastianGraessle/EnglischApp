@@ -1,7 +1,7 @@
 // Offline-Unterstützung: zuerst das Neueste aus dem Netz, sonst die gespeicherte Kopie.
 // So kommen neue Vokabeln sofort an, und die App läuft trotzdem ohne Internet.
 const CACHE = "english-adventure-v5";
-const FILES = ["./", "index.html", "vokabeln.js", "geschichten.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
+const FILES = ["./", "index.html", "vokabeln.js", "geschichten.js", "grammatik.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "bilder/buch1-unit1/downstairs.jpg", "bilder/buch1-unit1/parcel.jpg", "bilder/buch1-unit1/weird.jpg", "bilder/buch1-unit1/doorbell.jpg", "bilder/buch1-unit1/useful.jpg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
