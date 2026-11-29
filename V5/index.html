@@ -277,6 +277,13 @@ body.fussball .btn.ok{background:#0B8F3F}
 #eren .lid{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 0;animation:blink 3.4s infinite}
 @keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
 #eren.laugh svg{animation:jig .11s linear infinite alternate}
+#eren .mouth{transform-box:view-box;transform-origin:100px 104px}
+#eren.laugh .mouth{animation:ha .175s ease-in-out infinite alternate}
+@keyframes ha{from{transform:scaleY(.55)}to{transform:scaleY(1.2)}}
+#eren.laugh .lid{animation:none;transform:scaleY(.5)}
+#eren .tear{opacity:0;transform-box:fill-box}
+#eren.laugh .tear{animation:tear .5s ease-in infinite}
+@keyframes tear{0%{opacity:0;transform:translateY(0)}25%{opacity:.95}100%{opacity:0;transform:translateY(26px)}}
 @keyframes jig{from{transform:rotate(-4deg) scale(1.04)}to{transform:rotate(4deg) scale(.99)}}
 @media (prefers-reduced-motion:reduce){#eren,#eren .armR,#eren .lid,#eren .bubble,body.fussball #top .av{animation:none}}
 </style>
@@ -664,7 +671,7 @@ function crowd(){try{const C=ac(),t=C.currentTime+.3,len=2.3,buf=C.createBuffer(
   [0,.34].forEach(dt=>{const o=C.createOscillator(),og=C.createGain(),l=C.createOscillator(),lg=C.createGain(),a=t-.2+dt;o.type="sine";o.frequency.value=3000;l.frequency.value=36;lg.gain.value=70;l.connect(lg);lg.connect(o.frequency);
     og.gain.setValueAtTime(.0001,a);og.gain.exponentialRampToValueAtTime(.1,a+.02);og.gain.exponentialRampToValueAtTime(.0001,a+.24);o.connect(og);og.connect(C.destination);o.start(a);o.stop(a+.26);l.start(a);l.stop(a+.26)})}catch(e){}}
 /* ---------- Easter Egg: "666" im Elternfeld ---------- */
-function laugh(n,C){try{C=C||ac();const out=C.createGain();out.gain.value=.55;const comp=C.createDynamicsCompressor();out.connect(comp);comp.connect(C.destination);const t0=C.currentTime+.03,cnt=n||8;
+function laugh(n,C){try{C=C||ac();const out=C.createGain();out.gain.value=.9;const comp=C.createDynamicsCompressor();out.connect(comp);comp.connect(C.destination);const t0=C.currentTime+.03,cnt=n||8;
   for(let k=0;k<cnt;k++){const t=t0+k*.175,f0=(k%2?250:285)-k*5,o=C.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(f0*1.3,t);o.frequency.exponentialRampToValueAtTime(f0*.82,t+.14);
     const v=C.createOscillator(),vg=C.createGain();v.frequency.value=22;vg.gain.value=9;v.connect(vg);vg.connect(o.frequency);
     const f1=C.createBiquadFilter(),f2=C.createBiquadFilter();f1.type=f2.type="bandpass";f1.frequency.value=850;f2.frequency.value=1650;f1.Q.value=f2.Q.value=4;
@@ -690,11 +697,13 @@ const EREN_SVG=`<svg viewBox="0 0 200 250" aria-hidden="true">
 <ellipse class="lid" cx="80" cy="78" rx="16" ry="19" fill="#19B5C8"/><ellipse class="lid" cx="120" cy="78" rx="16" ry="19" fill="#19B5C8"/>
 <path d="M62 56Q78 45 95 58M105 58Q122 45 138 56" stroke="#1F2A6B" stroke-width="5" stroke-linecap="round" fill="none"/>
 <circle cx="100" cy="94" r="6" fill="#12909F"/><circle cx="64" cy="104" r="9" fill="#FF8FA8" opacity=".6"/><circle cx="136" cy="104" r="9" fill="#FF8FA8" opacity=".6"/>
-<path d="M66 104Q100 148 134 104Z" fill="#6B1730"/><path d="M72 106Q100 114 128 106L124 116Q100 122 76 116Z" fill="#fff"/><ellipse cx="100" cy="128" rx="13" ry="7" fill="#FF6B8A"/>
+<g class="mouth"><path d="M66 104Q100 148 134 104Z" fill="#6B1730"/><path d="M72 106Q100 114 128 106L124 116Q100 122 76 116Z" fill="#fff"/><ellipse cx="100" cy="128" rx="13" ry="7" fill="#FF6B8A"/></g>
+<path class="tear" d="M62 92q-6 11 0 15q6-4 0-15z" fill="#8FE3FF"/><path class="tear" d="M138 92q-6 11 0 15q6-4 0-15z" fill="#8FE3FF"/>
 </svg>`;
 function erenEgg(){if(document.getElementById("eren"))return;const b=document.createElement("button");b.id="eren";b.setAttribute("aria-label","Eren-Wicht, antippen zum Wegschicken");
   b.innerHTML=`<span class="bubble">Hahaha!</span>${EREN_SVG}`;document.body.appendChild(b);
   b.classList.add("laugh");const end=laugh(8);setTimeout(()=>b.classList.remove("laugh"),1500);
+  const iv=setInterval(()=>{if(!document.body.contains(b)||b.dataset.bye){clearInterval(iv);return}b.classList.add("laugh");laugh(8);setTimeout(()=>{if(!b.dataset.bye)b.classList.remove("laugh")},1500)},4200);
   b.addEventListener("click",()=>{if(b.dataset.bye)return;b.dataset.bye=1;b.classList.add("laugh");laugh(10);const bub=b.querySelector(".bubble");if(bub)bub.textContent="Tschüss!";
     if(!RM()){const r=b.getBoundingClientRect(),L=fxLayer();for(let k=0;k<14;k++){const e=mk("fxe",k%2?"✨":"⭐",`font-size:${14+Math.random()*14}px`);L.appendChild(e);
       e.animate([{transform:`translate(${r.left+r.width/2}px,${r.top+r.height/2}px) scale(.3)`,opacity:1},{transform:`translate(${r.left+r.width/2+(Math.random()*260-130)}px,${r.top+r.height/2+(Math.random()*260-150)}px) scale(1.2) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1100,easing:"ease-out",fill:"forwards"});setTimeout(()=>e.remove(),1150)}}
