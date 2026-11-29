@@ -277,6 +277,9 @@ body.fussball .btn.ok{background:#0B8F3F}
 #eren .lid{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 0;animation:blink 3.4s infinite}
 @keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
 #eren.laugh svg{animation:jig .11s linear infinite alternate}
+#eren .puff{transform-box:view-box;transform-origin:100px 60px;animation:fluff 1.5s ease-in-out infinite alternate}
+@keyframes fluff{from{transform:scale(1)}to{transform:scale(1.035,1.02)}}
+#eren.laugh .puff{animation-duration:.18s}
 #eren .mouth{transform-box:view-box;transform-origin:100px 104px}
 #eren.laugh .mouth{animation:ha .175s ease-in-out infinite alternate}
 @keyframes ha{from{transform:scaleY(.55)}to{transform:scaleY(1.2)}}
@@ -285,7 +288,7 @@ body.fussball .btn.ok{background:#0B8F3F}
 #eren.laugh .tear{animation:tear .5s ease-in infinite}
 @keyframes tear{0%{opacity:0;transform:translateY(0)}25%{opacity:.95}100%{opacity:0;transform:translateY(26px)}}
 @keyframes jig{from{transform:rotate(-4deg) scale(1.04)}to{transform:rotate(4deg) scale(.99)}}
-@media (prefers-reduced-motion:reduce){#eren,#eren .armR,#eren .lid,#eren .bubble,body.fussball #top .av{animation:none}}
+@media (prefers-reduced-motion:reduce){#eren,#eren .armR,#eren .lid,#eren .bubble,#eren .puff,body.fussball #top .av{animation:none}}
 </style>
 </head>
 <body>
@@ -688,10 +691,10 @@ const EREN_SVG=`<svg viewBox="0 0 200 250" aria-hidden="true">
 <g class="armR"><path d="M138 134C162 128 172 106 168 86" stroke="#FFD23F" stroke-width="21" stroke-linecap="round" fill="none"/><circle cx="167" cy="79" r="11" fill="#19B5C8"/></g>
 <path d="M56 130Q100 112 144 130L148 198Q100 210 52 198Z" fill="#FFD23F" stroke="#E0A800" stroke-width="3"/>
 <text x="100" y="172" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="900" font-size="31" fill="#1F2A6B">Eren</text>
-<path d="M58 48L64 8L82 36L100 2L118 36L136 8L142 48Z" fill="#E2301F" stroke="#A81C10" stroke-width="2" stroke-linejoin="round"/>
+<g class="puff"><circle cx="100" cy="32" r="40" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="64" cy="44" r="30" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="136" cy="44" r="30" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="46" cy="66" r="22" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="154" cy="66" r="22" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="80" cy="12" r="26" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="120" cy="12" r="26" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="100" cy="2" r="20" fill="#A81C10" stroke="#A81C10" stroke-width="7"/><circle cx="100" cy="32" r="40" fill="#E2301F"/><circle cx="64" cy="44" r="30" fill="#E2301F"/><circle cx="136" cy="44" r="30" fill="#E2301F"/><circle cx="46" cy="66" r="22" fill="#E2301F"/><circle cx="154" cy="66" r="22" fill="#E2301F"/><circle cx="80" cy="12" r="26" fill="#E2301F"/><circle cx="120" cy="12" r="26" fill="#E2301F"/><circle cx="100" cy="2" r="20" fill="#E2301F"/><circle cx="92" cy="22" r="11" fill="#F4614F" opacity=".75"/><circle cx="122" cy="16" r="8" fill="#F4614F" opacity=".75"/><circle cx="66" cy="38" r="8" fill="#F4614F" opacity=".75"/><circle cx="138" cy="40" r="9" fill="#F4614F" opacity=".75"/><circle cx="104" cy="44" r="7" fill="#F4614F" opacity=".75"/></g>
 <ellipse cx="46" cy="86" rx="10" ry="15" fill="#19B5C8"/><ellipse cx="154" cy="86" rx="10" ry="15" fill="#19B5C8"/>
 <circle cx="100" cy="80" r="54" fill="#19B5C8"/>
-<path d="M60 56Q100 30 140 56Q120 46 100 52Q80 46 60 56Z" fill="#E2301F"/>
+<g class="puff"><circle cx="76" cy="44" r="13" fill="#E2301F"/><circle cx="100" cy="40" r="15" fill="#E2301F"/><circle cx="124" cy="44" r="13" fill="#E2301F"/><circle cx="98" cy="36" r="6" fill="#F4614F" opacity=".8"/><circle cx="74" cy="40" r="5" fill="#F4614F" opacity=".8"/></g>
 <ellipse cx="80" cy="78" rx="15" ry="18" fill="#fff"/><ellipse cx="120" cy="78" rx="15" ry="18" fill="#fff"/>
 <circle cx="83" cy="82" r="8" fill="#111"/><circle cx="117" cy="82" r="8" fill="#111"/><circle cx="86" cy="78" r="2.8" fill="#fff"/><circle cx="120" cy="78" r="2.8" fill="#fff"/>
 <ellipse class="lid" cx="80" cy="78" rx="16" ry="19" fill="#19B5C8"/><ellipse class="lid" cx="120" cy="78" rx="16" ry="19" fill="#19B5C8"/>
