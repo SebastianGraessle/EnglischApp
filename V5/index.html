@@ -236,6 +236,49 @@ body.focus #nav,body.nonav #nav{display:none}
   .answer{font-size:24px}
 }
 @media(min-width:900px){main{max-width:980px}}
+/* ===== V5: Fußball-Design (aktiv, wenn das Kind das ⚽-Bild gewählt hat) ===== */
+body.fussball{--p:#0B8F3F;--p-d:#066A2C;--p-l:#E3F6E9;--p-m:#B3E5C5;--bg:#E6F5EB;--line:#C9E6D3;--m:#4B6A58;
+  background:repeating-linear-gradient(90deg,#E4F4E9 0 58px,#D5EDDC 58px 116px);background-attachment:fixed}
+body.fussball h1{font-style:italic;font-weight:900;letter-spacing:-.01em}
+body.fussball #top{background:linear-gradient(180deg,#07521F,#0A7A37);border-bottom:3px solid #fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.fussball #top .nm{color:#fff}
+body.fussball #top .nm small{color:#B9EFC9}
+body.fussball #top .av{background:#fff;border-color:#fff;animation:ballbob 1.6s ease-in-out infinite}
+@keyframes ballbob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(-18deg)}50%{transform:translateY(0) scaleY(.9) scaleX(1.06) rotate(-30deg)}}
+body.fussball .pill{background:#0C1812;border:1px solid #2C4C3A;color:#FFD84D;font-variant-numeric:tabular-nums;letter-spacing:.02em;box-shadow:inset 0 0 8px rgba(255,216,77,.12)}
+body.fussball #nav{background:#07521F;border-top:3px solid #fff}
+body.fussball #nav button{color:#B9EFC9}
+body.fussball #nav button.on{color:#FFD84D}
+body.fussball #nav .ic{filter:grayscale(1) brightness(1.6)}
+body.fussball #nav button.on .ic{filter:none}
+body.fussball .hero{background:radial-gradient(circle at 100% 50%,transparent 0 56px,rgba(255,255,255,.6) 56px 58px,transparent 59px),repeating-linear-gradient(90deg,#0F9C47 0 40px,#0B8A3B 40px 80px);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),0 12px 30px rgba(6,106,44,.35)}
+body.fussball .hero .btn{color:#066A2C}
+body.fussball .bar{overflow:visible;height:12px}
+body.fussball .bar>div{background:repeating-linear-gradient(90deg,#1BAE52 0 14px,#0E8F3E 14px 28px);position:relative;min-width:12px}
+body.fussball .hero .bar>div{background:repeating-linear-gradient(90deg,#fff 0 14px,#E3F6E9 14px 28px)}
+body.fussball .bar>div::after{content:"⚽";position:absolute;right:-8px;top:50%;transform:translateY(-52%);font-size:16px;line-height:1}
+body.fussball .card{border:1px solid #fff}
+body.fussball .btn.ok{background:#0B8F3F}
+/* Effekte */
+#fx{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+#fx .fxb,#fx .fxe{position:absolute;left:0;top:0;line-height:1;will-change:transform,opacity}
+#fx .fxt{position:absolute;font-weight:900;font-style:italic;color:#FFE14D;-webkit-text-stroke:2px #07521F;text-shadow:0 3px 0 #07521F;white-space:nowrap}
+#fx .fxbig{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-style:italic;font-size:min(19vw,96px);letter-spacing:.03em;color:#FFE14D;-webkit-text-stroke:4px #07521F;paint-order:stroke fill;text-shadow:0 7px 0 #07521F,0 14px 26px rgba(0,0,0,.35)}
+/* Easter Egg */
+#eren{position:fixed;right:6px;bottom:calc(var(--navh) + 8px + env(safe-area-inset-bottom));width:158px;z-index:120;background:none;border:0;padding:0;cursor:pointer;transform-origin:50% 100%;animation:erenIn .7s cubic-bezier(.2,1.4,.4,1) both,erenIdle 2.2s ease-in-out .7s infinite}
+#eren svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+#eren .bubble{position:absolute;left:-6px;top:-14px;background:#fff;color:#1F2A6B;font-weight:900;font-size:15px;border-radius:14px 14px 14px 3px;padding:5px 10px;box-shadow:0 3px 10px rgba(0,0,0,.2);animation:bub .5s ease-in-out infinite alternate}
+@keyframes bub{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1) rotate(3deg)}}
+@keyframes erenIn{from{transform:translateY(130%) scale(.6) rotate(-14deg)}to{transform:none}}
+@keyframes erenIdle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-7px)}}
+#eren .armR{transform-box:view-box;transform-origin:138px 132px;animation:wave .45s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+#eren .lid{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 0;animation:blink 3.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+#eren.laugh svg{animation:jig .11s linear infinite alternate}
+@keyframes jig{from{transform:rotate(-4deg) scale(1.04)}to{transform:rotate(4deg) scale(.99)}}
+@media (prefers-reduced-motion:reduce){#eren,#eren .armR,#eren .lid,#eren .bubble,body.fussball #top .av{animation:none}}
 </style>
 </head>
 <body>
@@ -559,11 +602,104 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const bar=(a,b)=>`<div class="bar"><div style="width:${b?Math.round(a/b*100):0}%"></div></div>`;
 const dots=st=>`<span class="dots" title="${STAGE[st]}">${[1,2,3,4,5].map(n=>`<i class="${st>=n?"on":""}"></i>`).join("")}</span>`;
 let tT=null;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2600)}
-function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=["#5B4BDB","#22A355","#F59E0B","#EC4899","#3B82F6"];
+function confetti(){if(FB())return bigGoal();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=["#5B4BDB","#22A355","#F59E0B","#EC4899","#3B82F6"];
   for(let k=0;k<70;k++){const d=document.createElement("div");d.className="cf";d.style.left=Math.random()*100+"vw";d.style.background=c[k%c.length];
   d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
-let AC=null;function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();(ok?[660,880]:[300,240]).forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();
+let AC=null;function beep(ok){if(FB())fxShot(ok);try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();(ok?[660,880]:[300,240]).forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();
   o.type="sine";o.frequency.value=f;const t=AC.currentTime+k*.11;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.18)})}catch(e){}}
+/* =====================================================================
+   V5: FUSSBALL-DESIGN + EFFEKTE + EASTER EGG
+   ===================================================================== */
+const FB=()=>document.body.classList.contains("fussball");
+const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const okWords=()=>FB()?["Tor!","Volltreffer!","Super Schuss!","Traumpass!","Genau!"]:["Richtig!","Super!","Genau!","Stark!"];
+function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
+function fxLayer(){let l=document.getElementById("fx");if(!l){l=document.createElement("div");l.id="fx";document.body.appendChild(l)}return l}
+let FXN=0;
+function goalSvg(w){const id="nt"+(++FXN);return `<svg viewBox="0 0 120 80" width="${w}" height="${Math.round(w*2/3)}" style="display:block;overflow:visible"><defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/></pattern></defs><g class="net" style="transform-box:fill-box;transform-origin:50% 0"><rect x="6" y="8" width="108" height="70" fill="rgba(0,0,0,.22)"/><rect x="6" y="8" width="108" height="70" fill="url(#${id})"/></g><path d="M6 80V8H114V80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+const mk=(cls,html,css)=>{const e=document.createElement("div");e.className=cls;if(html)e.innerHTML=html;if(css)e.style.cssText=css;return e};
+/* kleiner Schuss bei jeder Antwort: richtig = Tor, falsch = knapp daneben (Pfosten) */
+function fxShot(ok){if(RM())return;const L=fxLayer(),W=innerWidth,H=innerHeight,gw=Math.round(Math.min(130,W*.34)),gt=78;
+  const box=mk("fxe",goalSvg(gw),`right:12px;left:auto;top:${gt}px;opacity:0`);L.appendChild(box);
+  const gx=W-12-gw/2,gy=gt+gw*.36,tx=gx-17,ty=gy-17,sx=22,sy=H-150,mx=(sx+tx)/2,my=Math.min(sy,ty)-80;
+  const ball=mk("fxb","⚽","font-size:34px");L.appendChild(ball);
+  box.animate([{opacity:0,transform:"scale(.85)"},{opacity:1,transform:"scale(1)"}],{duration:140,fill:"forwards"});
+  const T=(x,y,r,s,o)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`,opacity:o==null?1:o});
+  let kf,dur,hit;
+  if(ok){kf=[T(sx,sy,0,1),T(mx,my,360,.85),T(tx,ty,720,.55)];dur=520;hit=500}
+  else{const px=gx-gw/2+6;kf=[T(sx,sy,0,1),T(mx,my,300,.85),T(px-10,ty+14,520,.6),T(px-100,ty+110,-160,.85,0)];kf[1].offset=.4;kf[2].offset=.58;dur=950;hit=560}
+  ball.animate(kf,{duration:dur,easing:"cubic-bezier(.2,.65,.3,1)",fill:"forwards"});
+  const lbl=mk("fxt",ok?"TOR!":"Fast!",`right:${12+gw/2-(ok?30:34)}px;top:${gt+gw*.7+2}px;font-size:22px;opacity:0`);L.appendChild(lbl);
+  setTimeout(()=>{const net=box.querySelector(".net");
+    if(ok&&net)net.animate([{transform:"scale(1)"},{transform:"scale(1.1,1.22)"},{transform:"scale(.97,.94)"},{transform:"scale(1)"}],{duration:520});
+    lbl.animate([{opacity:0,transform:"scale(.3) rotate(-10deg)"},{opacity:1,transform:"scale(1.25) rotate(-4deg)",offset:.6},{opacity:1,transform:"scale(1) rotate(-4deg)"}],{duration:300,fill:"forwards"})},hit);
+  setTimeout(()=>{[box,ball,lbl].forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:260,fill:"forwards"}));setTimeout(()=>[box,ball,lbl].forEach(e=>e.remove()),280)},ok?1100:1300)}
+/* großer Jubel am Ende einer Runde: Ball fliegt in Höchstgeschwindigkeit ins Tor */
+function bigGoal(){const L=fxLayer(),W=innerWidth,H=innerHeight,wrap=mk("fxw","","position:absolute;inset:0");L.appendChild(wrap);
+  if(RM()){wrap.appendChild(mk("fxbig","TOR!",`top:${H*.3}px`));setTimeout(()=>wrap.remove(),1800);return}
+  const gw=Math.round(Math.min(W*.9,440)),gtop=Math.round(H*.14);
+  const dim=mk("fxe","","inset:0;left:0;top:0;width:100%;height:100%;background:radial-gradient(circle at 50% 30%,rgba(255,250,200,.55),rgba(4,40,20,.82) 72%);opacity:0");wrap.appendChild(dim);
+  dim.animate([{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.78},{opacity:0}],{duration:3200,fill:"forwards"});
+  const goal=mk("fxe",goalSvg(gw),`left:${(W-gw)/2}px;top:${gtop}px;opacity:0`);wrap.appendChild(goal);
+  goal.animate([{opacity:0,transform:"scale(.7)"},{opacity:1,transform:"scale(1)"}],{duration:160,fill:"forwards"});
+  const tx=W/2-32+(Math.random()*60-30),ty=gtop+gw*.3-32,sx=W/2-32,sy=H+10,F=(s,x,y,r,sc,o)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`,opacity:o});
+  for(let k=5;k>=0;k--){const gh=mk("fxb","⚽",`font-size:64px;filter:${k?"blur(2px)":"none"}`);wrap.appendChild(gh);
+    gh.animate([F(0,sx,sy,0,1.4,k?.5-k*.07:1),F(0,tx,ty,900,.62,k?.5-k*.07:1)],{duration:300,delay:60+k*24,easing:"cubic-bezier(.05,.85,.2,1)",fill:"both"});
+    if(!k)gh.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],{duration:1400,delay:360,fill:"forwards"})}
+  setTimeout(()=>{const net=goal.querySelector(".net");
+    if(net)net.animate([{transform:"scale(1)"},{transform:"scale(1.18,1.4)"},{transform:"scale(.94,.9)"},{transform:"scale(1.05,1.12)"},{transform:"scale(1)"}],{duration:900});
+    const fl=mk("fxe","","inset:0;left:0;top:0;width:100%;height:100%;background:#fff;opacity:0");wrap.appendChild(fl);fl.animate([{opacity:.75},{opacity:0}],{duration:260,fill:"forwards"});
+    document.body.animate([{transform:"translate(0,0)"},{transform:"translate(-7px,4px)"},{transform:"translate(6px,-5px)"},{transform:"translate(-4px,3px)"},{transform:"translate(3px,-2px)"},{transform:"translate(0,0)"}],{duration:420});
+    const t=mk("fxbig","TOOOOR!",`top:${gtop+gw*.7+14}px`);wrap.appendChild(t);
+    t.animate([{opacity:0,transform:"scale(.2) rotate(-14deg)"},{opacity:1,transform:"scale(1.3) rotate(-6deg)",offset:.45},{transform:"scale(1) rotate(-5deg)",offset:.7},{transform:"scale(1.06) rotate(-5deg)",offset:.85},{opacity:1,transform:"scale(1) rotate(-5deg)"}],{duration:900,fill:"forwards"});
+    for(let k=0;k<42;k++){const s=16+Math.random()*20,x=Math.random()*W,e=mk("fxe",k%7?"⚽":"🏆",`font-size:${s}px`);wrap.appendChild(e);
+      const d=1700+Math.random()*1500;e.animate([{transform:`translate(${x}px,-50px) rotate(0)`},{transform:`translate(${x+(Math.random()*120-60)}px,${H+60}px) rotate(${Math.random()*900-450}deg)`}],{duration:d,delay:Math.random()*700,easing:"cubic-bezier(.3,.1,.6,1)",fill:"backwards"})}
+    },330);
+  crowd();
+  setTimeout(()=>{wrap.animate([{opacity:1},{opacity:0}],{duration:400,fill:"forwards"});setTimeout(()=>wrap.remove(),420)},3300)}
+function crowd(){try{const C=ac(),t=C.currentTime+.3,len=2.3,buf=C.createBuffer(1,Math.floor(C.sampleRate*len),C.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const s=C.createBufferSource();s.buffer=buf;const f=C.createBiquadFilter();f.type="bandpass";f.frequency.setValueAtTime(600,t);f.frequency.linearRampToValueAtTime(1400,t+.7);f.Q.value=.7;
+  const g=C.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.4,t+.3);g.gain.setValueAtTime(.4,t+1);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f);f.connect(g);g.connect(C.destination);s.start(t);
+  [0,.34].forEach(dt=>{const o=C.createOscillator(),og=C.createGain(),l=C.createOscillator(),lg=C.createGain(),a=t-.2+dt;o.type="sine";o.frequency.value=3000;l.frequency.value=36;lg.gain.value=70;l.connect(lg);lg.connect(o.frequency);
+    og.gain.setValueAtTime(.0001,a);og.gain.exponentialRampToValueAtTime(.1,a+.02);og.gain.exponentialRampToValueAtTime(.0001,a+.24);o.connect(og);og.connect(C.destination);o.start(a);o.stop(a+.26);l.start(a);l.stop(a+.26)})}catch(e){}}
+/* ---------- Easter Egg: "666" im Elternfeld ---------- */
+function laugh(n,C){try{C=C||ac();const out=C.createGain();out.gain.value=.55;const comp=C.createDynamicsCompressor();out.connect(comp);comp.connect(C.destination);const t0=C.currentTime+.03,cnt=n||8;
+  for(let k=0;k<cnt;k++){const t=t0+k*.175,f0=(k%2?250:285)-k*5,o=C.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(f0*1.3,t);o.frequency.exponentialRampToValueAtTime(f0*.82,t+.14);
+    const v=C.createOscillator(),vg=C.createGain();v.frequency.value=22;vg.gain.value=9;v.connect(vg);vg.connect(o.frequency);
+    const f1=C.createBiquadFilter(),f2=C.createBiquadFilter();f1.type=f2.type="bandpass";f1.frequency.value=850;f2.frequency.value=1650;f1.Q.value=f2.Q.value=4;
+    const g=C.createGain(),pk=2.4-k*.1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.15);
+    o.connect(f1);o.connect(f2);f1.connect(g);f2.connect(g);g.connect(out);o.start(t);v.start(t);o.stop(t+.17);v.stop(t+.17);
+    const nb=C.createBuffer(1,Math.floor(C.sampleRate*.05),C.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*(1-i/nd.length);
+    const ns=C.createBufferSource();ns.buffer=nb;const nf=C.createBiquadFilter();nf.type="highpass";nf.frequency.value=2200;const ng=C.createGain();ng.gain.value=.25;ns.connect(nf);nf.connect(ng);ng.connect(out);ns.start(t-.01)}
+  return t0+cnt*.175}catch(e){return 0}}
+const EREN_SVG=`<svg viewBox="0 0 200 250" aria-hidden="true">
+<ellipse cx="100" cy="242" rx="54" ry="8" fill="rgba(0,0,0,.2)"/>
+<rect x="68" y="186" width="24" height="40" rx="10" fill="#2B3A8C"/><rect x="108" y="186" width="24" height="40" rx="10" fill="#2B3A8C"/>
+<ellipse cx="76" cy="231" rx="22" ry="10" fill="#fff" stroke="#1F2A6B" stroke-width="3"/><ellipse cx="124" cy="231" rx="22" ry="10" fill="#fff" stroke="#1F2A6B" stroke-width="3"/>
+<g><path d="M62 134C38 142 30 160 34 176" stroke="#FFD23F" stroke-width="21" stroke-linecap="round" fill="none"/><circle cx="34" cy="180" r="11" fill="#19B5C8"/></g>
+<g class="armR"><path d="M138 134C162 128 172 106 168 86" stroke="#FFD23F" stroke-width="21" stroke-linecap="round" fill="none"/><circle cx="167" cy="79" r="11" fill="#19B5C8"/></g>
+<path d="M56 130Q100 112 144 130L148 198Q100 210 52 198Z" fill="#FFD23F" stroke="#E0A800" stroke-width="3"/>
+<text x="100" y="172" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="900" font-size="31" fill="#1F2A6B">Eren</text>
+<path d="M58 48L64 8L82 36L100 2L118 36L136 8L142 48Z" fill="#B6E43A" stroke="#86B21B" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="46" cy="86" rx="10" ry="15" fill="#19B5C8"/><ellipse cx="154" cy="86" rx="10" ry="15" fill="#19B5C8"/>
+<circle cx="100" cy="80" r="54" fill="#19B5C8"/>
+<path d="M60 56Q100 30 140 56Q120 46 100 52Q80 46 60 56Z" fill="#B6E43A"/>
+<ellipse cx="80" cy="78" rx="15" ry="18" fill="#fff"/><ellipse cx="120" cy="78" rx="15" ry="18" fill="#fff"/>
+<circle cx="83" cy="82" r="8" fill="#111"/><circle cx="117" cy="82" r="8" fill="#111"/><circle cx="86" cy="78" r="2.8" fill="#fff"/><circle cx="120" cy="78" r="2.8" fill="#fff"/>
+<ellipse class="lid" cx="80" cy="78" rx="16" ry="19" fill="#19B5C8"/><ellipse class="lid" cx="120" cy="78" rx="16" ry="19" fill="#19B5C8"/>
+<path d="M62 56Q78 45 95 58M105 58Q122 45 138 56" stroke="#1F2A6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="100" cy="94" r="6" fill="#12909F"/><circle cx="64" cy="104" r="9" fill="#FF8FA8" opacity=".6"/><circle cx="136" cy="104" r="9" fill="#FF8FA8" opacity=".6"/>
+<path d="M66 104Q100 148 134 104Z" fill="#6B1730"/><path d="M72 106Q100 114 128 106L124 116Q100 122 76 116Z" fill="#fff"/><ellipse cx="100" cy="128" rx="13" ry="7" fill="#FF6B8A"/>
+</svg>`;
+function erenEgg(){if(document.getElementById("eren"))return;const b=document.createElement("button");b.id="eren";b.setAttribute("aria-label","Eren-Wicht, antippen zum Wegschicken");
+  b.innerHTML=`<span class="bubble">Hahaha!</span>${EREN_SVG}`;document.body.appendChild(b);
+  b.classList.add("laugh");const end=laugh(8);setTimeout(()=>b.classList.remove("laugh"),1500);
+  b.addEventListener("click",()=>{if(b.dataset.bye)return;b.dataset.bye=1;b.classList.add("laugh");laugh(10);const bub=b.querySelector(".bubble");if(bub)bub.textContent="Tschüss!";
+    if(!RM()){const r=b.getBoundingClientRect(),L=fxLayer();for(let k=0;k<14;k++){const e=mk("fxe",k%2?"✨":"⭐",`font-size:${14+Math.random()*14}px`);L.appendChild(e);
+      e.animate([{transform:`translate(${r.left+r.width/2}px,${r.top+r.height/2}px) scale(.3)`,opacity:1},{transform:`translate(${r.left+r.width/2+(Math.random()*260-130)}px,${r.top+r.height/2+(Math.random()*260-150)}px) scale(1.2) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1100,easing:"ease-out",fill:"forwards"});setTimeout(()=>e.remove(),1150)}}
+    const an=b.animate([{transform:"none",opacity:1},{transform:"translateY(-26px) rotate(14deg) scale(1.15)",opacity:1,offset:.3},{transform:"translateY(30px) rotate(-20deg) scale(0)",opacity:0}],{duration:1500,easing:"ease-in-out",fill:"forwards"});
+    an.onfinish=()=>b.remove();setTimeout(()=>b.remove(),1700)})}
 function openSheet(html){document.getElementById("sheetIn").innerHTML=html;document.getElementById("sheet").classList.add("on")}
 function closeSheet(){document.getElementById("sheet").classList.remove("on")}
 const imgOf=i=>IMG[V[i].id]||V[i].bild||"";
@@ -604,7 +740,7 @@ function go(r,arg){closeSheet();window.scrollTo(0,0);
   const tab={eltern:"fortschritt",cards:"lernen",pairs:"lernen",words:"lernen",story:"lernen",merk:"lernen",unit:"heute",profiles:"heute"}[r]||r;
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.r===tab));
   updateHeader();setSync(SYNCST.state,SYNCST.msg);ROUTES[r](arg)}
-function updateHeader(){const p=activeProfile();
+function updateHeader(){const p=activeProfile();document.body.classList.toggle("fussball",!!p&&p.avatar==="⚽");
   document.getElementById("hAv").textContent=p?p.avatar:"🙂";
   document.getElementById("hNm").innerHTML=p?esc(p.name)+(curKey()?`<small>${esc(curLabel())}</small>`:""):"English Adventure";
   document.getElementById("hStr").textContent="🔥 "+(p?curStreak():0);document.getElementById("hXp").textContent="⭐ "+(p?S.xp:0)}
@@ -693,7 +829,7 @@ ROUTES.heute=()=>{const k=curKey();if(!k)return go("unit");
   app().innerHTML=`<h1>${greet}, ${esc(p.name)}!</h1><p class="muted">${doneToday?"✓ Heute schon gelernt – stark!":curStreak()?`🔥 ${curStreak()} ${curStreak()===1?"Tag":"Tage"} in Folge`:"Schön, dass du da bist."}</p>
   ${!standalone()&&isIOS&&!META.hsHide?`<div class="note info">📲 <b>Tipp:</b> Teilen → „Zum Home-Bildschirm“. Dann bleibt dein Lernstand sicher gespeichert. <button class="link small" onclick="META.hsHide=1;saveMeta();go('heute')">Ausblenden</button></div>`:""}
   <div class="two"><div>
-  <div class="hero"><div class="row between"><span class="lbl">${curKeys().length>1?"Units der Woche":"Unit der Woche"}</span><button class="chip" style="border:0" onclick="go('unit')">Ändern</button></div>
+  <div class="hero"><div class="row between"><span class="lbl">${FB()?"⚽ Spieltag · ":""}${curKeys().length>1?"Units der Woche":"Unit der Woche"}</span><button class="chip" style="border:0" onclick="go('unit')">Ändern</button></div>
     <h2>${esc(curLabel())}</h2>${chip}${plan}
     ${after?`<div style="margin-top:14px"><b>Wie lief der Test?</b><div class="row" style="margin-top:10px">${[["gut","😀 Gut"],["okay","🙂 Okay"],["schwer","😕 Schwer"]].map(([v,l])=>`<button class="btn sm ${S.results[k]===v?"":"sec"}" onclick="setRes('${v}')">${l}</button>`).join("")}</div>
       <button class="btn block" style="margin-top:14px" onclick="go('unit')">📘 Nächste Unit(s) festlegen</button></div>`:
@@ -814,7 +950,7 @@ function checkType(skip){const r=RUN;if(r.answered)return next();const a=documen
   if(res.ok){r.xp+=r.kind==="test"?3:(r.helped?1:5)}else requeue(t);
   a.disabled=true;a.classList.add(res.ok?"ok":res.almost?"almost":"no");
   const fb=document.getElementById("fb"),full=solutionText(t.i,t.dir);
-  if(res.ok)fb.innerHTML=`<div class="fb ok pop">✓ ${["Richtig!","Super!","Genau!","Stark!"][Math.floor(Math.random()*4)]}${clean(full)!==clean(val)?`<span class="yours">${t.dir==="en2de"?deHtml(full):esc(full)}</span>`:""}</div>`;
+  if(res.ok)fb.innerHTML=`<div class="fb ok pop">✓ ${okWords()[Math.floor(Math.random()*okWords().length)]}${clean(full)!==clean(val)?`<span class="yours">${t.dir==="en2de"?deHtml(full):esc(full)}</span>`:""}</div>`;
   else if(res.almost)fb.innerHTML=`<div class="fb almost">Fast! ${whyAll(res)}<span class="sol">${diffMark(res.exp,res.mine)}</span><span class="yours">Du: ${esc(val.trim())}</span></div>`;
   else fb.innerHTML=`<div class="fb no">${skip?"Kein Problem – so heißt es:":"Noch nicht. Richtig ist:"}<span class="sol">${t.dir==="en2de"?deHtml(full):esc(full)}</span>${!skip&&val.trim()?`<span class="yours">Du: ${esc(val.trim())}</span>`:""}</div>`;
   if(!res.ok&&r.kind!=="test"){const v=V[t.i],n=S.notes[v.id]||{},h=n.merk||v.merk,img=imgOf(t.i);
@@ -1067,7 +1203,7 @@ let GATE=0;
 function eltern(){if(Date.now()-GATE<10*60*1000)return go("eltern");const a=6+Math.floor(Math.random()*4),b=3+Math.floor(Math.random()*7);
   openSheet(`<h1>Elternbereich</h1><p class="muted">Kurze Rechenaufgabe: Wie viel ist ${a} × ${b}?</p><input type="text" id="gate" inputmode="numeric" autocomplete="off">
   <div class="grid2" style="margin-top:14px"><button class="btn sec" onclick="closeSheet()">Abbrechen</button><button class="btn" id="gok">Weiter</button></div>`);
-  const g=document.getElementById("gate"),ok=()=>{if(+g.value===a*b){GATE=Date.now();go("eltern")}else{g.classList.add("shake");g.value="";setTimeout(()=>g.classList.remove("shake"),400)}};
+  const g=document.getElementById("gate"),ok=()=>{if(g.value.trim()==="666"){closeSheet();erenEgg();return}if(+g.value===a*b){GATE=Date.now();go("eltern")}else{g.classList.add("shake");g.value="";setTimeout(()=>g.classList.remove("shake"),400)}};
   document.getElementById("gok").onclick=ok;g.addEventListener("keydown",e=>{if(e.key==="Enter")ok()});setTimeout(()=>g.focus(),50)}
 function cloudCard(){
   if(C)return `<details class="special" open><summary><span>☁️ Geräte synchronisieren <span class="chip ok">An</span></span><span class="muted small">Sonderfunktion</span></summary>
