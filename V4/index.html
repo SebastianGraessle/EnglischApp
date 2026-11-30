@@ -265,6 +265,37 @@ body.fussball .btn.ok{background:#0B8F3F}
 #fx .fxb,#fx .fxe{position:absolute;left:0;top:0;line-height:1;will-change:transform,opacity}
 #fx .fxt{position:absolute;font-weight:900;font-style:italic;color:#FFE14D;-webkit-text-stroke:2px #07521F;text-shadow:0 3px 0 #07521F;white-space:nowrap}
 #fx .fxbig{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-style:italic;font-size:min(19vw,96px);letter-spacing:.03em;color:#FFE14D;-webkit-text-stroke:4px #07521F;paint-order:stroke fill;text-shadow:0 7px 0 #07521F,0 14px 26px rgba(0,0,0,.35)}
+/* ===== V5: Pferde-Design (aktiv, wenn das Kind das 🐴-Bild gewählt hat) ===== */
+body.pferd{--p:#9A5B25;--p-d:#6E3A12;--p-l:#FBEEDA;--p-m:#EBC99A;--bg:#F7ECDA;--line:#E6D2B1;--m:#7A6248;
+  background:repeating-linear-gradient(90deg,#F8EEDD 0 72px,#F1E1C6 72px 74px);background-attachment:fixed}
+body.pferd h1{color:#5A2E0C;font-weight:900}
+body.pferd #top{background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 8px),linear-gradient(180deg,#7A4A1C,#965F2A);border-bottom:3px solid #3F2209;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.pferd #top .nm{color:#FFF3DC}
+body.pferd #top .nm small{color:#F0D4A6}
+body.pferd #top .av{background:#FFF3DC;border:2px solid #E8B84A;transform-origin:50% 90%;animation:horsenod 2.2s ease-in-out infinite}
+@keyframes horsenod{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg) translateY(-2px)}30%{transform:rotate(6deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(0)}}
+body.pferd .pill{background:#FFF3DC;border:2px solid #D9A21B;color:#5A2E0C;font-variant-numeric:tabular-nums}
+body.pferd #nav{background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 8px),linear-gradient(180deg,#965F2A,#7A4A1C);border-top:3px solid #3F2209}
+body.pferd #nav button{color:#EBCB98}
+body.pferd #nav button.on{color:#FFD54A}
+body.pferd #nav .ic{filter:grayscale(1) brightness(1.7)}
+body.pferd #nav button.on .ic{filter:none}
+body.pferd .hero{padding-bottom:44px;background:
+  linear-gradient(#F4E2BF,#F4E2BF) 0 calc(100% - 25px)/100% 5px no-repeat,
+  linear-gradient(#F4E2BF,#F4E2BF) 0 calc(100% - 12px)/100% 5px no-repeat,
+  repeating-linear-gradient(90deg,#E9D2A5 0 9px,transparent 9px 46px) 0 100%/100% 34px no-repeat,
+  linear-gradient(180deg,#5FA040 0%,#3F7D2E 100%);
+  box-shadow:0 12px 30px rgba(63,125,46,.35)}
+body.pferd .hero .btn{color:#3F7D2E}
+body.pferd .bar{overflow:visible;height:12px;background:#EBD9B8}
+body.pferd .bar>div{background:repeating-linear-gradient(90deg,#E5A93C 0 14px,#C98A22 14px 28px);position:relative;min-width:12px}
+body.pferd .hero .bar{background:rgba(255,255,255,.25)}
+body.pferd .hero .bar>div{background:repeating-linear-gradient(90deg,#fff 0 14px,#F4E2BF 14px 28px)}
+body.pferd .bar>div::after{content:"🐎";position:absolute;right:-10px;top:50%;transform:translateY(-55%) scaleX(-1);font-size:17px;line-height:1}
+body.pferd .card{border:1px solid #F1E2C6}
+body.pferd #fx .fxt{color:#FFE27A;-webkit-text-stroke:2px #5A2E0C;text-shadow:0 3px 0 #5A2E0C}
+body.pferd #fx .fxbig{color:#FFE27A;-webkit-text-stroke:4px #5A2E0C;text-shadow:0 7px 0 #5A2E0C,0 14px 26px rgba(0,0,0,.35)}
+#hXp svg{display:inline-block;vertical-align:-3px}
 /* Grammatik */
 .blank{display:inline-block;min-width:64px;border-bottom:4px solid var(--p);margin:0 3px;vertical-align:baseline}
 .gcard{padding:14px}.gcard.on{border:2px solid var(--p);background:var(--p-l)}
@@ -301,7 +332,7 @@ body.fussball .btn.ok{background:#0B8F3F}
 #eren.laugh .tear{animation:tear .5s ease-in infinite}
 @keyframes tear{0%{opacity:0;transform:translateY(0)}25%{opacity:.95}100%{opacity:0;transform:translateY(26px)}}
 @keyframes jig{from{transform:rotate(-4deg) scale(1.04)}to{transform:rotate(4deg) scale(.99)}}
-@media (prefers-reduced-motion:reduce){#eren,#eren .armR,#eren .lid,#eren .bubble,#eren .puff,body.fussball #top .av{animation:none}}
+@media (prefers-reduced-motion:reduce){#eren,#eren .armR,#eren .lid,#eren .bubble,#eren .puff,body.fussball #top .av,body.pferd #top .av{animation:none}}
 </style>
 </head>
 <body>
@@ -439,7 +470,7 @@ function storageFail(e){STORAGE_OK=false;const b=document.getElementById("banner
   b.textContent=(e&&/quota/i.test(e.name+e.message))?"⚠️ Speicher voll – Lernstand wird nicht gespeichert. Bitte im Elternbereich exportieren und Bilder löschen.":"⚠️ Lernstand wird auf diesem Gerät nicht gespeichert (privater Modus?).";b.classList.add("on")}
 (function(){try{localStorage.setItem("ea3_t","1");localStorage.removeItem("ea3_t")}catch(e){storageFail(e)}})();
 const jparse=(s,d)=>{try{const o=JSON.parse(s);return o==null?d:o}catch(e){return d}};
-const AVATARS=["🦊","🐱","🐶","🐼","🐨","🦁","🐯","🐸","🐰","🐧","🦉","🐢","🦋","🌸","⚽","🎸","🎨","🚀"];
+const AVATARS=["🦊","🐱","🐶","🐼","🐨","🦁","🐯","🐸","🐰","🐧","🦉","🐢","🦋","🌸","⚽","🎸","🎨","🚀","🐴"];
 const ID_RE=/^k[a-z0-9]{3,30}$/;
 let P=jparse(ls.get(K.prof),null);if(!P||!Array.isArray(P.list))P={list:[],active:null,deleted:[]};
 P.deleted=Array.isArray(P.deleted)?P.deleted.filter(x=>ID_RE.test(x)):[];
@@ -629,17 +660,17 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const bar=(a,b)=>`<div class="bar"><div style="width:${b?Math.round(a/b*100):0}%"></div></div>`;
 const dots=st=>`<span class="dots" title="${STAGE[st]}">${[1,2,3,4,5].map(n=>`<i class="${st>=n?"on":""}"></i>`).join("")}</span>`;
 let tT=null;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2600)}
-function confetti(){if(FB())return bigGoal();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=["#5B4BDB","#22A355","#F59E0B","#EC4899","#3B82F6"];
+function confetti(){if(FB())return bigGoal();if(PF())return bigRide();if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=["#5B4BDB","#22A355","#F59E0B","#EC4899","#3B82F6"];
   for(let k=0;k<70;k++){const d=document.createElement("div");d.className="cf";d.style.left=Math.random()*100+"vw";d.style.background=c[k%c.length];
   d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
-let AC=null;function beep(ok){if(FB())fxShot(ok);try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();(ok?[660,880]:[300,240]).forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();
+let AC=null;function beep(ok){if(FB())fxShot(ok);else if(PF())fxHorse(ok);try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();(ok?[660,880]:[300,240]).forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();
   o.type="sine";o.frequency.value=f;const t=AC.currentTime+k*.11;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.18)})}catch(e){}}
 /* =====================================================================
    V5: FUSSBALL-DESIGN + EFFEKTE + EASTER EGG
    ===================================================================== */
 const FB=()=>document.body.classList.contains("fussball");
 const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-const okWords=()=>FB()?["Tor!","Volltreffer!","Super Schuss!","Traumpass!","Genau!"]:["Richtig!","Super!","Genau!","Stark!"];
+const okWords=()=>FB()?["Tor!","Volltreffer!","Super Schuss!","Traumpass!","Genau!"]:PF()?["Ringer!","Hoppla-hopp!","Super Ritt!","Im Galopp!","Prima!"]:["Richtig!","Super!","Genau!","Stark!"];
 function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
 function fxLayer(){let l=document.getElementById("fx");if(!l){l=document.createElement("div");l.id="fx";document.body.appendChild(l)}return l}
 let FXN=0;
@@ -690,6 +721,58 @@ function crowd(){try{const C=ac(),t=C.currentTime+.3,len=2.3,buf=C.createBuffer(
   const g=C.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.4,t+.3);g.gain.setValueAtTime(.4,t+1);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f);f.connect(g);g.connect(C.destination);s.start(t);
   [0,.34].forEach(dt=>{const o=C.createOscillator(),og=C.createGain(),l=C.createOscillator(),lg=C.createGain(),a=t-.2+dt;o.type="sine";o.frequency.value=3000;l.frequency.value=36;lg.gain.value=70;l.connect(lg);lg.connect(o.frequency);
     og.gain.setValueAtTime(.0001,a);og.gain.exponentialRampToValueAtTime(.1,a+.02);og.gain.exponentialRampToValueAtTime(.0001,a+.24);o.connect(og);og.connect(C.destination);o.start(a);o.stop(a+.26);l.start(a);l.stop(a+.26)})}catch(e){}}
+/* =====================================================================
+   V5: PFERDE-DESIGN (aktiv, wenn das Kind das 🐴-Bild gewählt hat)
+   Punkte = Hufeisen. Richtige Antwort = Hufeisenwerfen auf den Pflock, Rundenende = Galopp.
+   ===================================================================== */
+const PF=()=>document.body.classList.contains("pferd");
+const hsSvg=w=>`<svg viewBox="0 0 64 64" width="${w}" height="${w}" style="display:block;overflow:visible"><path d="M15 57C4 40 6 8 32 8s28 32 17 49" fill="none" stroke="#8A5A12" stroke-width="14" stroke-linecap="round"/><path d="M15 57C4 40 6 8 32 8s28 32 17 49" fill="none" stroke="#F2B825" stroke-width="10" stroke-linecap="round"/><path d="M13 48C9 32 12 16 30 13" fill="none" stroke="#FFE27A" stroke-width="2.6" stroke-linecap="round"/><g fill="#8A5A12"><circle cx="9.5" cy="40" r="1.9"/><circle cx="12" cy="24" r="1.9"/><circle cx="23" cy="13" r="1.9"/><circle cx="41" cy="13" r="1.9"/><circle cx="52" cy="24" r="1.9"/><circle cx="54.5" cy="40" r="1.9"/></g></svg>`;
+const pegSvg=w=>`<svg viewBox="0 0 64 90" width="${w}" height="${Math.round(w*90/64)}" style="display:block;overflow:visible"><ellipse cx="32" cy="82" rx="28" ry="7" fill="#7A5A32"/><path d="M6 80c4-8 6-4 8-10M52 80c-2-8 0-4-4-11M26 82c0-8-2-6-3-12" stroke="#5E9E3F" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="28" y="20" width="8" height="62" rx="3" fill="#6B6F76"/><rect x="28" y="20" width="3" height="62" rx="1.5" fill="#9AA0A8"/><ellipse cx="32" cy="20" rx="5" ry="3" fill="#B7BDC6"/></svg>`;
+function clink(){try{const C=ac(),t=C.currentTime;[2300,3470].forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.38-i*.12);o.connect(g);g.connect(C.destination);o.start(t);o.stop(t+.4)})}catch(e){}}
+function gallop(){try{const C=ac(),t0=C.currentTime+.05,nb=C.createBuffer(1,Math.floor(C.sampleRate*.05),C.sampleRate),nd=nb.getChannelData(0);
+  for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*(1-i/nd.length);
+  for(let c=0;c<5;c++)[0,.1,.22].forEach((d,j)=>{const t=t0+c*.5+d,s=C.createBufferSource();s.buffer=nb;const f=C.createBiquadFilter();f.type="bandpass";f.frequency.value=j===2?1100:760;f.Q.value=2;
+    const g=C.createGain();g.gain.value=Math.max(.15,.6-c*.07);s.connect(f);f.connect(g);g.connect(C.destination);s.start(t);
+    const o=C.createOscillator(),og=C.createGain();o.type="sine";o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(70,t+.07);og.gain.setValueAtTime(.35,t);og.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(og);og.connect(C.destination);o.start(t);o.stop(t+.1)});
+  const t=t0+1.9,o=C.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(650,t);o.frequency.exponentialRampToValueAtTime(1500,t+.22);o.frequency.exponentialRampToValueAtTime(420,t+.85);
+  const v=C.createOscillator(),vg=C.createGain();v.frequency.value=26;vg.gain.value=45;v.connect(vg);vg.connect(o.frequency);
+  const f1=C.createBiquadFilter(),f2=C.createBiquadFilter();f1.type=f2.type="bandpass";f1.frequency.value=1100;f2.frequency.value=2300;f1.Q.value=f2.Q.value=5;
+  const g=C.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.06);g.gain.setValueAtTime(.9,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+.9);
+  o.connect(f1);o.connect(f2);f1.connect(g);f2.connect(g);g.connect(C.destination);o.start(t);v.start(t);o.stop(t+.95);v.stop(t+.95)}catch(e){}}
+/* kleiner Wurf bei jeder Antwort: richtig = Ringer (Hufeisen landet am Pflock und wandert in den Punktezähler), falsch = knapp daneben */
+function fxHorse(ok){if(RM())return;const L=fxLayer(),W=innerWidth,H=innerHeight,pw=64,top=84,hsz=44;
+  const peg=mk("fxe",pegSvg(pw),`right:14px;left:auto;top:${top}px;opacity:0`);L.appendChild(peg);
+  peg.animate([{opacity:0,transform:"scale(.85)"},{opacity:1,transform:"scale(1)"}],{duration:140,fill:"forwards"});
+  const px=W-14-pw/2,sx=18,sy=H-160,tx=px-hsz/2,ty=top+14,mx=(sx+tx)/2,my=Math.min(sy,ty)-90;
+  const sh=mk("fxb",hsSvg(hsz));L.appendChild(sh);
+  const T=(x,y,r,s,o)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`,opacity:o==null?1:o});
+  let kf,dur,hit;
+  if(ok){kf=[T(sx,sy,0,1.2),T(mx,my,360,1),T(tx,ty,720,.8)];dur=560;hit=540}
+  else{kf=[T(sx,sy,0,1.2),T(mx,my,300,1),T(tx-26,ty+12,480,.85),T(tx-120,ty+130,-120,.9,0)];kf[1].offset=.4;kf[2].offset=.58;dur=950;hit=580}
+  sh.animate(kf,{duration:dur,easing:"cubic-bezier(.2,.65,.3,1)",fill:"forwards"});
+  const lbl=mk("fxt",ok?"Ringer!":"Knapp!",`right:${14+pw/2-(ok?44:46)}px;top:${top+pw*1.4+2}px;font-size:22px;opacity:0`);L.appendChild(lbl);
+  setTimeout(()=>{clink();lbl.animate([{opacity:0,transform:"scale(.3) rotate(-10deg)"},{opacity:1,transform:"scale(1.25) rotate(-4deg)",offset:.6},{opacity:1,transform:"scale(1) rotate(-4deg)"}],{duration:300,fill:"forwards"});
+    peg.animate([{transform:"rotate(0)"},{transform:"rotate(-5deg)"},{transform:"rotate(4deg)"},{transform:"rotate(0)"}],{duration:360})},hit);
+  if(ok)setTimeout(()=>{const pill=document.getElementById("hXp"),r=pill.getBoundingClientRect();
+    sh.animate([T(tx,ty,720,.8),T(r.left+10,r.top+r.height/2-hsz/2,1080,.4,.9)],{duration:300,easing:"ease-in",fill:"forwards"});
+    setTimeout(()=>pill.animate([{transform:"scale(1)"},{transform:"scale(1.25)"},{transform:"scale(1)"}],{duration:280}),290)},hit+480);
+  setTimeout(()=>{[peg,sh,lbl].forEach(e=>e.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"}));setTimeout(()=>[peg,sh,lbl].forEach(e=>e.remove()),260)},ok?hit+900:1350)}
+/* großer Jubel am Ende einer Runde: Galopp quer über den Bildschirm, Hufeisenregen */
+function bigRide(){const L=fxLayer(),W=innerWidth,H=innerHeight,wrap=mk("fxw","","position:absolute;inset:0");L.appendChild(wrap);
+  if(RM()){wrap.appendChild(mk("fxbig","HURRA!",`top:${H*.3}px`));setTimeout(()=>wrap.remove(),1800);return}
+  const dim=mk("fxe","","inset:0;left:0;top:0;width:100%;height:100%;background:radial-gradient(circle at 50% 35%,rgba(255,226,140,.75),rgba(58,30,8,.86) 74%);opacity:0");wrap.appendChild(dim);
+  dim.animate([{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.78},{opacity:0}],{duration:3300,fill:"forwards"});
+  const hs=Math.round(Math.min(W*.46,200)),by=H*.44,n=16,kf=[];
+  for(let i=0;i<=n;i++)kf.push({transform:`translate(${W+30-(W+hs+60)*i/n}px,${by-(i%2?26:0)}px) rotate(${i%2?-5:3}deg)`});
+  const horse=mk("fxe","🐎",`font-size:${hs}px`);wrap.appendChild(horse);horse.animate(kf,{duration:2000,delay:100,easing:"linear",fill:"both"});
+  for(let k=0;k<14;k++){const x=W-(W+hs)*k/14,p=mk("fxe","💨",`font-size:${34+Math.random()*26}px`);wrap.appendChild(p);
+    p.animate([{opacity:0,transform:`translate(${x+hs*.7}px,${by+hs*.62}px) scale(.4)`},{opacity:.8,offset:.25},{opacity:0,transform:`translate(${x+hs*.7+70}px,${by+hs*.5}px) scale(1.5)`}],{duration:700,delay:100+2000*k/14,fill:"both"})}
+  setTimeout(()=>{const t=mk("fxbig","HURRA!",`top:${H*.16}px`);wrap.appendChild(t);
+    t.animate([{opacity:0,transform:"scale(.2) rotate(-12deg)"},{opacity:1,transform:"scale(1.3) rotate(-5deg)",offset:.45},{transform:"scale(1) rotate(-4deg)",offset:.7},{transform:"scale(1.06) rotate(-4deg)",offset:.85},{opacity:1,transform:"scale(1) rotate(-4deg)"}],{duration:900,fill:"forwards"});
+    for(let k=0;k<34;k++){const s=22+Math.random()*26,x=Math.random()*W,e=mk("fxe",hsSvg(s));wrap.appendChild(e);const d=1700+Math.random()*1400;
+      e.animate([{transform:`translate(${x}px,-60px) rotate(0)`},{transform:`translate(${x+(Math.random()*120-60)}px,${H+60}px) rotate(${Math.random()*900-450}deg)`}],{duration:d,delay:Math.random()*600,easing:"cubic-bezier(.3,.1,.6,1)",fill:"backwards"})}},800);
+  gallop();
+  setTimeout(()=>{wrap.animate([{opacity:1},{opacity:0}],{duration:400,fill:"forwards"});setTimeout(()=>wrap.remove(),420)},3400)}
 /* ---------- Easter Egg: "666" im Elternfeld ---------- */
 function laugh(n,C){try{C=C||ac();const out=C.createGain();out.gain.value=.9;const comp=C.createDynamicsCompressor();out.connect(comp);comp.connect(C.destination);const t0=C.currentTime+.03,cnt=n||8;
   for(let k=0;k<cnt;k++){const t=t0+k*.175,f0=(k%2?250:285)-k*5,o=C.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(f0*1.3,t);o.frequency.exponentialRampToValueAtTime(f0*.82,t+.14);
@@ -862,10 +945,10 @@ function go(r,arg){closeSheet();window.scrollTo(0,0);
   const tab={eltern:"fortschritt",gram:"lernen",cards:"lernen",pairs:"lernen",words:"lernen",story:"lernen",merk:"lernen",unit:"heute",profiles:"heute"}[r]||r;
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.r===tab));
   updateHeader();setSync(SYNCST.state,SYNCST.msg);ROUTES[r](arg)}
-function updateHeader(){const p=activeProfile();document.body.classList.toggle("fussball",!!p&&p.avatar==="⚽");
+function updateHeader(){const p=activeProfile();document.body.classList.toggle("fussball",!!p&&p.avatar==="⚽");document.body.classList.toggle("pferd",!!p&&p.avatar==="🐴");
   document.getElementById("hAv").textContent=p?p.avatar:"🙂";
   document.getElementById("hNm").innerHTML=p?esc(p.name)+(curKey()?`<small>${esc(curLabel())}</small>`:""):"English Adventure";
-  document.getElementById("hStr").textContent="🔥 "+(p?curStreak():0);document.getElementById("hXp").textContent="⭐ "+(p?S.xp:0)}
+  document.getElementById("hStr").textContent="🔥 "+(p?curStreak():0);{const x=document.getElementById("hXp");if(PF()){x.innerHTML=hsSvg(16)+" "+S.xp;x.title="Hufeisen"}else{x.textContent="⭐ "+(p?S.xp:0);x.title="Punkte"}}}
 function noData(){app().innerHTML=`<div class="card"><h1>Keine Vokabeln gefunden</h1><p>Die Datei <b>vokabeln.js</b> fehlt oder hat einen Fehler (z. B. fehlendes Komma oder Anführungszeichen).</p><p class="muted small">Am Computer zeigt die Konsole (F12) die genaue Zeile.</p></div>`}
 
 /* =====================================================================
@@ -951,7 +1034,7 @@ ROUTES.heute=()=>{const k=curKey();if(!k)return go("unit");
   app().innerHTML=`<h1>${greet}, ${esc(p.name)}!</h1><p class="muted">${doneToday?"✓ Heute schon gelernt – stark!":curStreak()?`🔥 ${curStreak()} ${curStreak()===1?"Tag":"Tage"} in Folge`:"Schön, dass du da bist."}</p>
   ${!standalone()&&isIOS&&!META.hsHide?`<div class="note info">📲 <b>Tipp:</b> Teilen → „Zum Home-Bildschirm“. Dann bleibt dein Lernstand sicher gespeichert. <button class="link small" onclick="META.hsHide=1;saveMeta();go('heute')">Ausblenden</button></div>`:""}
   <div class="two"><div>
-  <div class="hero"><div class="row between"><span class="lbl">${FB()?"⚽ Spieltag · ":""}${curKeys().length>1?"Units der Woche":"Unit der Woche"}</span><button class="chip" style="border:0" onclick="go('unit')">Ändern</button></div>
+  <div class="hero"><div class="row between"><span class="lbl">${FB()?"⚽ Spieltag · ":PF()?"🐴 Reitstunde · ":""}${curKeys().length>1?"Units der Woche":"Unit der Woche"}</span><button class="chip" style="border:0" onclick="go('unit')">Ändern</button></div>
     <h2>${esc(curLabel())}</h2>${chip}${plan}
     ${after?`<div style="margin-top:14px"><b>Wie lief der Test?</b><div class="row" style="margin-top:10px">${[["gut","😀 Gut"],["okay","🙂 Okay"],["schwer","😕 Schwer"]].map(([v,l])=>`<button class="btn sm ${S.results[k]===v?"":"sec"}" onclick="setRes('${v}')">${l}</button>`).join("")}</div>
       <button class="btn block" style="margin-top:14px" onclick="go('unit')">📘 Nächste Unit(s) festlegen</button></div>`:
