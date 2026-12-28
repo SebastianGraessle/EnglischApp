@@ -170,7 +170,7 @@ const VOKABELN = [
   { buch: "Buch 1", kapitel: "Welcome · p.13", en: "Thank you.", de: "Danke." },
   { buch: "Buch 1", kapitel: "Welcome · p.13", en: "with", de: "mit, bei" },
   { buch: "Buch 1", kapitel: "Welcome · p.13", en: "dot", de: "der Punkt, das Pünktchen" },
-  { buch: "Buch 1", kapitel: "Welcome · p.13", en: "double", de: "Doppel-" },
+  { buch: "Buch 1", kapitel: "Welcome · p.13", en: "double", de: "doppel" },
 
   // ===================================================================
   // WELCOME – p.14
